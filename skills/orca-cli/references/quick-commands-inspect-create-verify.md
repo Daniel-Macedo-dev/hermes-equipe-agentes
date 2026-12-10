@@ -1,0 +1,35 @@
+# Quick Commands: inspect, create, verify
+
+(moved verbatim from `orca-cli/SKILL.md` on)
+
+## Inspect Quick Commands without executing maintenance
+
+1. Open Settings and set Search settings to `Quick Commands` with a fresh `computer_use(action="set_value", element=..., value="Quick Commands")`. Re-capture before clicking a section: filtering can already navigate to it, avoiding offscreen sidebar targets.
+2. Read only the relevant saved labels, scope, complete command body and Append Enter indicator. If the capture truncates a command label, use its saved full element tree; do not reconstruct shell quoting from a screenshot or export unrelated terminal previews.
+3. Resolve and read the referenced wrapper/script before describing or running it. Distinguish public online checks, dry-run/selection acceptance, native-owner handoff and an updater that actually installs: an “update” label alone proves none of them. The same holds for a service launcher that a handoff tells you to run: check the port and data folder the script really uses against the instruction, because a label can start a different service. If they differ, do not run it; start the service with the command its last process used and report the correction.
+4. For an inventory/checkpoint request, do not press Run or a secondary Select action, edit/save records, or start another session. Return through Back to app and verify the original surface remains; inspecting a launcher is not testing its execution.
+5. When read-only native storage is needed to compare saved bodies, first resolve the active profile-state database (on this host `<USER_HOME>\AppData\Roaming\Orca\profiles\local-default\profile-state.db`, spelled out because Orca shells redirect the profile env vars; the `*.backup.*.db` files beside it are older copies) and inspect its schema. On the `profile_state_documents(domain,payload)` layout, open SQLite with `mode=ro` and project only the required subdocument: `SELECT json_extract(payload,'$.terminalQuickCommands') FROM profile_state_documents WHERE domain='settings'`. Do not fetch or parse the complete settings payload and merely hide sensitive fields afterward, because unrelated account values have already crossed the read boundary. Compare labels, scope, action, literal command and Enter against the responsible baseline; keep unchanged commands opaque when their bodies are not needed.
+
+## Create a Quick Command
+
+1. Resolve the existing launcher and intended action before saving; reuse the inspected command rather than installing another client or starting another coordinator. Inspect the wrapper before adding profile flags, as described below.
+2. Open Orca Settings and use Search settings with `Quick Commands` to reach the native page without clicking offscreen sidebar entries. Search the existing command labels before adding to avoid duplicates; preserve unrelated records.
+3. Choose Add Command and Terminal Command. On Windows, set the actual Label and Command Edit controls with `computer_use(action="set_value", element=<fresh index>, value=<exact text>)`; this uses UIA ValuePattern and avoids typing shell text into the active conversation. Keep Windows quoting and backslashes intact.
+4. Set the scope deliberately: Global for a personal utility meant to work across projects, Project for a project-specific action. Check Append Enter against the intended one-click behavior. If Scope is below the visible form, scroll the outer dialog at its margin rather than the command editor, then capture fresh indices before clicking; accessibility can enumerate clipped controls whose screen coordinates hit another control.
+5. Save once, then search for the exact label in the returned list and verify the complete command body, scope and Enter indicator. If the immediate post-click capture still shows the dialog, take another fresh capture before retrying Save; queued rendering is not evidence of a failed save.
+On Windows with Orca's Electron window (`Chrome_WidgetWin_1`), background clicks and `set_value` work. Background scroll, keys and drag fail with `background_unavailable`, and a background click on `More quick commands` does not open its menu.
+- In the Add dialog, the Scope radios and the project combobox sit under the expanded Advanced section. Whether they can be clicked depends on the window height: in a small window they are clipped below the footer, but in a maximized 1920x1032 window they are visible and clickable in the foreground. Unless you change it, the project defaults to the currently selected one, which may be another project. Open the combobox, pick the target project by its label and capture again to confirm it before Save.
+- Foreground `type` into the focused Label field, then a click into the Command editor followed by `type`, delivered the Windows quoting and backslashes intact.
+- After saving, read the record back from the UIA list (`Edit <label>` button, scope tag) or from read-only `profile-state.db`. `orca-data.json` is an older export and did not show the new record.
+- For a deliberate Global scope, use a separately approved foreground action.
+- `coordinate=` values are window-screenshot pixels, despite the capture summary's "native" hint. A foreground scroll was delivered at the window centre, not at the given point.
+
+6. Treat saving and running as separate operations. A request to add a launcher does not authorize starting its service for validation. Report the saved label and where to select it; claim execution only after an authorized invocation and readback of its actual effect.
+
+Fixing a saved command (Orca-home `%USERPROFILE%`, foreground Settings edit, store readback): references/quick-commands-edit.md.
+
+## Verify Quick Command execution semantics
+
+When guiding `/exit` followed by a resume Quick Command, explain the terminal lifecycle first: exiting Hermes can leave the original shell tab open, and a command that creates a terminal opens a second tab rather than replacing it. Distinguish installation, profile, persisted conversation, terminal handle and live process; identical labels or two tabs do not prove two active agents. After resume, use `terminal list --worktree active --include-visual-layouts --json`, filtered to safe metadata, to map both tab titles to handles; corroborate the resumed process and session identity separately. If the old pane is only an unused shell, identify it as the optional closure target and retain the resumed conversation. Do not close either pane merely to answer a question, delete session history, or terminate processes by name. Present the distinction briefly so the user knows which tab to keep without a new maintenance campaign.
+
+Before requesting manual Quick Command tests, or composing a session command with a wrapper, follow this rule (the detailed reference is not published): inventory handles first, request only the click still inaccessible, track the new handle, never rerun a command that may have run, and pass `-p <profile>` exactly once.

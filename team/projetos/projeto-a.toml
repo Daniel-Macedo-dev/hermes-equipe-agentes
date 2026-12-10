@@ -1,0 +1,149 @@
+# Project registry entry: PROJECT A  (example 1: a small Python library, local integration, no PR flow)
+# This file is what `team/ferramentas/onboarding.py projeto-a` would create from team/papeis/projeto_modelo.toml (the `#@` lines
+# activated, @TOKENS@ replaced). It is the ONLY place that knows this project. Roles, models, delegation, fallback and deny lists
+# come from team/papeis/padrao.toml and team/papeis/elenco_padrao.toml; this file overrides only what differs.
+# The renderer (team/ferramentas/render_papel.py, via catalogo_por_papel.py --tudo --projeto projeto-a) turns it into the
+# profile settings and the SOUL cast block of lider-projeto-a / executor-projeto-a / revisor-projeto-a.
+chave = "projeto-a"
+nome = "Projeto A (example library)"
+tracker = "PRA"                  # title prefix of cards if you have no external tracker project (labels only)
+board = "projeto-a"              # own Kanban board: `hermes kanban boards create projeto-a`. One board per project, never shared.
+portao_modo = "aviso"            # the pre-review gate only WARNS; only a test failure caused by the card blocks (team rule TR9)
+# pausado = "reason"             # a whole-project pause: the single `retorno-oc` cron skips this board while the line exists
+
+[responsavel]
+perfil = "lider-projeto-a"       # isolated leader profile (own home, omh_home and memory)
+aba_orca = "Hermes - Projeto A"  # name of the leader's Orca tab
+
+[repositorio]
+checkout = "<PROJECTS_ROOT>/projeto-a"          # the leader's checkout: the ONLY place the leader writes (to integrate)
+ramo_integracao = "main"
+escritor_unico = "leader, only to integrate the reviewed candidate; workers write only their own card's worktree"
+staging_raiz = "<PROJECTS_ROOT>/_staging/projeto-a"   # evidence per SHA is kept here; not created by onboarding
+# PR flow is OFF here: the leader fast-forwards the reviewed SHA locally. See projeto-b.toml for the PR flow.
+
+[validacao]
+python = "python -I -B -m unittest discover -s tests -t . -v"
+lint = "python -I -B -m compileall -q projeto_a tests"
+
+[contexto]
+cofre = "<VAULT_ROOT>/ProjetoA"                 # this project's Obsidian vault (state, decisions, RETOMAR)
+cofre_estado = "ProjetoA/Estado.md"
+cofre_registro = "ProjetoA/Registro.md"
+cofre_pendencias = "ProjetoA/PENDENCIAS.md"
+tarefa = "<PROJECTS_ROOT>/projeto-a/AGENTS.md"  # entry file for any agent working in the checkout
+pacote = "<PROJECTS_ROOT>/projeto-a/docs"
+
+[permissoes]
+proibido = ["network", "credentials (auth.json, .env)", "git remote / push by a worker", "other projects", "default and coordinator profiles", "gateway restart"]
+# deny = []    # extra approvals.deny globs for EVERY profile of this project (added to the role's defaults)
+
+# ---------------------------------------------------------------------------
+# Verification contract: what each unit receives, runs, accepts, proves and returns.
+[verificacao]
+entrada = "base sha = the `## BASE` of the card body (the card branch is born there) + the project's AGENTS.md + an exclusive worktree per card"
+comando = ["python -I -B -m unittest discover -s tests -t . -v", "python -I -B -m compileall -q projeto_a tests", "git diff --name-only <base>..HEAD   (check allowed paths)"]
+candidato = "a Git commit on the card branch wt/<id>; the review request and the verdict cite that sha"
+evidencia = "card comment with the candidate sha, base sha, every check with command and exit code; reviewer verdict in the completion metadata, citing the same sha"
+retorno = "the verdict returns to lider-projeto-a through the native Kanban wake; a structured failure (expected, observed, scope) goes in a card comment"
+aceite_vinculado = "acceptance holds only for: the reviewed sha, the base and this contract's version; if any changes, acceptance falls and the unit goes back to review"
+falha_repetida = "corrections are counted PER GENERATION (card): at the 3rd changes_requested the implementer blocks ESCALA-2R and the leader opens successor g+1 (same parents, `sucede` field, SUCEDIDO-POR comment, old one archived), at most g2"
+max_rodadas_correcao = 2
+max_geracoes = 2
+
+[papeis.lider]
+perfil = "lider-projeto-a"
+dono = "the user (decides priority); the leader answers for the project's cycle"
+fontes = ["<PROJECTS_ROOT>/projeto-a", "board projeto-a", "<TEAM_REPO>/nucleo", "this toml"]
+entrega = "task graph; after an approved verdict on the candidate sha the leader integrates, one candidate at a time; receipt on the reviewed card"
+permissoes = "reads the checkout; writes it only to integrate the reviewed candidate; creates and adjusts cards of board projeto-a; never reads or writes another project's home, memory or board; no network, no credentials; a long unit becomes a card"
+quando_faltar_dado = "record the gap on the card and return it to the user; do not invent or widen scope; needs_input only with a reason starting `[decisor: user]`"
+
+[papeis.executor]
+perfil = "executor-projeto-a"     # assignee of [impl] cards; model/provider/effort come from the profile, NEVER from the card
+executor_codigo = "opencode via <TEAM_REPO>/ferramentas/oc_run.py in the card worktree (claude-agent/sonnet#high); the worker orchestrates, verifies and commits"
+dono = "lider-projeto-a"
+fontes = ["card body", "the card's worktree", "AGENTS.md of the checkout", "this toml (role checks)"]
+entrega = "candidate commit + HANDOFF; ends with kanban_request_review(reviewer=\"revisor-projeto-a\")"
+permissoes = "only the card's worktree; forbidden: memory, skill_manage, delegate_task, claude -p, codex exec, push, integrating; no network"
+quando_faltar_dado = "kanban_block with an explicit block_kind and the gap described; never guess a requirement"
+opencode_bash = ["python -I -B -m unittest discover -s tests -t . -v", "python -I -B -m compileall -q projeto_a tests"]   # exact commands OpenCode may run, no `*`
+
+[papeis.revisor]
+perfil = "revisor-projeto-a"
+perfil_contingencia = "revisor-codex (route R-B, manual)"
+dono = "lider-projeto-a (opens the review); a different model family than the executor's code writer"
+fontes = ["the commit cited in the review request", "AGENTS.md", "this toml [verificacao]"]
+entrega = "APPROVED | CHANGES_REQUIRED on the exact sha, findings as expected / observed / scope"
+permissoes = "read-only; no persistent memory; does not edit or integrate"
+quando_faltar_dado = "CHANGES_REQUIRED / INCONCLUSIVE citing the missing datum; never approve on assumption"
+
+# ---------------------------------------------------------------------------
+# Skill FLOOR (never a ceiling): the whole shared catalog is visible through skills.external_dirs.
+[[skills.comuns]]
+nome = "omh-code-review"
+caminho = "~/.omh/skills/reviewer/omh-code-review"
+[[skills.especificas]]
+nome = "test-driven-development"
+motivo = "pure functions with a case table: red before green"
+
+# ---------------------------------------------------------------------------
+# Declared cast (defaults in team/papeis/elenco_padrao.toml; only what differs is here). `ativo = false` = not used now.
+[elenco]
+lider = "lider-projeto-a"
+integracao = "the leader itself, after the approved verdict on a SHA; no integrator card or role"
+aba_lider = "Hermes - Projeto A"
+consultor = "on demand, another family; the opinion is a file + a card comment; it never dispatches"
+revisor = "revisor-projeto-a"
+
+[[elenco.papel]]
+id = "impl"
+perfil = "executor-projeto-a"
+skills = ["test-driven-development"]
+ativo = true
+[[elenco.papel]]
+id = "revisao"
+perfil = "revisor-projeto-a"
+skills = ["omh-code-review", "omh-verification-gate"]
+ativo = true
+[[elenco.papel]]
+id = "integracao"
+perfil = "lider-projeto-a"
+skills = []
+ativo = true
+[[elenco.papel]]
+id = "arquitetura"
+perfil = "executor-projeto-a"
+skills = ["design-doc"]
+ativo = true
+[[elenco.papel]]
+id = "doc"
+perfil = "executor-projeto-a"
+skills = []
+ativo = true
+[[elenco.papel]]
+id = "seguranca"
+perfil = "revisor-projeto-a"
+skills = ["omh-security-safety-review"]
+ativo = false
+[[elenco.papel]]
+id = "pesquisa"
+perfil = "lider-projeto-a"
+skills = ["omh-web-research"]
+ativo = false
+
+# ---------------------------------------------------------------------------
+# ORCA tabs of the project (data, not code): whoever opens or resumes the project creates only the missing ones, one per function.
+[[orca.aba]]
+titulo = "Hermes - Projeto A"
+tipo = "hermes"
+modelo = "sim"                    # an agent session (uses quota)
+quando = "only when the project is resumed"
+retomar = "<TEAM_REPO>/ferramentas/abrir_perfil.cmd lider-projeto-a projeto-a chat"
+[[orca.aba]]
+titulo = "Kanban - Projeto A"
+tipo = "navegador"
+modelo = "nao"
+quando = "whenever the project is active"
+url = "http://localhost:9119/kanban"
+board = "projeto-a"

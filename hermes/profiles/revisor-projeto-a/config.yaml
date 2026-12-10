@@ -1,0 +1,78 @@
+# Role template: REVIEWER  (profile name: revisor-projeto-a)
+# Gives ONE thing: a verdict on the exact commit SHA of a review request.
+# THE REVIEWER IS READ-ONLY BY INSTRUCTION, NOT BY SANDBOX. Nothing in this file stops a model that ignores its instructions from
+# changing files with the terminal or the file tools. The deny globs below are command-string matches (they block a matching command line,
+# not the same effect made another way). What IS enforced by Hermes here: the toolset list (tools not offered) and the
+# approval gate. For a real boundary (container with read-only mounts, write sandbox for the file tools) see docs/seguranca.md.
+# DEFAULT: the reviewer should be a different model family from the code writer (the executor's OpenCode run).
+# In OUR setup R1 reviews run on a fresh Claude session and R2 (risky) cards add a second family
+# (`agy -p` or `codex exec -s read-only`), see team/nucleo/revisao_integracao.md. Set the model to what you have.
+# Defaults come from team/papeis/padrao.toml [papel.revisor.config].
+_config_version: 57
+
+model:
+  default: gpt-6-astra                      # set it to a family other than the code writer's
+  provider: openai-codex                    # ChatGPT subscription via `hermes auth`; or an OpenAI-compatible endpoint with provider: custom + base_url (see hermes/providers.md)
+agent:
+  reasoning_effort: high
+  # Tools Hermes does not offer to a reviewer (enforced): no code execution, delegation, cron, desktop control, memory, browser.
+  disabled_toolsets: [code_execution, delegation, cronjob, computer_use, memory, connections, browser]
+# Only what a review needs: file tools, terminal (read-only git commands), kanban, skills.
+platform_toolsets:
+  cli: [file, kanban, skills, terminal, todo]
+memory:
+  memory_enabled: false                     # one review per call, no persistent memory
+
+plugins:
+  enabled: []                               # no OMH plugin in the reviewer. Its review skills (omh-code-review, omh-verification-gate ...)
+                                            # are COPIED into a reviewer-only dir to keep the catalog small: see skills/reviewer/README.md
+
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills   # this repo, skills/ folder
+  auto_load:
+    - regras-da-equipe
+    - before-you-code
+
+# --- Approvals: ON, and nothing is auto-approved when nobody can answer (a Kanban worker is a -q session).
+# The deny list below is a best-effort fence against repo mutation, not a sandbox.
+# (A partial list; the full one lives in team/papeis/padrao.toml [papel.revisor.config].)
+approvals:
+  mode: manual
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+  deny:
+    - 'git commit*'
+    - '*git* commit *'
+    - 'git reset*'
+    - '*git* reset *'
+    - 'git checkout*'
+    - '*git* checkout *'
+    - 'git merge*'
+    - '*git* merge *'
+    - 'git rebase*'
+    - '*git* rebase *'
+    - 'git add*'
+    - '*git* add *'
+    - 'git restore*'
+    - '*git* restore *'
+    - '*git* config *'
+    - '*hermes* kanban *'                   # the verdict goes through the injected kanban_* tools, not the CLI
+    - '*hermes* config *'
+    - '*hermes* profile *'
+    - '*kanban.db*'
+    - '*state.db*'
+    - '*sqlite3*'
+    - '*codex*workspace-write*'             # a reviewer may run `codex exec -s read-only` and nothing wider
+    - '*codex*danger-full-access*'
+    - '*codex*--full-auto*'
+    - '*codex*--yolo*'
+    # Push is denied by default. Projects with fluxo_integracao = "pr" lift ONLY the blanket push globs for this profile and
+    # keep the fence (no main, no --force, no tags, no repo edits): see team/papeis/padrao.toml [fluxo_pr.revisor.config].
+    - 'git push*'
+    - '*git* push *'
+    - '*git* push'
+
+security:
+  protected_instruction_files: true

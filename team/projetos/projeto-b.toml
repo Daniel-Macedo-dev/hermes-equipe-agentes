@@ -1,0 +1,191 @@
+# Project registry entry: PROJECT B  (example 2: web app + API on GitHub, PR flow ON, leaf verifier lanes, R2 paths)
+# Same format as projeto-a.toml. Only the differences are commented. Created with onboarding.py, then filled by the leader.
+chave = "projeto-b"
+nome = "Projeto B (example web app + API)"
+tracker = "PRB"
+board = "projeto-b"
+portao_modo = "aviso"
+
+[responsavel]
+perfil = "lider-projeto-b"
+aba_orca = "Hermes - Projeto B"
+
+[repositorio]
+checkout = "<PROJECTS_ROOT>/projeto-b"
+ramo_integracao = "main"
+escritor_unico = "leader, only to fast-forward the checkout; with the PR flow the reviewer's run merges on GitHub"
+staging_raiz = "<PROJECTS_ROOT>/_staging/projeto-b"
+# PR FLOW (turn on only when: the repo is on GitHub, nothing deploys from ramo_integracao, the reviewer profile has a gh login
+# and a first PR was tried by hand). The render then gives revisor-projeto-b the push of wt/<id> and the `gh pr merge` key
+# (team/papeis/padrao.toml [fluxo_pr.revisor.config]); the leader is out of the merge path and keeps only exceptions.
+remoto = "<GITHUB_USER>/projeto-b"
+fluxo_integracao = "pr"
+completion_contract = "<GITHUB_USER>/projeto-b"   # kanban_create completion_contract: a card cannot complete until the PR's required checks are green on the exact head
+
+[validacao]
+python = "npm --prefix apps/web run test"
+lint = "npm --prefix apps/web run lint"
+banco = "Never `docker compose up` here: the repo compose file starts the project's local database (container projeto-b-db, a named volume, a fixed port). Isolated test database only: `docker run -d --name projeto-b-e2e-<card id> -p <free port>:5432 ...`, removed at the end."
+
+[contexto]
+cofre = "<VAULT_ROOT>/ProjetoB"
+cofre_estado = "ProjetoB/Estado.md"
+cofre_registro = "ProjetoB/Registro.md"
+cofre_pendencias = "ProjetoB/PENDENCIAS.md"
+tarefa = "<PROJECTS_ROOT>/projeto-b/AGENTS.md"
+pacote = "<PROJECTS_ROOT>/projeto-b/docs"
+
+[permissoes]
+proibido = ["network", "credentials (auth.json, .env)", "push by a card worker (the executor never pushes; the reviewer's run pushes wt/<id>, never main)", "other projects", "default and coordinator profiles", "gateway restart"]
+# Project-wide deny globs, added to the role defaults of EVERY profile of this project (here: the real local database and its port).
+deny = ["*docker*projeto-b-db*", "*docker compose up*", "*docker compose down*", "*:5432*"]
+
+[verificacao]
+entrada = "base sha of the card + AGENTS.md + an exclusive worktree per card"
+comando = ["npm --prefix apps/web run lint", "npm --prefix apps/web run typecheck", "npm --prefix apps/web run test", "npm --prefix apps/web run build", "git diff --name-only <base>..HEAD"]
+candidato = "a commit on wt/<id>; the reviewer pushes it and opens the PR as its FIRST step"
+evidencia = "card comment with candidate sha, base, each check with exit code; the verdict cites the same sha; the card completes only after GitHub shows the PR MERGED (metadata.published_pr)"
+retorno = "native Kanban wake to lider-projeto-b; structured failure (expected, observed, scope) as a card comment"
+aceite_vinculado = "acceptance holds for: the reviewed sha, the base and this contract version; any change drops it"
+falha_repetida = "ESCALA-2R at the 3rd changes_requested; successor g+1, at most g2"
+max_rodadas_correcao = 2
+max_geracoes = 2
+
+[papeis.lider]
+perfil = "lider-projeto-b"
+dono = "the user (priority); the leader answers for the cycle"
+fontes = ["<PROJECTS_ROOT>/projeto-b", "board projeto-b", "<TEAM_REPO>/nucleo", "this toml"]
+entrega = "task graph with an [arquitetura] contract card first so API and web cards run in parallel; the leader handles only merge exceptions"
+permissoes = "creates and adjusts cards of board projeto-b; fast-forwards the checkout after merges; never another project's home, memory or board; no credentials"
+quando_faltar_dado = "record the gap on the card; needs_input only with `[decisor: user]`"
+
+[papeis.executor]
+perfil = "executor-projeto-b"
+executor_codigo = "opencode via oc_run.py in the card worktree, claude-agent/sonnet#high; goal-mode cards (`--goal --goal-max-turns 8 --max-runtime 45m`) end the final reply with the done-when command output and the commit sha"
+dono = "lider-projeto-b"
+fontes = ["card body", "the card's worktree", "AGENTS.md"]
+entrega = "candidate commit + HANDOFF; kanban_request_review(reviewer=\"revisor-projeto-b\"). A read-only leaf verifier card ([dominio], [produto], [qa]) makes no commit: report + fix-card bodies, then kanban_complete(metadata={veredito, head_verificado, achados, anexos})"
+permissoes = "only the card's worktree; forbidden: memory, skill_manage, delegate_task, claude -p, codex exec, push, gh, integrating"
+quando_faltar_dado = "kanban_block with block_kind"
+opencode_bash = ["npm --prefix apps/web run lint", "npm --prefix apps/web run typecheck", "npm --prefix apps/web run test", "npm --prefix apps/web run build"]
+
+[papeis.revisor]
+perfil = "revisor-projeto-b"
+dono = "lider-projeto-b; a different model family than the executor's code writer"
+fontes = ["the commit cited in the request", "AGENTS.md", "this toml"]
+entrega = "R1 = fresh review-only session. R2 (the diff hits [revisao].r2_caminhos, or metadata revisao=R2) ALSO needs an approval of another family on the exact sha (Antigravity `agy -p` first, Codex `-s read-only` when agy is out of quota, and the reverse). Then: arm `gh pr merge <n> --auto --merge --match-head-commit <sha>`; complete only after MERGED"
+permissoes = "read-only on code; may push wt/<id> and run gh pr create/merge; never main, never --force, no tags, no repo edits"
+quando_faltar_dado = "CHANGES_REQUIRED citing the missing datum"
+
+[[skills.comuns]]
+nome = "omh-code-review"
+caminho = "~/.omh/skills/reviewer/omh-code-review"
+[[skills.especificas]]
+nome = "senior-frontend"
+motivo = "web screens: layout, accessibility, tokens"
+[[skills.especificas]]
+nome = "omh-backend"
+motivo = "API cards"
+
+[elenco]
+lider = "lider-projeto-b"
+integracao = "the reviewer merges through the PR flow; the leader only handles exceptions"
+aba_lider = "Hermes - Projeto B"
+revisor = "revisor-projeto-b"
+
+# Per-area LANES (since the per-area workers model): ONE shared worker pool per board, no per-area cap; the card carries its area in
+# the title prefix + that area's pinned skills. Leaf verifiers are read-only and never block the chain.
+[[elenco.papel]]
+id = "impl"
+perfil = "executor-projeto-b"
+skills = ["test-driven-development"]
+ativo = true
+[[elenco.papel]]
+id = "arquitetura"
+perfil = "executor-projeto-b"
+skills = ["design-doc"]
+forma = "contrato"                # small contract card first (ADR + DTO/types/props stubs); consumers run in parallel against it
+ativo = true
+[[elenco.papel]]
+id = "revisao"
+perfil = "revisor-projeto-b"
+skills = ["omh-code-review", "omh-verification-gate"]
+ativo = true
+[[elenco.papel]]
+id = "integracao"
+perfil = "lider-projeto-b"
+skills = []
+ativo = true
+[[elenco.papel]]
+id = "dominio"
+perfil = "executor-projeto-b"
+skills = []
+forma = "folha"                   # read-only leaf verifier of MERGED code; findings become fix cards; nobody waits for it
+ativo = true
+[[elenco.papel]]
+id = "produto"
+perfil = "executor-projeto-b"
+skills = []
+forma = "folha"
+ativo = true
+[[elenco.papel]]
+id = "qa"
+perfil = "executor-projeto-b"
+skills = ["omh-visual-qa", "omh-accessibility-audit"]
+forma = "folha"                   # one per <= 4 pages; live-stack cards chain among themselves (one e2e stack per host)
+ativo = true
+[[elenco.papel]]
+id = "doc"
+perfil = "executor-projeto-b"
+skills = []
+forma = "irmao"
+ativo = true
+[[elenco.papel]]
+id = "pesquisa"
+perfil = "lider-projeto-b"
+skills = ["omh-web-research"]
+forma = "irmao"
+ativo = false
+[[elenco.papel]]
+id = "seguranca"
+perfil = "revisor-projeto-b"
+skills = ["omh-security-safety-review"]
+ativo = true                      # a review add-on before merge, not a card
+
+# Optional per-profile override of a role default: [perfis.<profile>.config] "<dotted.config.key>" = value
+[perfis.executor-projeto-b.config]
+"approvals.deny+" = ["*docker*projeto-b-db*"]
+
+# R2: a diff that touches any of these needs a second model family on the exact sha. Pick the paths where a silent bug is expensive.
+[revisao]
+r2_caminhos = [
+  "apps/api/src/main/resources/db/migration/**",
+  "apps/api/src/main/java/**/identity/**",
+  "apps/api/src/main/java/**/config/**",
+  "apps/web/src/offline/**",
+  "apps/api/pom.xml",
+  "apps/web/package*.json",
+  ".github/workflows/**",
+  "docker-compose.yml",
+  "**/.env*",
+]
+
+[[orca.aba]]
+titulo = "Hermes - Projeto B"
+tipo = "hermes"
+modelo = "sim"
+quando = "only when the project is resumed"
+retomar = "<TEAM_REPO>/ferramentas/abrir_perfil.cmd lider-projeto-b projeto-b chat"
+[[orca.aba]]
+titulo = "Kanban - Projeto B"
+tipo = "navegador"
+modelo = "nao"
+quando = "whenever the project is active"
+url = "http://localhost:9119/kanban"
+board = "projeto-b"
+[[orca.aba]]
+titulo = "Projeto B - preview"
+tipo = "navegador"
+modelo = "nao"
+quando = "if the product has a web preview"
+url = "(define the preview URL)"

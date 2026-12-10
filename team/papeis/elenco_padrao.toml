@@ -1,0 +1,156 @@
+# Cast defaults, keyed by id (F_BASE_COMPARTILHADA_ESPEC 1.1). A project lists [[elenco.papel]] entries in projetos/<p>.toml
+# and overrides only what differs (at least: id, perfil, skills, artefato, ativo). The leader sees ONE line per active role
+# in its SOUL (budget 1.5 KB), so gatilho and nao_para stay short.
+# Default path is always: one impl card -> review lane -> integration. No role other than revisao is ever mandatory.
+# classe: direto (leader's own turn) | pin (skills added to the impl card) | cartao (own card, assignee = perfil)
+#         | filho (ephemeral delegate_task: omh_delegate_route set, then delegate_task, same turn) | revisao (review lane)
+# Design note: a specialty that produces an artifact is a WORKER = its own card (classe cartao), several per area in
+# parallel on disjoint scope; the leader creates the card, never does the work in its turn. forma (cartao only):
+# contrato = upstream contract card that replaces impl->impl edges | irmao = sibling, no edge to impl cards
+# | folha = read-only leaf verifier, parents = the cards it checks, never a parent. Card fields: nucleo/contrato_cartao.md.
+# rota.categoria: an OMH category, or "perfil" = the profile's own model. skills: 1-3 by reference, never a cap.
+
+[[papel]]
+id = "impl"
+responsabilidade = "implement the card scope with tests and self-check; HANDOFF"
+artefato = "code + tests in the card scope; HANDOFF"
+classe = "cartao"
+prefixo = "[impl]"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "every card that changes code"
+nao_para = "decisions, research, shared files without a foundation card"
+ativo = false
+
+[[papel]]
+id = "tela"
+responsabilidade = "screen quality: responsive layout, accessibility, tokens, render evidence"
+artefato = "captures 390x844 and 1440x900 listed in the HANDOFF"
+classe = "pin"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "impl card touches UI files"
+nao_para = "copy-only, test-only or config-only cards"
+ativo = false
+
+[[papel]]
+id = "direcao"
+responsabilidade = "visual concept and composition rules"
+artefato = "versioned concept file"
+classe = "filho"
+skills = []
+rota = { categoria = "deep-work", esforco = "high" }   # Fable direct child; the chain falls to Opus xhigh at the Fable cap
+gatilho = "new screen, composition change, 2nd visual CR on a page"
+nao_para = "bug, copy, token-covered spacing fix"
+ativo = false
+
+[[papel]]
+id = "arquitetura"
+responsabilidade = "shared contract first: ADR + committed contract stub (types, DTO fields, props, route stubs) so its consumers run in parallel"
+artefato = "ADR + contract stub commit"
+classe = "cartao"
+prefixo = "[arquitetura]"
+forma = "contrato"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }   # code through OpenCode opus#high, reason "contract card"
+gatilho = "2+ cards share a type/file/API, or 2+ viable paths: contract first"
+nao_para = "a decided single-file change"
+ativo = false
+
+[[papel]]
+id = "revisao"
+responsabilidade = "independent verdict on the exact SHA"
+artefato = "verdict metadata on the SHA (revisao R1|R2, foco)"
+classe = "revisao"
+skills = []
+rota = { categoria = "perfil", esforco = "high" }
+gatilho = "every candidate to integrate (R2 if the diff hits r2_caminhos)"
+nao_para = "none: only a reviewed SHA is integrated"
+ativo = false
+
+[[papel]]
+id = "seguranca"
+responsabilidade = "security and data add-on to the review"
+artefato = "verdict findings"
+classe = "revisao"
+skills = ["omh-security-safety-review"]
+rota = { categoria = "perfil", esforco = "high" }
+gatilho = "auth, credentials, network, subprocess, deps, schema, persisted data"
+nao_para = "pure UI or docs"
+ativo = false
+
+[[papel]]
+id = "integracao"
+responsabilidade = "merge the reviewed SHA, run the checks, write the RECIBO"
+artefato = "RECIBO comment on the reviewed card"
+classe = "direto"
+skills = []
+rota = { categoria = "capable", esforco = "medium" }   # script first; a child only for a conflict
+gatilho = "approved verdict on the SHA"
+nao_para = "an unreviewed or changed SHA"
+ativo = false
+
+[[papel]]
+id = "dominio"
+responsabilidade = "domain correctness of merged code, read-only"
+artefato = "case table (input -> expected vs observed) + fix-card bodies"
+classe = "cartao"
+prefixo = "[dominio]"
+forma = "folha"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "card touches domain rules or data: leaf, parents = those cards"
+nao_para = "UI-only or copy-only cards"
+ativo = false
+
+[[papel]]
+id = "pesquisa"
+responsabilidade = "sourced findings file"
+artefato = "findings file in <EVIDENCE_DIR>/<card id>/ (kept out of Git)"
+classe = "cartao"
+prefixo = "[pesquisa]"
+forma = "irmao"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }   # web sources: assignee lider-<p> as a card worker
+gatilho = "research over ~20 min or longer than the turn; feeds a spec, no impl edge"
+nao_para = "facts in repo/docs"
+ativo = false
+
+[[papel]]
+id = "produto"
+responsabilidade = "front acceptance against the spec RF ids on merged code, read-only (ambiguity stays in the spec gate)"
+artefato = "acceptance report RF -> PASS/FAIL with evidence + fix-card bodies"
+classe = "cartao"
+prefixo = "[produto]"
+forma = "folha"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "approved-spec front: one leaf after its last cards"
+nao_para = "a waived spec gate"
+ativo = false
+
+[[papel]]
+id = "qa"
+responsabilidade = "visual and accessibility QA of merged screens from the cards' captures, read-only"
+artefato = "findings per page x viewport + fix-card bodies"
+classe = "cartao"
+prefixo = "[qa]"
+forma = "folha"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "front with 2+ screen cards: leaf per <=4 pages; live stack: chained '[qa] live:'"
+nao_para = "a single screen card"
+ativo = false
+
+[[papel]]
+id = "doc"
+responsabilidade = "documentation only (own files, write scope disjoint from the code)"
+artefato = "docs commit"
+classe = "cartao"
+prefixo = "[doc]"
+forma = "irmao"
+skills = []
+rota = { categoria = "perfil", esforco = "medium" }
+gatilho = "cross-card docs (roadmap, test map, guides) written from the spec"
+nao_para = "per-slice docs an impl card owns"
+ativo = false

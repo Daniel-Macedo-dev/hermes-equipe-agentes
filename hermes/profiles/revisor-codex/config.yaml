@@ -1,0 +1,44 @@
+# revisor-codex: a manual reviewer of ANOTHER model family, not tied to a project (route "R-B": the coordinator or a leader opens it by hand
+# when a second family must read a SHA). Not rendered from the role defaults on purpose.
+# READ-ONLY BY INSTRUCTION, NOT BY SANDBOX: this file does not make the profile read-only. The toolset list and the approval gate below are
+# enforced by Hermes; the deny globs are only command-string matches. For a real boundary see docs/seguranca.md
+# (container backend with read-only mounts, HERMES_WRITE_SAFE_ROOT for the file tools, or `codex exec -s read-only` as a separate process).
+_config_version: 57
+model:
+  default: gpt-6-astra
+  provider: openai-codex           # ChatGPT subscription login via `hermes auth`; or an OpenAI-compatible endpoint (provider: custom + base_url)
+agent:
+  reasoning_effort: high
+  disabled_toolsets: [code_execution, delegation, cronjob, computer_use, memory, connections, browser]
+platform_toolsets:
+  cli: [file, kanban, skills, terminal, todo]
+memory:
+  memory_enabled: false
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills
+  auto_load: [regras-da-equipe, before-you-code]
+plugins:
+  enabled: []
+approvals:
+  mode: manual
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+  deny:
+    - 'git commit*'
+    - '*git* commit *'
+    - 'git push*'
+    - '*git* push *'
+    - '*git* push'
+    - 'git reset*'
+    - '*git* reset *'
+    - 'git checkout*'
+    - '*git* checkout *'
+    - '*git* config *'
+    - '*codex*workspace-write*'
+    - '*codex*danger-full-access*'
+    - '*codex*--full-auto*'
+    - '*codex*--yolo*'
+security:
+  protected_instruction_files: true

@@ -1,0 +1,174 @@
+# Role defaults for every project profile (single source; rendered by ferramentas/render_papel.py).
+# A key here is a leaf of the profile config.yaml, written with `hermes config set`. Key suffixes:
+#   "+"  the list must CONTAIN these items (missing ones are appended, others kept)
+#   "?"  write only if the parent key already exists in the profile (slots differ per profile)
+#   "approvals.deny-" (project [perfis.<profile>.config] only) removes those entries from this role's approvals.deny for that profile
+# (example: revisor-projeto-b lifts the blanket push globs; the project deny still fences main/force/tags/rulesets)
+# A project overrides one profile with [perfis.<profile>.config] in projetos/<p>.toml and adds
+# [permissoes].deny for project-wide deny patterns. Model/effort claims are config, not facts: probe them.
+# Rollback: catalogo_por_papel.py --tudo --desfazer <STAMP> (backup in <TEAM_REPO>/estado/backup_render, env RENDER_BACKUP).
+
+[papel.lider.config]
+"model.default" = "claude-opus-5-5"
+"model.provider" = "anthropic"   # our local plugin route is optional: see hermes/providers.md
+"agent.reasoning_effort" = "high"
+# Sonnet is the default child for ordinary delegations; Opus/Fable are deliberate omh_delegate_route calls.
+"delegation.model" = "claude-sonnet-5-5"
+"delegation.provider" = "anthropic"
+"delegation.reasoning_effort" = "high"
+# No Anthropic API key in any profile: paid API credits, if you have any, stay in a separate evaluation lane and are never a fallback.
+"plugins.enabled+" = ["omh"]
+"auxiliary.approval.fallback_chain?" = [{ provider = "anthropic", model = "claude-sonnet-5-5" }]
+# SAFE PUBLIC DEFAULTS. Approvals stay ON and the instruction files stay protected. Hermes approval modes are smart | manual | off
+# (https://hermes-agent.nousresearch.com/docs/user-guide/security). A turn nobody can answer (Kanban worker, -q, cron, webhook) has its
+# dangerous commands DENIED, not auto-approved: single_query_mode / unattended_mode / cron_mode = deny.
+# Running unattended on purpose is an explicit OPT-IN with real risks: read docs/modo-autonomo.md BEFORE changing any of these keys.
+"approvals.mode" = "smart"
+"approvals.single_query_mode" = "deny"
+"approvals.unattended_mode" = "deny"
+"approvals.cron_mode" = "deny"
+"approvals.destructive_slash_confirm" = true
+# Leaders do not edit AGENTS.md/CLAUDE.md/SOUL.md or project .hermes/ config without the native gate.
+"security.protected_instruction_files" = true
+
+[papel.executor.config]
+"model.default" = "claude-sonnet-5-5"
+"model.provider" = "anthropic"   # our local plugin route is optional: see hermes/providers.md
+"agent.reasoning_effort" = "medium"
+"plugins.enabled+" = ["omh"]   # + "guarda-q" if you use our optional gate plugin
+# Safe defaults, same as papel.lider (see docs/modo-autonomo.md for the opt-in that turns them off).
+"approvals.mode" = "smart"
+"approvals.single_query_mode" = "deny"
+"approvals.unattended_mode" = "deny"
+"approvals.cron_mode" = "deny"
+"security.protected_instruction_files" = true
+# GPT quota can be short and a judge 429 stops the goal loop; our executors judge goal cards on Claude.
+"auxiliary.goal_judge.provider" = "anthropic"
+"auxiliary.goal_judge.model" = "claude-sonnet-5-5"
+"auxiliary.goal_judge.reasoning_effort" = "medium"
+
+[papel.revisor.config]
+# DEFAULT: the reviewer should be a different model family from the code writer. In OUR setup R1 reviews run on a fresh Claude session
+# and R2 (risky) cards add a second family (agy / codex, see nucleo/revisao_integracao.md). Set model.default / model.provider to what you have.
+# No fallback_providers on reviewers. revisor-codex (manual, GPT, R-B route) is not a project profile and is intentionally not rendered from here.
+"model.default" = "gpt-6-astra"
+"model.provider" = "openai-codex"
+"agent.reasoning_effort" = "high"
+# Approvals ON, nothing auto-approved when nobody can answer (a Kanban worker is a -q session).
+"approvals.mode" = "manual"
+"approvals.single_query_mode" = "deny"
+"approvals.unattended_mode" = "deny"
+"approvals.cron_mode" = "deny"
+"security.protected_instruction_files" = true
+# Tools limited to what a review needs: files, terminal (read-only git commands), kanban, skills. NO browser, code_execution, delegation, cron, memory.
+"platform_toolsets.cli" = ["file", "kanban", "skills", "terminal", "todo"]
+# (no plugin needed: reviewers run without OMH; see skills/reviewer/README.md)
+# omh-code-review, omh-verification-gate, omh-security-safety-review... live in skills/reviewer (not in ~/.omh/skills, to keep the reviewer catalog small).
+"skills.external_dirs+" = ["<REPO_ROOT>/skills/reviewer"]
+# THE REVIEWER IS READ-ONLY BY INSTRUCTION, NOT BY SANDBOX. The deny globs below are command-string matches: they do not stop the same change
+# made through a script, an interpreter or the file tools.
+# For a real boundary see docs/seguranca.md (container backend with read-only mounts, HERMES_WRITE_SAFE_ROOT for the file tools).
+"approvals.deny" = [
+  "git commit*",
+  "*git* commit *",
+  "*git* commit",
+  "git push*",
+  "*git* push *",
+  "*git* push",
+  "git reset*",
+  "*git* reset *",
+  "*git* reset",
+  "git checkout*",
+  "*git* checkout *",
+  "*git* checkout",
+  "git switch*",
+  "*git* switch *",
+  "*git* switch",
+  "git merge*",
+  "*git* merge *",
+  "*git* merge",
+  "git rebase*",
+  "*git* rebase *",
+  "*git* rebase",
+  "git stash*",
+  "*git* stash *",
+  "*git* stash",
+  "git clean*",
+  "*git* clean *",
+  "*git* clean",
+  "git add*",
+  "*git* add *",
+  "*git* add",
+  "git restore*",
+  "*git* restore *",
+  "*git* restore",
+  "git cherry-pick*",
+  "*git* cherry-pick *",
+  "*git* cherry-pick",
+  "git revert*",
+  "*git* revert *",
+  "*git* revert",
+  "git apply*",
+  "*git* apply *",
+  "*git* apply",
+  "git am*",
+  "*git* am *",
+  "*git* am",
+  "git tag*",
+  "*git* tag *",
+  "*git* tag",
+  "git update-ref*",
+  "*git* update-ref *",
+  "*git* update-ref",
+  "git worktree add*",
+  "*git* worktree add *",
+  "*git* worktree add",
+  "git worktree remove*",
+  "*git* worktree remove *",
+  "*git* worktree remove",
+  "git branch -d*",
+  "*git* branch -d *",
+  "*git* branch -d",
+  "git branch -D*",
+  "*git* branch -D *",
+  "*git* branch -D",
+  "git branch -m*",
+  "*git* branch -m *",
+  "*git* branch -m",
+  "git branch -f*",
+  "*git* branch -f *",
+  "*git* branch -f",
+  # plumbing, config, history and Hermes-state writes.
+  "*git* commit-tree*", "*git* update-index*", "*git* hash-object*", "*git* write-tree*", "*git* mktree*",
+  "*git* fast-import*", "*git* notes *", "*git* replace*", "*git* symbolic-ref*", "*git* config *",
+  "*git*alias.*", "*git* worktree move*", "*git* worktree prune*", "*git* worktree repair*",
+  "*git* worktree lock*", "*git* gc*", "*git* prune*", "*git* reflog expire*", "*git* filter-branch*",
+  "*git* filter-repo*", "*git* pull*", "*git* remote add*", "*git* remote set-url*", "*git* send-pack*",
+  "*hermes* kanban *", "*hermes* config *", "*hermes* profile *", "*hermes* auth*", "*kanban.db*",
+  "*state.db*", "*sqlite3*",
+  # (R2 fails over agy <-> Codex): a reviewer may run `codex exec -s read-only` and nothing wider. Neither command
+  # is a Hermes "dangerous" pattern, so it runs without a prompt; the host's ~/.codex default is workspace-write, hence -s read-only
+  # is mandatory (nucleo/revisao_integracao.md PR flow step 2) and these globs refuse every way to widen it.
+  "*codex*workspace-write*", "*codex*danger-full-access*", "*codex*--full-auto*", "*codex*--dangerously-bypass*",
+  "*codex*--yolo*", "*codex*sandbox_mode*", "*codex*--add-dir*",
+]
+# A reviewer never needs these toolsets. Hermes enforces this (the tools are not offered), unlike the deny globs above.
+"agent.disabled_toolsets" = ["code_execution", "delegation", "cronjob", "computer_use", "memory", "connections", "browser"]
+
+# PR flow (rolled out from a pilot project to the shared core). Applies to the project's reviewer profile
+# (papeis.revisor.perfil) ONLY when projetos/<p>.toml has [repositorio].fluxo_integracao = "pr"; no per-project override needed.
+# The reviewer pushes wt/<id>, opens the PR, arms auto-merge on approval and completes after MERGED (nucleo/revisao_integracao.md).
+#   "approvals.deny-" lifts the three blanket push globs of papel.revisor for that profile;
+#   "approvals.deny+" is the fence kept on top (appended last; the render also fences the project's ramo_integracao when it is not main/master);
+#   Nothing is pre-approved: with nobody to answer, Hermes refuses the PR merge command in an unattended turn. Letting the reviewer
+#   complete it on its own is an explicit opt-in, see docs/modo-autonomo.md ("Fluxo de PR do revisor").
+# main/master/--all pushes stay refused natively (Hermes unattended guard) and by the globs below.
+[fluxo_pr.revisor.config]
+"approvals.deny-" = ["git push*", "*git* push *", "*git* push"]
+"approvals.deny+" = [
+  "*git* push*--force*", "*git* push* -f", "*git* push* -f *", "*git* push*--mirror*", "*git* push*--tags*", "*git* push*--delete*",
+  "git push*origin main*", "git push*origin master*", "*git* push*origin main*", "*git* push*origin master*",
+  "*git* push*HEAD:main*", "*git* push*:refs/heads/main*",
+  "gh pr merge*--admin*", "gh pr merge*--squash*", "gh pr merge*--rebase*",
+  "gh repo delete*", "gh repo edit*", "gh api*rulesets*", "gh api*-X DELETE*", "gh api*--method DELETE*", "gh release*", "gh secret*",
+]

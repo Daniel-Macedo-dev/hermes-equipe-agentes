@@ -1,0 +1,102 @@
+# COORDINATOR profile (ours is called `workshop`; here `coordinator`). Safe defaults: docs/modo-autonomo.md says what our real, unattended one changes.  <HERMES_HOME>/profiles/coordinator/config.yaml
+# It runs in a NEUTRAL working folder (see hermes/infra-cwd/AGENTS.md) that belongs to no product.
+# Owns: the shared core (team repo), profile creation, boards, the gateway, cross-project priorities.
+# Does NOT: write a product checkout, implement, or dispatch work by hand (the native Kanban dispatcher does that).
+_config_version: 57
+
+model:
+  default: claude-opus-5-5          # strongest model; /reasoning xhigh only for long architecture sessions
+  provider: anthropic               # or the local plugin route, see hermes/providers.md
+agent:
+  reasoning_effort: high
+  clarify_timeout: 3600
+
+# Dispatcher inside the coordinator profile is limited to itself; the HOST-wide dispatcher settings are in the root config.
+kanban:
+  dispatch_profiles: [coordinator]
+  max_in_progress: 1
+  review_dispatch: true
+  dispatch_in_gateway: true
+  orchestrator_profile: coordinator
+  default_assignee: coordinator
+  auto_decompose: false
+
+plugins:
+  enabled: [omh, orca-status, orca-status-panes]
+  entries:
+    omh:
+      settings:
+        omh_home: <USER_HOME>/.omh        # the coordinator's OMH home. Leaders never see this memory: decisions reach them through cards and the vault.
+      allow_tool_override: false
+
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills
+    - <USER_HOME>/.omh/skills
+    - <HERMES_HOME>/skills               # the coordinator also reads the stock Hermes skills
+  auto_load: [regras-da-equipe, mapa-lider]
+  write_approval: true
+  creation_nudge_interval: 40
+
+# --- Delegation: a catalog of child "backends" by task nature. The coordinator picks one with omh_delegate_route; the point is
+# to send open or deep work to a deep model, bounded work to a cheap one and "another family" work to a different vendor.
+delegation:
+  model: claude-sonnet-5-5
+  provider: anthropic
+  reasoning_effort: high
+  subagent_auto_approve: false
+  fallback_providers: []
+  auto_resume: true
+  backends:
+    model_map:
+      default: code
+      options:
+        - {name: code,         description: "Default executor: uncategorized work, large or risky bounded tasks.", provider: anthropic, model: claude-sonnet-5-5, reasoning_effort: high}
+        - {name: bounded,      description: "Closed contract: bug with repro, tests, small scoped change.",         provider: anthropic, model: claude-sonnet-5-5, reasoning_effort: medium}
+        - {name: quick,        description: "Cheap lookups, summaries, mechanical reads.",                         provider: anthropic, model: claude-haiku-5-5,  reasoning_effort: low}
+        - {name: deep,         description: "Open, long or ambiguous investigation or research.",                  provider: anthropic, model: claude-opus-5-5,   reasoning_effort: high}
+        - {name: architect,    description: "Architecture or long design decisions.",                              provider: anthropic, model: claude-opus-5-5,   reasoning_effort: xhigh}
+        - {name: other-family, description: "GPT executor from another model family, or when the Claude window is tight.", provider: openai-codex, model: gpt-6.1-sol, reasoning_effort: medium}
+  backend: model_map
+
+# --- Tools: the coordinator also has kanban + cronjob (it owns the single `retorno-oc` re-wake cron).
+platform_toolsets:
+  cli: [browser, clarify, code_execution, computer_use, connections, cronjob, delegation, file, kanban, memory, session_search, skills, terminal, todo, vision, web]
+web:
+  search_backend: 'nous'              # pick the search/extract backends you actually have
+  extract_backend: 'nous'
+
+# --- Approvals: SAFE DEFAULTS. Approvals are ON (smart asks an auxiliary model and escalates uncertain cases to a person) and a turn nobody
+# can answer (-q, cron, webhook, a Kanban wake) has its dangerous commands DENIED, never auto-approved. Subagents do not inherit an auto-approve.
+# Our own coordinator runs AFK with these turned off: that is an explicit OPT-IN with real risks, documented in docs/modo-autonomo.md.
+# The deny globs below are command-string matches, NOT a sandbox: they do not stop the same action through a script or the file tools.
+approvals:
+  mode: smart
+  timeout: 120
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+  destructive_slash_confirm: true
+  smart_policy: |-
+    Local dev box with a person nearby. APPROVE: `hermes kanban ...` reads; read-only commands (ls/find/grep/cat, git log/show/diff/status)
+    on project paths; test runs whose writes stay in scratch or a worktree. DENY: .env, auth*.json, credentials or token files,
+    forced pushes, deletes outside the project roots. ESCALATE to the person: anything about money, accounts, publication,
+    pushes, or any path outside the project roots.
+  deny:
+    - '*git push --force*'
+    - '*git push -f *'
+    - '*git push -f'
+    - '*push --force-with-lease*'
+    - '*cat *.env*'
+    - '*type *.env*'
+    - '*get-content*.env*'
+    - '*cat *auth*.json*'
+    - '*type *auth*.json*'
+    - '*get-content*auth*.json*'
+    # Add project-specific lines for anything irreversible in YOUR world (a payment route, an external API with side effects, a production deploy):
+    # - '*deploy --prod*'
+
+# MoA presets: see root config. Optional.
+
+security:
+  protected_instruction_files: true

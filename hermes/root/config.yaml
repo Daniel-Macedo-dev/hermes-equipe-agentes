@@ -1,0 +1,190 @@
+# ROOT config of the Hermes home  (<HERMES_HOME>/config.yaml)  — template derived from our real one.
+# The root config is read by the GATEWAY and by the Kanban DISPATCHER. Per-profile configs override model, tools, skills, approvals
+# for that profile only; the dispatcher settings (kanban.*) are ONLY read here, at boot (max_spawn is re-read live per tick).
+# Only the keys that matter for the team model are kept (the stock file has ~2000 lines of commented defaults).
+# Secrets never go here: API keys / OAuth live in .env and auth files that are NOT part of this repo.
+_config_version: 57
+
+# ---------------------------------------------------------------------------------------------------------------------
+# MODEL of the root profile = the coordinator's default. Strongest model: the coordinator makes cross-project decisions.
+model:
+  default: claude-opus-5-5
+  provider: anthropic             # standard route (ANTHROPIC_API_KEY in .env). See hermes/providers.md for the alternatives.
+  base_url: ''
+
+# ---------------------------------------------------------------------------------------------------------------------
+# KANBAN: ONE dispatcher for ALL boards of the host. Nothing else dispatches (the vault, Orca and trackers never do).
+kanban:
+  dispatch_in_gateway: true       # the dispatcher runs inside the gateway process
+  notify_in_gateway: true         # card state changes wake the subscribed leader sessions
+  review_dispatch: true           # cards in `review` are dispatched to the reviewer profile named on the card
+  auto_decompose: false           # leaders cut cards themselves; no automatic decomposition
+  max_in_progress: 10             # host-wide ceiling of running cards (all boards)
+  max_spawn: 6                    # shared worker slots per board; we ran 8 for a day and measured 6 as enough. NO per-area cap:
+                                  # a worker is spawned per card and ends with it (see team/Trabalhadores-por-area in docs/team)
+  dispatch_profiles:              # only these profiles may be spawned as workers. Add the three profiles of every new project.
+    - coordinator
+    - lider-projeto-a
+    - executor-projeto-a
+    - revisor-projeto-a
+    - lider-projeto-b
+    - executor-projeto-b
+    - revisor-projeto-b
+
+# ---------------------------------------------------------------------------------------------------------------------
+# COMPRESSION: the context is compacted when prompt tokens reach threshold x context window. We also switch SESSION by hand at
+# ~250k tokens per call (team rule TR5), because long sessions get slow and lose precision before compaction helps.
+compression:
+  enabled: true
+  threshold: 0.50                 # compact at 50% of the window
+  target_ratio: 0.20              # keep ~20% of the window as recent tail
+  protect_first_n: 3
+  protect_last_n: 20
+  max_attempts: 3
+
+# ---------------------------------------------------------------------------------------------------------------------
+# DELEGATION: short subagents inside a turn (delegate_task). A mid model is the default child; heavy or open-ended work is a
+# Kanban card, not a child. Upgrades are deliberate per call with omh_delegate_route.
+delegation:
+  model: claude-sonnet-5-5
+  provider: anthropic
+  reasoning_effort: high
+  fallback_providers: []          # no paid fallback anywhere: a limit is reported, not bypassed (team rule TR7)
+  auto_resume: true
+
+# SAFE DEFAULTS for the dispatcher and every profile that does not override them: approvals ON, nothing auto-approved when nobody can answer
+# (a Kanban worker is a -q session), instruction files protected. Running unattended on purpose is an opt-in with real risks: docs/modo-autonomo.md.
+approvals:
+  mode: smart
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+security:
+  protected_instruction_files: true
+
+agent:
+  max_turns: 500
+  reasoning_effort: high
+  clarify_timeout: 3600           # the coordinator may wait for the user for up to an hour on a clarify prompt
+
+# ---------------------------------------------------------------------------------------------------------------------
+# AUXILIARY MODEL SLOTS: side jobs Hermes runs with their own model. Rule of thumb we apply:
+#  - slots that DECIDE or JUDGE (approval, mcp, goal_judge) -> a DIFFERENT family than the main model (no self-judging);
+#  - slots that REASON over the work (compression, review, vision, curator, kanban_decomposer, triage_specifier) -> the strong model;
+#  - mechanical slots (titles, query rewrite, tags, monitor, hub search) -> the cheapest/fastest model, low effort.
+auxiliary:
+  vision:               {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high}
+  compression:          {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high, timeout: 600}
+  review:               {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high}
+  background_review:    {provider: anthropic, model: claude-sonnet-5-5, reasoning_effort: ''}   # fork of the session; effort follows the session
+  triage_specifier:     {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high, timeout: 300}
+  kanban_decomposer:    {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high, timeout: 300}
+  curator:              {provider: anthropic, model: claude-opus-5-5, reasoning_effort: high}
+  goal_judge:                       # judges goal-mode cards: another family on purpose
+    provider: openai-codex
+    model: gpt-6-astra
+    reasoning_effort: high
+    timeout: 180
+    max_tokens: 8192
+    fallback_chain: [{provider: anthropic, model: claude-sonnet-5-5}]
+  approval:                         # smart-approval guard: another family on purpose
+    provider: openai-codex
+    model: gpt-6-astra
+    reasoning_effort: high
+    fallback_chain: [{provider: anthropic, model: claude-sonnet-5-5}]
+  mcp:
+    provider: openai-codex
+    model: gpt-6-astra
+    reasoning_effort: high
+    fallback_chain: [{provider: anthropic, model: claude-sonnet-5-5}]
+  skills_hub:           {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+  title_generation:     {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+  memory_query_rewrite: {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+  tts_audio_tags:       {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+  profile_describer:    {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+  monitor:              {provider: openai-codex, model: gpt-6-luna, reasoning_effort: low}
+fallback_providers: []
+fallback_model: {}
+
+# Quick aliases for second opinions (used with /model <alias> or the OMH routes). Names are ours; rename freely.
+model_aliases:
+  r2-code:           {provider: anthropic, model: claude-opus-5-5}
+  r2-counterpoint:   {provider: openai-codex, model: gpt-6-astra}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PLUGINS and SKILLS. OMH is the workflow plugin; omh_home is per profile (see each profile config).
+plugins:
+  enabled:
+    - omh
+    - orca-status             # optional: shows agent state in Orca tabs
+    - orca-status-panes
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills                     # this repo (regras-da-equipe, mapa-lider, kanban-leader-cycle, ...)
+    - <USER_HOME>/.omh/skills                # skills installed by OMH
+  auto_load:
+    - regras-da-equipe
+    - mapa-lider
+  creation_nudge_interval: 15
+
+# MEMORY: small, curated, per profile. Limits keep it from growing into a second knowledge base (the vault is that).
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+
+# TERMINAL: local backend; pass the Orca tab ids through so agents know which tab they live in.
+terminal:
+  backend: local
+  cwd: "."
+  timeout: 180
+  client_env_passthrough: [ORCA_HERMES_PANE, ORCA_HERMES_TAB, ORCA_HERMES_WORKTREE, ORCA_AGENT_PANE, ORCA_TAB_ID, ORCA_WORKTREE_ID]
+browser:
+  cloud_provider: local       # no paid cloud browser by default
+  inactivity_timeout: 120
+tool_loop_guardrails:         # warn early on repeated identical failures; hard-stop only for non-interactive runs
+  warnings_enabled: true
+  hard_stop_enabled: false
+  non_interactive_hard_stop_enabled: true
+  warn_after: {exact_failure: 2, same_tool_failure: 3, idempotent_no_progress: 2}
+  hard_stop_after: {exact_failure: 5, same_tool_failure: 8, idempotent_no_progress: 5}
+code_execution: {timeout: 300, max_tool_calls: 50}
+cron:
+  catch_up_missed: true
+
+# GATEWAY: starts with the PC. The loop watchdogs stop a runaway bot-to-bot loop.
+gateway:
+  allow_all_users: false
+  loop_watchdog: true
+  startup_watchdog: true
+  bot_loop_guard: {enabled: true, max_events: 20, window_seconds: 300, cooldown_seconds: 600}
+  restart_loop_guard: {max_restarts: 3, window_seconds: 60, max_gap_seconds: 300}
+  api_server: {max_concurrent_runs: 10}
+
+# MESSAGING PLATFORMS: all off by default. Enable only the ones you use and keep tokens in .env.
+platforms:
+  telegram: {enabled: false}
+  discord: {enabled: false}
+  slack: {enabled: false}
+  whatsapp: {enabled: false}
+
+# PAID/CREDIT-BASED tools denied by default (a policy, not a Hermes feature: keep it if you want zero surprise bills).
+# tinyfish: {credit_policy: {browser: deny, agent: deny}}
+
+# MOA (mixture of agents) presets: optional counterpoint. The aggregator acts, the reference model advises once per user turn.
+moa:
+  enabled: false
+  default_preset: contraponto
+  presets:
+    contraponto:
+      enabled: true
+      fanout: user_turn
+      degraded_reference_policy: loud
+      aggregator: {provider: anthropic, model: claude-opus-5-5, reasoning_effort: max}
+      reference_models:
+        - {provider: openai-codex, model: gpt-6-astra, reasoning_effort: max, enabled: true}
+
+telemetry:
+  shared_metrics: {enabled: false, send: false}

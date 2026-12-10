@@ -1,0 +1,24 @@
+{
+  "toolPermission": "request-review",
+  "allowNonWorkspaceAccess": false,
+  "permissions": {
+    "deny": [
+      "command(*)",
+      "command(regex:.*)",
+      "write_file(*)",
+      "edit_file(*)",
+      "replace_file(*)",
+      "create_file(*)",
+      "delete_file(*)",
+      "move_file(*)",
+      "rename_file(*)",
+      "read_url(*)",
+      "execute_url(*)",
+      "mcp(*)",
+      "write_file(.git/)",
+      "read_file(<HOME>/.ssh)",
+      "read_file(<HOME>/.config)",
+      "read_file(<HERMES_HOME>)"
+    ]
+  }
+}

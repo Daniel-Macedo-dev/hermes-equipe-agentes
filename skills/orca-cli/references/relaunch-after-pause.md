@@ -1,0 +1,12 @@
+# Relaunching Hermes tabs after a PC pause/shutdown
+
+- A leader (lider-<p>) after a pause gets a NEW session: run only `abrir_perfil.cmd lider-<p> <board> chat` through `relaunch_at_prompt.sh <term> '<command>'` (no -c, no --resume).
+- `relaunch_from_manifest.sh` appends the manifest's `retomar` text verbatim. If that field carries a parenthetical comment, hermes receives it as an argument (`--resume: expected one argument`). Keep `retomar` as the bare command only; put notes in `nota`.
+- Check the tab is at a prompt (`at_prompt.py`) before sending; clients opened with --resume by the relaunch (stale coordinator clients) must be left with Ctrl+D first.
+- Step 0 of the leader's first brief, before any release or GO: `py -3.12 -I -X utf8 <TEAM_REPO>/ferramentas/religar_inscricoes.py --board <b> --perfil lider-<p> --antiga <old session> --nova <this session>` (it takes minutes: run it in the background and poll). Exit 1 = stop and tell the coordinator; release nothing before exit 0. After a PC boot the gateway has already resumed the old session headless (`nucleo/retomada.md`), so this comes first. `--nova` may be left out (it defaults to the profile's newest local session).
+- Send the first brief with `send_pointer.sh`; confirm the draft cleared (`[draft chars=0]`) and the screen shows the agent working.
+- Then update the manifest (abas.json): new session id in `sessao`, old one to `fechadas`; read the new id from the profile's state.db (sessions ordered by started_at, read-only), and run `religar_inscricoes.py --board <b> --perfil <p> --antiga <old> --nova <new>` (all four args are required) and resume the leader's paused cron (`hermes -p <p> cron resume <id>`).
+- Finally check `orca terminal list --include-visual-layouts` for duplicate tab titles and close stray tabs with `orca terminal close --terminal <h> --tab`.
+- Context switch (not a pause): Ctrl+D on the leader tab does NOT stop the old session; the gateway keeps waking it through the board subscriptions until `religar_inscricoes.py` moves them, so run it right after the pointer (it takes minutes: run it in the background).
+- Keep the pointer short and point at a notes file: a pointer that quotes a risky command (e.g. `git branch -D`) makes the coordinator's approval guard escalate to the user, and the switch stalls while the user is away.
+- Hold the leader's card release until pre-release infra changes land; tell it explicitly ("do NOT release any card yet ... I will send GO").

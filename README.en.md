@@ -1,0 +1,81 @@
+# Hermes: a per-project agent team (configuration and way-of-working manual)
+
+This repository is a **manual with ready-made files** for setting up a Hermes agent team: one coordinator and, per project, a leader, an executor and a reviewer.
+It ships configs, SOULs, skills, the card contract, the tools that render profiles from a project registry, and an infrastructure diagram.
+Only private data was removed (project names, paths, ids, secrets, memories); the structure is the real one. Main docs are in Brazilian Portuguese: [README.md](README.md).
+
+## How to use it
+
+**Who it is for:** whoever answers for one or more software projects and wants to delegate the work to Hermes agents without losing control of money, accounts and publication. You are the **responsible person**: the agents decide and log the rest.
+
+**Four steps to start:**
+
+1. **Read** the 8-line model below, [docs/modelo-da-equipe.md](docs/modelo-da-equipe.md) and [docs/seguranca.md](docs/seguranca.md) (what is a real boundary and what is only an instruction).
+2. **Install** Hermes and pick a provider ([docs/tecnologias.md](docs/tecnologias.md), [hermes/providers.md](hermes/providers.md)). The shipped defaults ask for confirmation before dangerous commands.
+3. **Create the profiles of your first project** from the templates (quick start A below; B for the full setup, [docs/novo-projeto.md](docs/novo-projeto.md)).
+4. **Give the first objective to the coordinator** (session opened in `hermes/infra-cwd/`). It creates the board, the leader plans the cards, the executor writes code in the card's worktree, the reviewer gives the verdict. You are consulted only about money, accounts, publication and priority.
+
+| I want to... | Go to |
+|---|---|
+| understand roles and the card flow | `docs/modelo-da-equipe.md`, `team/nucleo/` |
+| configure a profile | `hermes/templates/`, `hermes/profiles/` (rendered examples) |
+| register a project | `team/projetos/`, `team/papeis/projeto_modelo.toml` |
+| read the team rules and skills | `skills/` (see `regras-da-equipe`) |
+| operate as the coordinator | [docs/coordenador.md](docs/coordenador.md) |
+| run without confirmations (optional, risky) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
+
+> **Security warning.** The shipped defaults keep approvals **on** (`approvals.mode: smart` or `manual`), protected instruction files **on**, and **no auto-approval** for turns nobody can answer (a dangerous command is **refused** there). Agents with a terminal can delete or change files on your machine: run them as a user or in a container without access to what matters. **The reviewer is read-only by instruction, not by sandbox.** The `deny` command lists compare strings and do **not** stop the same effect through a script or the file tools. Likewise, the `deny` rules of external consultants (for example `agy --settings`) block writes and command execution, **not reads**: run them with a verified settings file in an isolated folder that exposes only approved material ([docs/coordenador.md](docs/coordenador.md)). For a real boundary, see [docs/seguranca.md](docs/seguranca.md). The unattended mode we run is an **optional, risky** choice, documented in [docs/modo-autonomo.md](docs/modo-autonomo.md): read it before turning any confirmation off. `team/ferramentas/oc_run.py` refuses to start without an `opencode.json` with explicit `edit`/`bash` permissions in a worktree under `.worktrees/`; it is a convenience envelope, **not a sandbox**.
+
+> **Never publish evidence.** Receipts, transcripts, screenshots, evidence bundles and session/Kanban databases can hold paths, names, tokens and customer data. The `.gitignore` here already excludes them; keep it in your own team repo and review every file before `git add`.
+
+![Architecture](docs/arquitetura.png)
+
+## The model in 8 lines
+
+1. One **coordinator** profile owns the shared infrastructure and talks to the responsible person.
+2. Each project has its own profile set: `lider-<project>`, `executor-<project>`, `revisor-<project>`, with its own **Kanban board**, checkout, SOUL, memory and OMH home.
+3. The **leader** plans and cuts cards. The **executor** is the card's Kanban worker and drives **OpenCode**, which writes the code in the card's git worktree.
+4. The **reviewer** gives a verdict on the exact SHA and should be a different model family from the code writer. In our setup R1 reviews run on a fresh Claude session and R2 (risky) cards add a second family.
+5. Approved work lands through a **pull request** (the reviewer opens it, arms auto-merge, the card completes only on `MERGED`) or a local fast-forward.
+6. **External consultants** (Claude Code, Codex CLI, Antigravity CLI) read and give opinions only, by instruction.
+7. State lives in **Obsidian** (one vault per project) and Git, not in chat history. Sessions are switched around **250k tokens** from a `RETOMAR` block.
+8. The **responsible person** decides money, accounts, publication, priority and the reversal of their own decisions; agents decide and log everything else (an `AUTO-DECIDED` line with the reason and how to undo).
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `hermes/root`, `hermes/templates`, `hermes/profiles` | Commented root config; per-role config + SOUL templates; rendered examples (`coordinator`, `*-projeto-a`, `*-projeto-b`, `revisor-codex`). |
+| `hermes/providers.md` | Providers: our optional local route and the standard Anthropic/OpenAI alternatives. |
+| `team/` | Team core: `nucleo/` rules, `papeis/` role defaults + project template, `projetos/` registry (two examples), `ferramentas/` renderer, onboarding, OpenCode envelope, cron return loop. |
+| `skills/` | The skills (team rules, leader map, kanban-leader-cycle, spec gate, sdlc-review, opencode-executor, reviewer copies...). See `skills/README.md`. |
+| `docs/` | Diagram (`.drawio`, `.png`, `.svg`), `tecnologias.md`, `omh.md`, `integracoes.md`, `novo-projeto.md`, `modelo-da-equipe.md`, `coordenador.md`, `seguranca.md`, `modo-autonomo.md`. |
+| `LICENSES/` | Third-party license texts (see `NOTICE.md`). |
+
+## Quick start
+
+**A. Hermes configuration only:** install Hermes (see https://hermes-agent.nousresearch.com/docs), run `hermes model`, create the profiles
+(`hermes profile create lider-<p>` / `executor-<p>` / `revisor-<p>`; avoid `--clone`, it copies `.env`), run `python hermes/render_examples.py`
+(edit the `PROJECTS` list), copy the rendered `config.yaml` + `SOUL.md` into `<HERMES_HOME>/profiles/<profile>/` and fill the remaining `<PLACEHOLDERS>`.
+Create the board with `hermes kanban boards create <p>` and pass `--board` in every Kanban call.
+
+**B. Full setup:** copy `team/` as your team repo, set `ORCH_TEAM`, `ORCH_LAB`, `ORCH_PROJECTS`, `HERMES_HOME`, add a `projetos/<key>.toml`
+(start from `projeto-a.toml` or `projeto-b.toml`, or run `team/ferramentas/onboarding.py <key> --dry-run`), then
+`python team/ferramentas/catalogo_por_papel.py --tudo --projeto <key>` (dry run), `--aplicar` to write (backs up first, `--desfazer <stamp>` restores).
+Install the tools you want from `docs/tecnologias.md`.
+
+## You provide
+
+Your own subscriptions/API keys (kept in each profile's `.env` or OAuth store, never in files), your own paths, projects, repositories and Obsidian vaults, and a GitHub login for the PR flow.
+
+## NOT included
+
+`preparar_oc.py` (imported by `oc_run.py`; you supply your own, and `oc_run.py` refuses to start without it); credentials of any kind; agent memories, session and Kanban databases, logs, OMH/Orca state; local Hermes patches and the local subscription-route plugin; private projects (the `projeto-a`/`projeto-b` examples are invented); the PC rebuild snapshot; skills tied to internal studies; a few private reference files (marked "not published").
+
+## Caveats
+
+Skill and tool texts mention the profile `workshop` (the coordinator) and the coordinator board (`infra` by default; set `ORCH_INFRA_BOARD` to change it): rename the profile. Parts of `team/nucleo` are in Portuguese. Model names are the ones used at the diagram date. The examples were only checked with a dry-run of the renderer against an empty Hermes home. Card ids in examples (`PROJ-123`, `t_xxxxxxxx`) are fictional.
+
+## License
+
+MIT for our material (see `LICENSE`). Third-party material keeps its license and credits: `NOTICE.md` and `LICENSES/`.

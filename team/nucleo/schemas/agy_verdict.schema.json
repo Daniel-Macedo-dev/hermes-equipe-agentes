@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {"type": "string", "enum": ["APPROVE", "CHANGES_REQUIRED"]},
+    "commit_sha": {"type": "string", "description": "the full reviewed commit SHA, copied exactly from the prompt"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {"type": "string", "enum": ["must", "should", "nice"]},
+          "where": {"type": "string"},
+          "what": {"type": "string"}
+        },
+        "required": ["severity", "where", "what"]
+      }
+    }
+  },
+  "required": ["verdict", "commit_sha", "findings"]
+}

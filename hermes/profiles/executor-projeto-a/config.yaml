@@ -1,0 +1,84 @@
+# Role template: EXECUTOR  (profile name: executor-projeto-a)
+# The executor is the Kanban WORKER for [impl] cards of board projeto-a. It does not write product code itself:
+# it launches OpenCode (team/ferramentas/oc_run.py) inside the card's git worktree, verifies, commits and requests review.
+# Defaults come from team/papeis/padrao.toml [papel.executor.config].
+_config_version: 57
+
+# --- Model: a mid model is enough because the heavy code writing happens in OpenCode. Cheaper and faster than the leader.
+model:
+  default: claude-sonnet-5-5
+  provider: anthropic                       # or the local plugin route, see hermes/providers.md
+agent:
+  reasoning_effort: medium
+
+# --- Memory off: workers never keep memory (they would leak one card's context into the next). No skill_manage either.
+memory:
+  memory_enabled: false
+
+# --- Goal judge: goal-mode cards (`--goal --goal-max-turns 8`) are judged by an auxiliary model.
+# We keep the judge on the same family as the worker's quota, so a 429 on the other family never stops the loop.
+auxiliary:
+  goal_judge:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    reasoning_effort: medium
+  background_review:
+    provider: anthropic
+    model: claude-sonnet-5-5
+
+# --- Plugins: guarda-q is a small gate plugin of ours (refuses commands the unattended worker cannot answer); optional.
+plugins:
+  enabled:
+    - omh
+    # - guarda-q
+  entries:
+    omh:
+      settings:
+        omh_home: <HERMES_HOME>/profiles/executor-projeto-a/omh_home
+
+# --- Skills: the executor loads only what the card pins (1-3) plus these two. Everything else is disabled to keep the
+# prompt small and to stop the worker from wandering (our real profile disables ~190 skills; list yours with `hermes skills list`).
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills
+    - <USER_HOME>/.omh/skills
+  auto_load:
+    - regras-da-equipe
+    - before-you-code
+  # disabled:               # example: disable what an executor never needs
+  #   - kanban-leader-cycle
+  #   - portao-especificacao
+
+# --- Tools: minimal. The worker uses the kanban_* worker tools that Hermes injects, terminal and file.
+platform_toolsets:
+  cli: [omh]
+terminal:
+  client_env_passthrough: [ORCA_HERMES_PANE, ORCA_HERMES_TAB, ORCA_HERMES_WORKTREE]
+
+# --- Approvals: SAFE DEFAULTS. A Kanban worker is a -q session with nobody to answer, so under `deny` a dangerous command is
+# REFUSED, not auto-approved. The worker must find another way or block the card. The worker NEVER pushes and never reads credentials.
+# The deny globs are command-string matches, NOT a sandbox (they do not stop the same action through a script or the file tools).
+# Running the worker fully unattended (mode off / approve) is an explicit OPT-IN: read docs/modo-autonomo.md first.
+# Add project-specific denies here (for example a port or container that holds real data: '*docker compose down*').
+approvals:
+  mode: smart
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+  deny:
+    - 'git push*'
+    - '*git* push *'
+    - '*git* push'
+    - 'gh *'
+    - '*&& gh *'
+    - '*; gh *'
+    - '*| gh *'
+    - '*cat *.env*'
+    - '*type *.env*'
+    - '*get-content*.env*'
+    - '*cat *auth*.json*'
+  # No command_allowlist on purpose. Do NOT allow a whole category such as "script execution via -e/-c flag": it approves every
+  # `python -c`, `node -e`, `bash -c` ... for good, including ones that write outside the worktree. If a worker truly needs one
+  # exact command, approve it once at the prompt, or run it yourself.
+security:
+  protected_instruction_files: true

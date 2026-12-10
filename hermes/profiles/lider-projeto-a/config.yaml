@@ -1,0 +1,79 @@
+# Role template: PROJECT LEADER  (profile name: lider-projeto-a)
+# Placeholders: projeto-a  projeto-a  <HERMES_HOME>  <REPO_ROOT>  <USER_HOME>
+# One leader per project. Own profile = own SOUL, memory, OMH home, sessions.
+# These values are the "leaf" defaults of team/papeis/padrao.toml [papel.lider.config];
+# render_papel.py writes them with `hermes config set`. Edit the toml, not each profile, once you use the renderer.
+_config_version: 57
+
+# --- Model: the leader plans, cuts cards, reviews verdicts and integrates. Give it the strongest model you can afford.
+model:
+  default: claude-opus-5-5          # swap for your strongest model
+  provider: anthropic               # standard route. Needs ANTHROPIC_API_KEY in <HERMES_HOME>/profiles/lider-projeto-a/.env (never in this file).
+  # Our own setup uses a local plugin route instead: provider: claude-subscription-directsdk-experimental
+  # (see hermes/providers.md). It is optional and NOT part of this repo.
+agent:
+  reasoning_effort: high
+  clarify_timeout: 180              # seconds a clarify prompt waits before the leader moves on
+
+# --- Delegation: short subagents inside the leader's turn (delegate_task). A mid model is the default child.
+# Deliberate upgrades (Opus/other family) are made per call with omh_delegate_route(set) then delegate_task, then clear.
+delegation:
+  model: claude-sonnet-5-5
+  provider: anthropic
+  reasoning_effort: high
+  auto_resume: true
+
+# --- Plugins. OMH (Oh My Hermes) gives routing skills and omh_* tools. base-do-cartao is OUR small plugin that creates the
+# card branch at the card's `## BASE` sha inside kanban_create (see team/ferramentas/base_do_cartao.py); drop it if you do not use BASE shas.
+plugins:
+  enabled:
+    - omh
+    # - base-do-cartao
+  entries:
+    omh:
+      settings:
+        omh_home: <HERMES_HOME>/profiles/lider-projeto-a/omh_home   # OMH state + memory are per profile, never shared
+
+# --- Skills. external_dirs = shared catalog (read-only for the profile). auto_load = loaded in every session of this role.
+skills:
+  external_dirs:
+    - <REPO_ROOT>/skills                    # this repo skills/ folder (regras-da-equipe, mapa-lider, kanban-leader-cycle, ...)
+    - <USER_HOME>/.omh/skills               # skills installed by OMH
+  auto_load:
+    - regras-da-equipe                       # team rules, outranks briefs and memory
+    - mapa-lider                            # situation -> skill map
+    - kanban-leader-cycle                   # the leader's loop on a board
+
+# --- Tools: the leader needs kanban, delegation, file, terminal, skills, memory. Keep the list explicit.
+platform_toolsets:
+  cli: [browser, clarify, code_execution, cronjob, delegation, file, kanban, memory, omh, session_search, skills, terminal, todo, vision, web]
+kanban:
+  auto_subscribe_on_create: true            # the leader is woken when a card it created changes state
+
+# --- Approvals: SAFE DEFAULTS. Approvals are ON (smart | manual | off, see the Hermes security docs) and a turn nobody can answer
+# (Kanban worker, -q, cron, webhook) has its dangerous commands DENIED, never auto-approved.
+# Running unattended on purpose (mode off, auto-approve, no instruction-file protection) is an explicit OPT-IN with real risks:
+# read docs/modo-autonomo.md first. The deny globs below are command-string matches, NOT a sandbox: they do not stop the same
+# action through a script, an interpreter or the file tools.
+approvals:
+  mode: smart
+  single_query_mode: deny
+  unattended_mode: deny
+  cron_mode: deny
+  destructive_slash_confirm: true
+  deny:
+    - '*git push --force*'
+    - '*git push -f *'
+    - '*push --force-with-lease*'
+    - '*cat *.env*'
+    - '*type *.env*'
+    - '*get-content*.env*'
+    - '*cat *auth*.json*'
+    - '*type *auth*.json*'
+    - '*get-content*auth*.json*'
+security:
+  protected_instruction_files: true         # AGENTS.md/CLAUDE.md/SOUL.md edits go through the native gate (opt-out: docs/modo-autonomo.md)
+
+# --- Orca: pass the tab ids through so the leader runs inside its Orca tab.
+terminal:
+  client_env_passthrough: [ORCA_HERMES_PANE, ORCA_HERMES_TAB, ORCA_HERMES_WORKTREE]

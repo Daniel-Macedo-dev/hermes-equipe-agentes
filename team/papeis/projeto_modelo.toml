@@ -1,0 +1,208 @@
+# MODELO de cadastro de projeto novo (F_BASE_COMPARTILHADA_ESPEC 1.4). Nao e um projeto: fica em papeis/, fora de projetos/ (painel e render leem todo projetos/*.toml).
+# ferramentas/onboarding.py le este arquivo: troca @CHAVE@ @NOME@ @TRACKER@ @LIDER@ @EXECUTOR@ @REVISOR@ @CHECKOUT@
+# @STAGING@ @ABA@ e ativa as linhas que comecam por `#@ `. Um `board` no toml basta para o laco unico retorno-oc do
+# coordenador; projeto novo NAO instala plugin portao-* nem cria cron por lider.
+# Papeis, modelos, delegacao, fallback e deny vem de papeis/padrao.toml; o elenco, de papeis/elenco_padrao.toml.
+# Para fixar um valor so deste projeto: [perfis.<perfil>.config] "<chave.do.config>" = valor. Pausa: `pausado = "<razao>"`.
+#@ chave = "@CHAVE@"
+#@ nome = "@NOME@"
+#@ tracker = "@TRACKER@"            # prefixo de titulo dos cartoes se nao houver projeto no tracker
+#@ board = "@CHAVE@"                  # board Kanban proprio (criar: hermes kanban boards create @CHAVE@)
+portao_modo = "aviso"                 # pre-review: so avisa; bloqueia apenas falha de teste causada pelo cartao
+
+[responsavel]
+#@ perfil = "@LIDER@"                 # perfil Hermes lider isolado (home, omh_home e memoria proprios)
+#@ aba_orca = "@ABA@"
+
+[repositorio]
+#@ checkout = "@CHECKOUT@"
+ramo_integracao = "main"
+escritor_unico = "responsavel"
+# PR flow (OFF by default): turn it on here, in this table, only when the repo is on GitHub, nothing deploys from
+# ramo_integracao (a merge that publishes keeps its own gate), the revisor profile has a gh login and a first PR was tried:
+#   remoto = "<owner>/<repo>"   |   fluxo_integracao = "pr"   |   completion_contract = "<owner>/<repo>"
+# The render then gives revisor-<p> the push of wt/<id> and the `gh pr merge` key (papeis/padrao.toml [fluxo_pr.revisor.config]; no
+# per-profile override). Flow: nucleo/revisao_integracao.md item 3 "PR flow"; the leader keeps only exceptions.
+#@ staging_raiz = "@STAGING@"   # nao criado: cada cartao cria o seu staging exclusivo
+
+[validacao]
+python = "(a definir: comando de testes do projeto)"
+lint = "(a definir: comando de lint/compilacao do projeto)"
+
+[contexto]
+#@ tarefa = "@CHECKOUT@/TAREFA.md"
+pacote = "(a definir: pasta do pacote de contexto do projeto)"
+
+[permissoes]
+proibido = ["rede", "credenciais (auth.json, .env)", "remoto git / push", "outros projetos", "perfis default e workshop", "restart do gateway"]
+# deny = []   # padroes de approvals.deny de TODOS os perfis do projeto (ex.: rota de dinheiro); somam ao padrao do papel
+
+[verificacao]
+entrada = "sha base do commit inicial + TAREFA.md (versao deste contrato) + workspace exclusivo do cartao"
+comando = ["(a definir: comandos de teste e lint)", "git diff --name-only <base>..HEAD  (conferir caminhos permitidos)"]
+criterio = "reprova se: qualquer comando sair != 0; diff tocar fora dos caminhos permitidos; o autocheck do autor faltar. Autocheck do autor nao substitui o revisor de outra familia"
+evidencia = "comentario no cartao com sha do commit, sha base, comandos e exit codes, saida resumida; veredito do revisor ao lado do commit"
+#@ retorno = "veredito do revisor volta ao @LIDER@ pela rota nativa configurada; falha estruturada (esperado, observado, escopo) em comentario do cartao"
+aceite_vinculado = "o aceite guarda: sha revisado, versao deste contrato e TAREFA.md, base; se qualquer um mudar, o aceite cai e a unidade volta a revisao"
+falha_repetida = "2a falha pela mesma causa: o lider faz diagnostico e replanejamento e registra a nova hipotese; sem solucao nova, block_kind explicito; needs_input so se a decisao for do responsavel"
+max_rodadas_correcao = 2
+
+[papeis.lider]
+#@ perfil = "@LIDER@"
+#@ dono = "o responsavel (decide prioridade); o lider responde pelo ciclo do projeto @CHAVE@"
+#@ fontes = ["@CHECKOUT@", "board Kanban @CHAVE@", "<TEAM_REPO>/nucleo", "este toml"]
+entrega = "cartao pai e filhos com dependencias; integracao serial so com sha revisado == sha integrado; recibo no cartao"
+#@ permissoes = "escreve o checkout @CHAVE@ (escritor unico); cria e integra cartoes do board @CHAVE@; nao le nem escreve homes, memoria ou board de outro projeto; sem rede, sem credenciais; unidade longa vai para cartao, nao para o turno"
+quando_faltar_dado = "registrar a lacuna no cartao e devolver ao responsavel; nao inventar nem ampliar escopo; needs_input apenas com decisor o responsavel confirmado"
+
+[papeis.executor]
+#@ perfil = "@EXECUTOR@"   # assignee do cartao [impl]; modelo/provider/esforco vem do perfil, sem override (nucleo/contrato_cartao.md)
+#@ dono = "@LIDER@"
+fontes = ["corpo do cartao", "workspace exclusivo do cartao", "TAREFA.md", "AGENTS.md do checkout"]
+#@ entrega = "commit candidato + HANDOFF; termina com kanban_request_review(reviewer=\"@REVISOR@\"). Leaf verifier card (forma folha: [dominio], [produto], [qa]): no goal mode, no commit, no PR; report and fix-card bodies copied to <EXPORTS>/@NOME@_Cards/<id>/, then kanban_complete(metadata={veredito, head_verificado, achados, anexos})"
+permissoes = "so o workspace do cartao; proibido memory, skill_manage, delegate_task, claude -p, codex exec, kanban_complete do proprio cartao (except a leaf verifier card [dominio]/[produto]/[qa]: read-only, no commit, ends with kanban_complete and its findings); sem rede; sem integrar"
+quando_faltar_dado = "kanban_block com block_kind explicito e a lacuna descrita; nao adivinhar requisito"
+
+[papeis.revisor]
+#@ perfil = "@REVISOR@"
+#@ dono = "@LIDER@ (aciona a revisao); familia diferente da do executor"
+fontes = ["commit e sha citados no pedido de revisao", "TAREFA.md", "contrato [verificacao]"]
+entrega = "veredito APPROVED | APPROVED_WITH_LIMITS | CHANGES_REQUIRED com achados (esperado, observado, escopo) sobre o sha exato"
+permissoes = "somente leitura; sem memoria persistente (revisao por chamada); nao edita codigo; nao integra"
+quando_faltar_dado = "veredito CHANGES_REQUIRED/INCONCLUSIVO citando o dado ausente; nunca aprovar por suposicao"
+
+# ---------------------------------------------------------------------------
+# CATALOGO: base geral inteira por skills.external_dirs do perfil lider; estas listas sao o PISO verificavel, nunca teto.
+[[skills.comuns]]
+nome = "hermes-agent"
+caminho = "profiles/workshop/skills/autonomous-ai-agents/hermes-agent"
+[[skills.comuns]]
+nome = "requesting-code-review"
+caminho = "profiles/workshop/skills/software-development/requesting-code-review"
+[[skills.comuns]]
+nome = "omh-code-review"
+caminho = "~/.omh/skills/reviewer/omh-code-review"
+
+# ---------------------------------------------------------------------------
+# ELENCO declarado (padroes em papeis/elenco_padrao.toml; aqui so id, perfil, skills e ativo). Ativos desde o dia 1: impl,
+# revisao, integracao, arquitetura, produto (arquitetura/produto = own cards on the executor, see elenco_padrao.toml forma). O lider liga `ativo` e preenche `skills` quando a stack pedir; o validador
+# (catalogo_por_papel.py --tudo --projeto <p>) confere que cada skill carrega no perfil. Nenhum papel e obrigatorio.
+[elenco]
+#@ lider = "@LIDER@"
+#@ aba_lider = "@ABA@"
+#@ revisor = "@REVISOR@"
+
+[[elenco.papel]]
+id = "impl"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = true
+
+[[elenco.papel]]
+id = "revisao"
+perfil = "@REVISOR@"
+skills = ["omh-code-review", "omh-verification-gate"]
+ativo = true
+
+[[elenco.papel]]
+id = "integracao"
+perfil = "@LIDER@"
+skills = []
+ativo = true
+
+[[elenco.papel]]
+id = "arquitetura"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = true
+
+[[elenco.papel]]
+id = "produto"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = true
+
+[[elenco.papel]]
+id = "tela"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = false
+
+[[elenco.papel]]
+id = "direcao"
+perfil = "@LIDER@"
+skills = []
+ativo = false
+
+[[elenco.papel]]
+id = "dominio"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = false
+
+[[elenco.papel]]
+id = "pesquisa"
+perfil = "@LIDER@"
+skills = ["omh-web-research"]
+ativo = false
+
+[[elenco.papel]]
+id = "seguranca"
+perfil = "@REVISOR@"
+skills = ["omh-security-safety-review"]
+ativo = false
+
+[[elenco.papel]]
+id = "qa"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = false
+
+[[elenco.papel]]
+id = "doc"
+perfil = "@EXECUTOR@"
+skills = []
+ativo = false
+
+# ---------------------------------------------------------------------------
+# ABAS ORCA padrao do projeto. Dado, nao codigo:
+# quem abre ou retoma o projeto cria so as que faltam, uma por funcao, no worktree do checkout; tabId e pagina vivos
+# ficam no manifesto abas.json (env ORCH_ABAS; padrao <TEAM_REPO>/estado/abas.json, fora do Git). modelo = "sim": sessao de agente (usa cota); "nao": leitura nativa.
+# Kanban: o board escolhido no seletor fica salvo por endereco; projetos usam localhost:9119, a infra 127.0.0.1:9119.
+[[orca.aba]]
+#@ titulo = "@ABA@"
+tipo = "hermes"
+modelo = "sim"
+quando = "so na retomada do projeto"
+#@ retomar = "<TEAM_REPO>\\ferramentas\\abrir_perfil.cmd @LIDER@ @CHAVE@ chat"
+
+[[orca.aba]]
+#@ titulo = "OpenCode - @NOME@"
+tipo = "opencode"
+modelo = "sim"
+quando = "sob demanda (o responsavel ou lider); o executor dos cartoes roda sem aba"
+#@ retomar = "orca agent launch --agent opencode2 --worktree path:@CHECKOUT@ --surface terminal --json"
+
+[[orca.aba]]
+#@ titulo = "Kanban — @NOME@ (9119)"
+tipo = "navegador"
+modelo = "nao"
+quando = "sempre que o projeto estiver ativo"
+url = "http://localhost:9119/kanban"
+#@ board = "@CHAVE@"
+#@ retomar = "orca tab create --url http://localhost:9119/kanban --worktree path:@CHECKOUT@ --json"
+
+[[orca.aba]]
+#@ titulo = "Equipe — @NOME@ (9119)"
+tipo = "navegador"
+modelo = "nao"
+quando = "sempre (ativo ou pausado): elenco declarado x trabalho real, somente leitura"
+#@ url = "http://localhost:9119/painel-equipe?profile=workshop&projeto=@CHAVE@"
+#@ retomar = "orca tab create --url \"http://localhost:9119/painel-equipe?profile=workshop&projeto=@CHAVE@\" --worktree path:@CHECKOUT@ --json"
+
+[[orca.aba]]
+#@ titulo = "@NOME@ — previa"
+tipo = "navegador"
+modelo = "nao"
+quando = "se o produto tiver previa web"
+url = "(a definir: URL da previa do produto)"

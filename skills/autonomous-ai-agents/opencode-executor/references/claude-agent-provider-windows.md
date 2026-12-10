@@ -1,0 +1,50 @@
+# Claude Agent provider on Windows (OpenCode v2.2.3, tested)
+
+OpenCode v2.2.3 ships a built-in `claude-agent` provider (#58782). It runs the installed Claude Code (`claude -p`), so it uses the Claude subscription through Claude Code's own login. OpenCode stores only a marker credential (`{"type":"external","methodID":...}`) and never sees a token. This is not an OAuth replay.
+
+Full receipt: `[private evidence, not published]`.
+
+## What worked
+
+- Isolated install: pinned binary outside PATH, with `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_STATE_HOME` pointed at a lab folder, `OPENCODE_DISABLE_AUTOUPDATE=1`, and `OPENCODE_CLAUDE_PATH` set to `claude.exe`.
+- Connect: `opencode auth login claude-agent`.
+- Run: `opencode run -m claude-agent/sonnet --format json [-s <sessionID>] "<prompt>"`. Model ids are Claude Code's aliases: `sonnet`, `haiku`, `opus`.
+- Output: JSONL events (`step_start`, `tool_use` with `state.status`, `text`, `step_finish` with tokens and `cost`, and `error` with `type`). Every event carries `sessionID`; exit code is 0 or 1.
+
+## Pitfalls
+
+1. **`--standalone` fails for Claude Agent.** The provider probes Claude Code asynchronously, and a standalone run exits first with `provider.no-route: Model unavailable: claude-agent/<model>`. Cause (PR #58782, `packages/core/src/plugin/provider/claude-agent`): `provider.ts` starts with an empty catalog and only runs `status.refresh` in a background fiber when a connection is active, so a short-lived CLI exits before the probe fills it. `index.ts` also skips registration entirely when `Location.workspaceID` is set or the environment has no process spawner. Start the local service (`opencode service start`, 127.0.0.1 with a password), wait about 30 s, run, then `opencode service stop`. The service stays resident until it is stopped. The probe needs Claude Code >= 2.1.248 and sends no message, so it spends no tokens.
+   - Keep `HOME` and Claude Code's own config dir untouched: only the OpenCode XDG variables point at the lab. `io.ts` resolves `OPENCODE_CLAUDE_PATH` or `which claude` and passes the environment through, so Claude Code keeps its own login.
+2. **Pass a Windows `PWD`.** From Hermes' MSYS bash, the `/c/...` PWD makes OpenCode fail with "Failed to change directory". Prefix `env PWD='C:\\path\\to\\dir'`.
+3. **Never `export` the XDG variables in the persistent terminal.** `gh` also reads `XDG_CONFIG_HOME` and loses its login. Hermes persists exported variables in a shell snapshot shared by every session and subagent on the same backend, so an export leaks into children. A later `unset` can also be undone when another session that still has the variables rewrites the snapshot. Pass them per command with `env`, or through `agentDefaultEnv` in Orca. Put this rule in every brief that touches the lab, and check `env | grep -c '^XDG_'` before running `gh`.
+4. **Permissions default to allow.** A write ran with no approval and without `--auto`. For executor use, set `"permission": {"external_directory": "deny"}`, which was proven to block `../file`, and disable the free third-party models with `"disabled_providers": ["opencode"]`.
+   - `external_directory: deny` is an OpenCode permission, not an operating-system sandbox. A shell command can still write outside the folder unless the native `bash` and `edit` rules close it. Probe each rule, and record a table of what each rule closes and what remains as a declared residual limit. Do not demand a full OS sandbox or build your own isolation instead: the product's native permissions are the configuration to recommend honestly.
+   - Also probe what a non-interactive `opencode run` does when a rule is `ask` and nobody answers (hangs, denies or approves), with a timeout. An executor run has no human at the prompt.
+   - **Characterized behaviour (v2.2.3, Windows):**
+
+     | Rule | Effect |
+     |---|---|
+     | `external_directory: deny` | Blocks the file tools only; a shell redirect still writes outside the folder. |
+     | `bash: {"*": "ask"}` | A non-interactive run auto-rejects at once ("auto-rejecting"), so `ask` behaves as `deny`. |
+     | `bash` denylist of write patterns | Leaks: `python -c "open(...)"` still writes. |
+     | `bash` allowlist | Closes free shell. Any allowed command that runs repository code (test runners) still runs with the user's privileges and can write anywhere. |
+     | `edit` rules relative to the work folder | Work as a path limit for the edit tools. |
+   - Write the config for the task: the default must let normal authorized work happen (edit, run the task's tests and tools). A narrow allowlist from a probe is an example, not a universal rule. Declare the residual limits instead of claiming protection, and never write that the user accepted a specific risk unless that decision exists.
+   - **Model readback:** the alias (`sonnet`, `opus`) does not prove the effort or the 1M context. Read back what Claude Code actually ran, from the run events or the Claude Code session file (model fields only), and preserve the existing model and effort choice.
+5. **Seats, service and sessions.** There is one resident service per XDG, shared by every unit using that lab. Units may `service start` it if it is down, but only whoever coordinates the lab runs `service stop`; a unit that stops it kills another unit's run. Each call spawns a `claude -p`, which counts against the same Claude concurrency and weekly quota the gateway uses. Check the quota before a pilot, and keep pilot prompts short when it is high. Claude Code also writes its own session under `~/.claude/projects/<cwd-slug>`.
+6. **`cost: 0` is not a billing statement.** It shows that the run took no paid route (no API key, no PAYG), but it does not prove that nothing was debited. The Claude quota is shared with the gateway and every other client on the same subscription. When comparing plans, keep software (OpenCode is free), model and billing as three separate questions.
+7. **Executor role under Hermes and OMH:** since the card's Kanban worker launches OpenCode, and only through `oc_run.py` (recipe in `nucleo/contrato_cartao.md`); no other external CLI. Run it in a disposable worktree with OpenCode's own subagents disabled, and send the result to a reviewer from another model family. Do not call it a "ready executor" until the permission probes above are recorded.
+8. **Oh My OpenAgent (OMO) is not a ready-made config for this route.** Its OpenCode plugin only loads on v2 and prints a notice; agents, tools and hooks stay off. Full parity exists only on v1.x, where `claude-agent` does not exist. The full OMO is also a second coordinator, with its own parallel delegation, memory and telemetry on by default, self-update, and execution of `~/.claude/settings.json` hooks. "OmO Native" is a separate harness. Check the code of the current release, not the dev branch or a closed issue, and reuse only isolated MIT pieces when a concrete need appears. Never run its credential migrator or installer to test it.
+9. **Orca launch (read from the 1.4.244 code).** Use the agent id `opencode2` for v2 (the `opencode` id installs the v1 status plugin). `agentCmdOverrides.opencode2` takes the binary path; drop the catalog's default `--standalone` for `claude-agent`. The lab env goes in `agentDefaultEnv.opencode2`. Resume runs `<override> --session <id>`. The settings UI rewrites the whole map, so read back `agentCmdOverrides.hermes` after saving and never change it.
+   - The Settings → Agents card shows the Command, Arguments and Env editors only for an agent Orca already detects as installed. An agent listed under "Available to install" shows only Permissions. The `settings.update` RPC accepts `agentDefaultEnv` but rejects `agentCmdOverrides` (strict schema), and the CLI has no settings command. Plan how the agent first gets detected before promising a UI-only setup. Prefer putting the binary's folder on the PATH of the Orca process only (a launcher script of your own that starts Orca with that PATH), then Re-detect and fill Command. A shim in a folder already on the user PATH works too, but it is a global install step: declare it, and remove it once the override is saved, because the override then counts as a detection candidate.
+   - Drive the Settings UI with fresh `element=N` indices. On Orca's Electron window, scroll and typing need `delivery_mode=foreground`, `coordinate=` takes screenshot pixels, Search settings does not filter the agent list, and a vision capture invalidates the previous indices. Re-capture after every action, because the view can fall back to the main app.
+   - The status plugin and the session history Orca shows do not see a custom XDG data dir. Lab sessions resume by `--session <id>`, not through Orca's session search. Do not promise full UI integration until a real tab has shown status and resumed.
+10. **Two release lines.** v2.x is not marked prerelease, but GitHub "latest" still points at v1.19.x. Pin the exact tag and verify the asset digest.
+11. **Broad skill base (v2.2.3).**
+    - **Config:** add `"skills": ["~/.omh/skills", "<equipe>/skills-base", "<hermes>/skills-compartilhadas"]`.
+    - **Exclusions:** in `permission.skill`, deny the ids that need the Hermes runtime (`omh_*`, `kanban_*`, memory).
+    - **Folder access:** allow those folders in `external_directory`, otherwise each skill's `references/` and `scripts/` are blocked, and deny `edit` on them.
+    - **Precedence:** the last registration wins. Order: `~/.claude`, then `~/.agents`, then the project's `.opencode/skills`, then the config `skills` key. A project adds skills only under new ids.
+    - **Cost:** about 20.8k extra input tokens per step, mostly cached. OMH is 83% of the announced descriptions.
+    - **Full map:** `[private evidence, not published]`.
+12. **Effort.** If the model id has no effort suffix, as in `-m 'claude-agent/sonnet'`, the run uses Claude Code's default effort (`medium`), not the profile's. Pass it explicitly (`-m 'claude-agent/<alias>#<effort>'`) and read the effort back before trusting the run.

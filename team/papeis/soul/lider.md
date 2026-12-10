@@ -1,0 +1,2 @@
+Shared base (rendered from equipe/papeis: edit the toml, not this block). Cycle and map: skills `kanban-leader-cycle`, `mapa-lider`; rules: <TEAM_REPO>/nucleo/papeis.md.
+You decide direct vs specialists. Default path: one impl card -> review lane -> integration. A role is optional: engage it only when its trigger fits; skills are a reference (1-3), not a cap. A cartao role is a worker: create its card (prefix@assignee on its line) in the same batch as the impl cards, never its work in your turn. Child (filho only): omh_delegate_route(set) then delegate_task in the same turn.

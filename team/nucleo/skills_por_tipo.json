@@ -1,0 +1,129 @@
+{
+  "versao": 2,
+  "origem": "Per-card-type skill suggestions: compact skill extracts per card type plus card pins reach OpenCode (read by preparar_oc.py). A suggestion list only; no card pin, skill receipt or proof artifact is required ('artefato' is informative).",
+  "orcamento_extrato_bytes": 30000,
+  "orcamento_skill_bytes": 3000,
+  "tipos": {
+    "tela-web": {
+      "extrato": "nucleo/extratos/tela-web.md",
+      "cobre": [
+        "make-interfaces-feel-better",
+        "frontend-design",
+        "senior-frontend"
+      ],
+      "pins_padrao": [],
+      "pins_padrao_nota": "emptied after a benchmark: 4 or more pinned skills give about half the gain of 2-3. The writer gets this extract plus 2-3 card pins; the reviewer loads visual-qa and a11y; code cards pin TDD.",
+      "detectar_edit": [
+        "web/src/",
+        ".tsx",
+        ".jsx",
+        ".css"
+      ],
+      "artefato": "OpenCode looked at the render at 390/1440; build + suite once on the final commit (TR9: no PROVA.md/rodada receipt)"
+    },
+    "tela-javafx": {
+      "extrato": "nucleo/extratos/tela-javafx.md",
+      "cobre": [
+        "make-interfaces-feel-better",
+        "ui-ux-pro-max-local-javafx"
+      ],
+      "pins_padrao": [],
+      "detectar_edit": [
+        ".fxml"
+      ],
+      "artefato": "OpenCode looked at the render at 100% and 150%; build + suite once on the final commit (TR9: no VISTO receipt)"
+    },
+    "codigo": {
+      "extrato": null,
+      "cobre": [],
+      "pins_padrao": [],
+      "artefato": "build + suite once on the final commit (.oc/pre_revisao.json, one run per card)"
+    },
+    "especificacao-visual": {
+      "extrato": null,
+      "cobre": [
+        "replica-design",
+        "design-md"
+      ],
+      "pins_padrao": [
+        "replica-diff",
+        "omh-design-quality-gate"
+      ],
+      "artefato": "MEDIDAS.md das referencias citado no cartao (portao-medidas do lider)"
+    }
+  },
+  "skills": {
+    "omh-frontend": "nucleo/extratos/skills/omh-frontend.md",
+    "omh-design-quality-gate": "nucleo/extratos/skills/omh-design-quality-gate.md",
+    "omh-verification-gate": "nucleo/extratos/skills/omh-verification-gate.md",
+    "omh-accessibility-audit": "nucleo/extratos/skills/omh-accessibility-audit.md",
+    "omh-visual-qa": "nucleo/extratos/skills/omh-visual-qa.md",
+    "omh-award-bar-score": "nucleo/extratos/skills/omh-award-bar-score.md",
+    "omh-ai-slop-cleaner": "nucleo/extratos/skills/omh-ai-slop-cleaner.md",
+    "humanizer": "nucleo/extratos/skills/humanizer.md",
+    "marketing-copy-editing": "nucleo/extratos/skills/marketing-copy-editing.md",
+    "claude-design": "nucleo/extratos/skills/claude-design.md",
+    "design-md": "nucleo/extratos/skills/design-md.md",
+    "replica-diff": "nucleo/extratos/skills/replica-diff.md",
+    "replica-design": "nucleo/extratos/skills/replica-design.md",
+    "ui-ux-pro-max-local-web": "nucleo/extratos/skills/ui-ux-pro-max-local-web.md",
+    "make-interfaces-feel-better": "nucleo/extratos/skills/make-interfaces-feel-better.md",
+    "frontend-design": "nucleo/extratos/skills/frontend-design.md",
+    "senior-frontend": "nucleo/extratos/skills/senior-frontend.md",
+    "test-driven-development": "nucleo/extratos/skills/test-driven-development.md",
+    "systematic-debugging": "nucleo/extratos/skills/systematic-debugging.md",
+    "omh-relational-db": "nucleo/extratos/skills/omh-relational-db.md",
+    "ulw-perf": "nucleo/extratos/skills/ulw-perf.md",
+    "omh-failure-signal-audit": "nucleo/extratos/skills/omh-failure-signal-audit.md",
+    "omh-backend": "nucleo/extratos/skills/omh-backend.md",
+    "omh-frontend-refactor": "nucleo/extratos/skills/omh-frontend-refactor.md",
+    "omh-content-operator": "nucleo/extratos/skills/omh-content-operator.md",
+    "omh-app-debugging": "nucleo/extratos/skills/omh-app-debugging.md",
+    "omh-application-threat-model": "nucleo/extratos/skills/omh-application-threat-model.md",
+    "omh-build-failure-triage": "nucleo/extratos/skills/omh-build-failure-triage.md",
+    "omh-commit-pr-authoring": "nucleo/extratos/skills/omh-commit-pr-authoring.md",
+    "omh-data-analysis": "nucleo/extratos/skills/omh-data-analysis.md",
+    "omh-git-workflow": "nucleo/extratos/skills/omh-git-workflow.md",
+    "omh-localization-review": "nucleo/extratos/skills/omh-localization-review.md",
+    "ulw-qa": "nucleo/extratos/skills/ulw-qa.md",
+    "modern-web-guidance": "nucleo/extratos/skills/modern-web-guidance.md"
+  },
+  "so_condutor": [
+    "opencode-executor",
+    "opencode",
+    "kanban-leader-cycle",
+    "sdlc-review",
+    "portao-especificacao",
+    "navegacao-agentes",
+    "skill-scouting",
+    "omh-browser",
+    "codex",
+    "claude-code",
+    "orca-cli",
+    "obsidian",
+    "github",
+    "omh-release-cut",
+    "omh-deploy-and-monitor",
+    "mapa-lider",
+    "regras-da-equipe",
+    "dogfood",
+    "omh-production-audit",
+    "omh-design-orchestration",
+    "app-competitor-evidence",
+    "omh-research-brief",
+    "omh-product-brief",
+    "omh-product-discovery-validation",
+    "omh-idea-to-deploy",
+    "omh-deliverable-package",
+    "reverse-engineer-anything",
+    "omh-web-research",
+    "popular-web-designs",
+    "omh-tech-debt-audit"
+  ],
+  "dirs_skill": [
+    "<TEAM_REPO>/skills-base",
+    "<HERMES_HOME>/skills",
+    "<USER_HOME>/.omh/skills",
+    "<HERMES_HOME>/skills-compartilhadas"
+  ]
+}

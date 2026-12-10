@@ -1,0 +1,30 @@
+# Skills
+
+Este é o conjunto de skills **nossas** que o time executa, com os nomes de projetos removidos. Todas entram nos perfis por `skills.external_dirs`
+(uma skill, um lugar: uma cópia local no perfil sobrepõe a da pasta compartilhada e o Hermes recusa um nome repetido entre pastas).
+
+| Skill | Pasta | Quem usa | Para quê |
+|---|---|---|---|
+| `regras-da-equipe` | `devops/` | todos (auto_load) | Regras da equipe TR1 a TR11, cada uma com o motivo (skills pelo mapa, o que é só do responsável, nativo primeiro, juiz visual, troca de sessão ~250k, idioma, aprova → integra, objetivo GO, commits pequenos por PR). |
+| `mapa-lider` | `devops/` | coordenador, líder (auto_load) | Mapa situação → skill e regras de pins por cartão. |
+| `kanban-leader-cycle` | `devops/` | líder (auto_load) | O ciclo do líder no board: acordar, criar cartões, revisar, integrar, pausas, triagem, objetivo GO. Com `references/`. |
+| `portao-especificacao` | `devops/` | líder | Portão de especificação antes de abrir cartões (design doc, matriz de cobertura, revisores de plano). Inclui material de terceiros (veja `NOTICE.md`). |
+| `sdlc-review` | `devops/` | revisor | Revisão independente de handoffs do Kanban (terceiros, MIT). |
+| `opencode-executor` | `autonomous-ai-agents/` | executor | Contrato de uso do OpenCode dentro do cartão. |
+| `orca-cli` | raiz | coordenador, líder | Comandos do Orca (abas, worktrees, navegador). |
+| `before-you-code` | `software-development/` | executor, revisor (auto_load) | Escopo e seis checagens antes de mexer em código (terceiros, MIT). |
+| `design-doc`, `grill-me` | `shared/` | líder | Planejar antes de abrir cartões; entrevista até fechar um plano (a segunda adaptada de terceiros, MIT). |
+| `omh-*` (6 skills) | `reviewer/` | revisor | Cópias das skills de revisão do OMH (veja `reviewer/README.md`). |
+
+## Skills que o mapa cita e que NÃO estão aqui
+
+Vêm do **OMH** (`omh-plan`, `omh-decide`, `omh-backend`, `omh-frontend`, `omh-web-research`, `ulw-*`...), do próprio **Hermes** (`test-driven-development`,
+`systematic-debugging`, `requesting-code-review`, `github`, `dogfood`...) ou de catálogos públicos (`design-md`, `claude-design`, `make-interfaces-feel-better`...).
+Instale-as pela fonte original. O renderizador avisa (`ERRO ... skill não carrega no perfil`) quando um elenco pede uma skill que não está visível.
+
+Também não publicamos: `skill-scouting` (triagem de posts e repositórios, ligada a estudos internos) e `replica-diff` (fluxo de réplica de um site privado).
+
+## Pins por tipo de cartão
+
+`team/nucleo/skills_por_tipo.json` guarda, por tipo de cartão, um extrato compacto de skills (`team/nucleo/extratos/`, não publicado aqui) e a lista `cobre`.
+Regra aprendida em medição: **2 a 3 pins** rendem mais que 4 ou mais. Cartões de código fixam `test-driven-development`; o revisor carrega `omh-visual-qa` e `omh-accessibility-audit` quando há tela.

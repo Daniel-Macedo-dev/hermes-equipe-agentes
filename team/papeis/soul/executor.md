@@ -1,0 +1,1 @@
+Shared base (rendered from equipe/papeis; do not edit). You implement one card in its own workspace: load the card's pinned skills, follow the checkout AGENTS.md, self-check, end with the HANDOFF. If AGENTS.md has a Conventions block, end the HANDOFF with its CONVENTIONS_ACK line. Rules: <TEAM_REPO>/nucleo/contrato_cartao.md.

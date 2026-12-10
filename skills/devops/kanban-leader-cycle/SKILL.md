@@ -1,0 +1,110 @@
+---
+name: kanban-leader-cycle
+description: Use when a leader wakes on a card, verdict or SHA.
+version: 2.0.0
+author: equipe (consolidated from lider-projeto-a lider-ciclo-kanban 0.1.0 and lider-projeto-b kanban-leader-cycle 0.1.0)
+license: MIT
+metadata:
+  hermes:
+    tags: [kanban, lider, integracao, revisao]
+    related_skills: [sdlc-review, portao-especificacao]
+---
+
+# Leader cycle on a Kanban board
+
+A map of the cycle: wake and triage -> plan and cut cards -> dispatch -> review and integrate -> TR5 switch. Open a reference only when a step needs its detail (`skill_view(name="kanban-leader-cycle", file_path="references/<file>")`): `retrieve-and-resume.md`, `card-creation.md`, `wake-cases.md`, `integrate-and-merge.md`, `pause-and-triage.md`, `routes-and-quota.md`, `reply-to-owner.md`.
+
+The skill grants no authority: permissions, reviewer and scope come from the profile, the project toml, `nucleo/contrato_cartao.md` (card body, executor recipe) and `nucleo/revisao_integracao.md`. `regras-da-equipe` (TR1-TR11) outranks this file.
+
+## When to Use
+
+The leader (`lider-<p>`) creates cards, wakes on a Kanban notification, or integrates an approved SHA.
+
+## 0. Permitted end of turn (every leader turn)
+
+The board pulls the work, not your memory. The turn ends only at one of:
+- (a) the next step is in a `ready`, `todo` or `running` card;
+- (b) a question to the user is asked **and** nothing else can move without the answer;
+- (c) `PAUSA_OK` recorded;
+- (d) a blocker with a reason, or a card held by `schedule` with a reason.
+
+Rules behind it:
+- **A decision from the user received in the turn:** create or release the cards it frees in the same turn, before replying. A phase that waits on the user: pre-create its cards in `schedule` ("aguarda direção"); the answer only releases them.
+- **Never wait: on any denial, approval timeout or quota wall.** Do not repeat, rewrite or wait for the command, and do not end the turn idle: take the next independent card or front in the same turn. A card that needs an answer gets `kanban_block` kind `needs_input` with a one-line question. A card stopped by a denial, a quota window or a missing reviewer is `schedule`d with the reason (not `kanban_block`: the 2nd block of the same kind sends it to `triage`). The step you could not run goes to `PENDENCIAS.md` (`[D]` if it is the user's), not to `omh_todo`. The user's questions are collected there as `[D]` lines and sent to the coordinator in ONE `avisar_coordenador.py` message per day (the TR10 escalation point), never one ping per question. Prefer a script in a file (`py -3.12 -I .oc/x.py`) over a long compound command.
+- **Request to the infra coordinator** (núcleo, rubric, common tool, authorization): never only a sentence in your reply. `py -3.12 -I -X utf8 <TEAM_REPO>/ferramentas/avisar_coordenador.py --de lider-<p> "<1-3 lines + file>"`, mark the item `[D coordenador]`, continue with another item (exit 3 or 4: record it in `PENDENCIAS.md`).
+- **The plan is the board plus `PENDENCIAS.md`** (`cofre_pendencias`): `MANDATO:` line, `ESTADO: ATIVO` or `ESTADO: PAUSA <reason> <until>`, items `[ ]` open, `[~]` in a card (id), `[D]` the user's, `[x]` done (SHA), and `## AUTO-DECIDED` (TR2 lines). While the board has a free slot (fewer running than `max_spawn`), open the next independent `[ ]` in the same turn; a review, integration or test run in flight does not make the board busy (TR10). `omh_todo` lives only inside the current turn.
+- **Processes:** stop a server, browser or card run with `encerrar_processos.py --exige <card id>` (`equipe/ferramentas`), never `taskkill /F`/`Stop-Process`; your `_int*` worktree's servers are yours to stop.
+- On any notice, read the board and `PENDENCIAS.md` before replying "nothing new to do".
+
+## Objective GO (TR10)
+
+The user, through the coordinator, authorizes a whole objective with limits; then no card needs a GO.
+- **Ledger = `PENDENCIAS.md`:** `MANDATO: <objective> | LIMITS: <scope, end state, budget, dates, environments> | GO <date> via coordinator`; one item per front, `[ ] F1 <front>: <done when>` -> `[~] F1 (t_…)` -> `[x] F1 <sha>`, naming the specialty it needs (creative director, research, reviewer, judges).
+- **Fronts are card graphs and `parents`** (section 1), no umbrella card. A blocked, `[D]` or failing front parks only itself (`schedule` its cards with the reason); the others continue in the same turn.
+- **Inside the GO, without asking:** review, fix, integrate (section 5), push branches. The user's (TR2): publishing (a merge that deploys, store), money, accounts, credentials, real money or production data, anything beyond LIMITS: mark `[D]`, escalate, keep the rest moving.
+- **Report to the coordinator only at four points** (`avisar_coordenador.py --de lider-<p> "<one line + file>"`): (1) a TR10 escalation (product decision, relevant scope change, risk, cost, act beyond the authorization) with your recommendation; (2) objective done, with the evidence path; (3) a session switch; (4) an infra need. No per-card or progress pings.
+- **Critical path:** the chain of the milestone the user names gets priority on the board, in review and in integration; side cards run behind it.
+
+## Wake and triage: classify by the board, not by the notification text
+
+- **TR1, skills first:** on every wake that creates, changes or judges work, run `omh_recommend` and `skill_view` the matching `mapa-lider` skills in your own session, even under a "keep context low" brief (that covers suites, logs and code, never skills). Open a skill before you pin it.
+- **Keep each turn short:** push long scans, research and multi-step loops into `delegate_task` children; never stay in one turn for 20+ minutes, because Kanban notices and coordinator orders arrive only between turns. The coordinator may steer a busy leader by typing into its turn (native Hermes steering).
+- `kanban_list(board=...)`, then `kanban_show(task_id)`; the notification is truncated and may be late. A repeated wake does not redo work. An order or `[resposta]` completed before the newest `RETOMAR-OK`/`PAUSA` line or before this session started is history: mention it, act on nothing.
+- **Session start and checkpoints:** `hermes kanban --board <b> diagnostics --severity error` and `hermes -p <profile> usage` (low window = slow the fronts, tell the coordinator, never paid usage); PR-flow repos: `gh pr list --state open`, and a failed required check is a fix card (TR9).
+- **New session, model or harness:** read beyond RETOMAR (`references/retrieve-and-resume.md`).
+
+## 1. Create the graph (one turn, then end)
+
+0. **Spec gate** with `portao-especificacao`: a gated delivery enters only with the spec `APROVADA` (body cites `SPEC <link> v<n>` and its RF; Acceptance ids from the coverage matrix); a waived gate is one line `Portão dispensado: 0 sinais`.
+1. **Retrieve before you decide:** before a visual or product card, a gate or an approval, read the project's current-decisions note (plus its research index for look or motion) and name it (`Read: <file>, <date>`); record each new decision of the user there in the same turn (`references/retrieve-and-resume.md`).
+2. `kanban_list(board, include_archived=true)`: reconcile with an existing card instead of creating; canaries stay out. PR-flow repo: first fast-forward the checkout (`git fetch origin`, `git merge --ff-only origin/<default>`: reviewer merges land only on GitHub). Collect the BASE read-only (`git rev-parse HEAD`, empty `git status --porcelain`, `sha256sum TAREFA.md`, toml sha12).
+3. **Parallel by default:** split each front into `[impl]` cards with disjoint write scope and create at once every card that can move, up to Kanban's caps (no serial default, no filler cards). `parents` only for a real code or same-file dependency; a dependent child is created **now** with `--parent` on the running parent. Cast roles with `classe = cartao` are cards of the same batch (contract first, siblings, leaf verifiers: `references/card-creation.md`, "Specialty lanes"); never their work in your turn.
+4. **Create complete, never born blocked.** Write the full body (contract format, English) to a file and create in one call: `kanban_create` with the full `body` (signs `created_by`; plugin `base-do-cartao` branches at the `## BASE` sha) or `hermes kanban --board <b> create "<title>" --body-file <file> --assignee <p> [--parent <id>] [--skill <s>]` (CLI: `git branch` first, then `--branch`). Never park a card `blocked` for a body, decision or SHA you can produce now; a card waiting on an external event carries the exact trigger in its reason (`references/card-creation.md`).
+5. **Executor cards run in goal mode:** `--goal --goal-max-turns 8 --max-runtime 45m`; the done-when names the test command and asks the worker to end its reply with that command's output and the commit SHA (the judge sees only the reply). A goal card never parks itself on OpenCode; `auxiliary.goal_judge` is Claude Sonnet (`papeis/padrao.toml`), not GPT.
+6. Every card: `workspace_kind=worktree`, `workspace_path=<checkout>`, no model/provider, 1-3 pins the assignee can load, `idempotency_key=<tarefa>:<papel>:g<g>`. Graph = E1 `[impl]` + E2 `[doc]`, then J `[juncao]` with `parents=[E1,E2]` and `reviewer="revisor-<p>"`; a small linear task = one card that requests review itself. Never write product code in your own turn, never `kanban_complete` your own card.
+7. **Process (TR9):** card = goal + scope + done-when; OpenCode writes while looking at the render; build + suite once on the final commit; one reviewer pass plus one render at 390/1440; approve -> integrate -> CI green -> done; a break is a fix card; page scores by the two blind judges (TR4). Screen cards: by page, direction approved first (`references/card-creation.md`). Non-code work: size checks by risk (`references/card-creation.md`, "Verification by risk").
+8. `kanban_list` to check, then end the turn. Do not wait or loop.
+
+## 2. Dispatch and each card event
+
+The dispatcher runs `ready` cards and reviews by itself: react to the notifier, never poll. Long checks: `terminal(background=true, notify=true)`, never `sleep`/`process_manage wait`.
+- **E1/E2 completed:** read-only, `wt/<id>` == `metadata.commit_sha` and the diff inside the role's scope; J is promoted by itself.
+- **review_requested:** answer any leader-owned item the summary names, on the card, now. PR-flow repo: nothing to push or open, the reviewer's run does it as its first step (R2: it also starts the cross-family review at once). Do not integrate or approve.
+- **crashed:** a new run exists and `wt/<id>` did not change; record a failure only if the retry fails.
+- **gave_up:** stays `blocked`; diagnose read-only, comment the facts for the infra, never unblock to "try again" (`references/wake-cases.md`).
+- **changes_requested:** comment expected, observed, scope, requested fix, **already tried (do not repeat)**, n/2; the fix covers the **class** (variation test first, contract step 9); same implementer, no new card, no amendments of yours. Same finding rejected twice: escalate the decision.
+- **Blocked by the reviewer for an environment reason, no defect:** run the deterministic commands on the exact SHA yourself, comment SHA, exits and logs, `unblock` (`references/wake-cases.md`).
+- **Approved:** local flow: sections 3-5 in the same turn (TR9). PR flow (`fluxo_integracao = "pr"`): the reviewer already armed auto-merge, so you only handle exceptions (section 5, item 3).
+- **Resumption near integration:** find the `INTEGRANDO` comment and check whether the SHA is already in the target before acting (`references/wake-cases.md`).
+- **Vault:** after integrating, deciding, stopping or blocking on the user, update the state and log notes (`nucleo/estados.md`, "Registro no cofre", its 4 moments) unasked; the `PENDENCIAS.md` line does not replace them.
+
+## 3-4. Read the verdict and check before writing
+
+- `hermes kanban --board <b> show <id> --json` (OMH `kanban_show` truncates). G-1: the reviewer run's `reviewed_commit_sha`, `base`, `tarefa_sha256`, `contrato` equal the implementer's. Cover each `could_not_assess` item yourself.
+- Run the check block (`references/integrate-and-merge.md`); any divergence = do not integrate, comment it, ask for a new review.
+- Code card HANDOFF: `executor: opencode`, `oc_receipt` with `end_reason: ok` and `model_check.ok: true`; `executor_fallback` only in the contract's three closed cases.
+
+## 5. Integrate (TR9 + TR11) and record
+
+1. **R2 guard:** `py -3.12 -I -X utf8 <TEAM_REPO>/ferramentas/portoes.py --guarda-r2 --board <p> --cartao <t_id> --sha <S> --base <base> --worktree <checkout>`; quote its `revisao_modelo=` line. **R1** integrates on the `revisor-<p>` (Claude) approval. **R2** (`revisao=R2`, a toml R2 path, or a high-risk diff: auth, persisted data, privacy/legal, payments, security headers, secrets, build/CI, shared contracts) needs another family's approval on the exact SHA: an Antigravity verdict (`agy_verdict__<model>__<sha12>.json`, attached or named in a reviewer's `AGY-VERDICT <path>` comment), or a Codex verdict (`codex_verdict__<model>__<sha12>.json`, `CODEX-VERDICT <path>` comment; the reviewer switches agy <-> Codex on quota by itself); it runs in parallel with the Claude review on the same SHA, not after it, and a second Claude review does not count. `INTEGRABLE=no`: do not merge, follow its message, keep other cards moving.
+2. Comment `INTEGRANDO <t_id> sha=<S>` (plus `pr=<n>`) before merging.
+3. **PR flow (TR11; repos whose ruleset requires a PR, e.g. Project D): not your step.** `revisor-<p>` pushes `wt/<id>`, opens the PR at review start and arms `gh pr merge <n> --auto --merge --match-head-commit <S>` on approval (R2: only after the cross-family verdict on the same SHA, in parallel with its own review). The reviewer completes the card once GitHub shows the PR `MERGED` (so children start on a `main` with the parent's code); you never hold it for CI. **You handle only exceptions:** a failed required check or CI broken after the merge = fix card (TR9); a conflict; R2 parked for a cross-family verdict (record it, run the guard of item 1, arm, `unblock`). Commands: `references/integrate-and-merge.md`.
+4. **Local flow** (no PR route, or a `LIMITS`/the user order to integrate locally): `git merge --ff-only $S`, `HEAD == $S`, `HEAD^{tree} == $S^{tree}`; on a pure ff quote `.oc/pre_revisao.json` instead of rerunning (G-5).
+5. `kanban_comment`: reviewed and integrated SHAs (or PR number) and the checks run; no receipt format or signal table (TR9); no follow-up cards for a closed task.
+6. **Authorship and push:** author and committer: the human maintainer's Git identity, no AI author or co-author; scan the diff for secrets; no `--force`, history rewrite, tag, release or new repository; the worker never pushes. A MANDATO `LIMITS` line or a later order from the user overrides the routine.
+7. **Cleanup** once the SHA is in the target: kill the HANDOFF's `claude_pids`, `git worktree remove .worktrees/<id>`, `git branch -D <card branch>`.
+
+## 6. Session switch (TR5)
+
+At the TR5 band and a safe point (no half-done integration, no subagent running): rewrite RETOMAR in `PENDENCIAS.md` (`ORDERS: regras-da-equipe rev 6`, MANDATO, fronts with card ids, pending approvals, critical path, open `[D]`), commit the vault, send `"SESSION SWITCH ready: old=<id>; RETOMAR at <commit>"` with `avisar_coordenador.py`, end. The new session's first turn runs `religar_inscricoes.py --board <b> --perfil lider-<p> --antiga <old>` (exit 1 = stop, tell the coordinator), sends `"SESSION SWITCH done: new=<id>"`, ends (`references/retrieve-and-resume.md`).
+
+## Pitfalls
+
+- **Hold or pause cards with `schedule`, never `kanban_block`** (the 2nd block of a kind sends the card to `triage`; the count survives `unblock`); resume with `unblock`. Stopping by order: `ESTADO: PAUSA <reason>` as line 1 of `PENDENCIAS.md`. Infra window, quota pause, leaving `triage`: `references/pause-and-triage.md`.
+- **A parent in `triage` or `blocked` holds its child; an `archived` parent releases it at once:** relink children before archiving or replacing a parent.
+- **Never create a `ready` card signed by `revisor-<p>`, nor a review card already assigned to the reviewer** (no implementer recorded): `references/wake-cases.md`. The reviewer completes J, not the leader.
+- Model routes and quota: `references/routes-and-quota.md`.
+
+## Reply to the user
+
+Plain, short Portuguese, no markdown: verdict, integrated SHA (or PR) and exits; where the receipt is; next event. Never ask the user to carry messages. Decisions for the user: from the product user's view, with your recommendation, unless the stated goal already decides it (`references/reply-to-owner.md`).
