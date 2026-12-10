@@ -6,6 +6,8 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 
 > Em inglês, resumo curto: [README.en.md](README.en.md).
 
+> **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 6 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
+
 ## Modo de uso
 
 **Para quem é:** para quem responde por um ou mais projetos de software e quer delegar o trabalho a agentes Hermes sem perder o controle de dinheiro, contas e publicação. Você é o **responsável**: os agentes decidem e registram o resto.
@@ -41,9 +43,9 @@ Diagrama editável: [docs/arquitetura.drawio](docs/arquitetura.drawio) (draw.io)
 
 1. **Um coordenador** (perfil Hermes) cuida da infraestrutura compartilhada e conversa com o responsável pelo projeto (você).
 2. **Cada projeto tem o seu conjunto de perfis:** `lider-<projeto>`, `executor-<projeto>`, `revisor-<projeto>`, com **board Kanban**, checkout, SOUL, memória e home do OMH próprios.
-3. O **líder** planeja e corta cartões. O **executor** é o worker do cartão e usa o **OpenCode** para escrever o código num *git worktree* do cartão.
+3. O **líder** planeja e corta cartões **independentes, rodados em paralelo** ([como](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)). Cada cartão tem o seu **executor** (worker), que usa o **OpenCode** para escrever o código num *git worktree* só dele.
 4. O **revisor** dá o veredito sobre o SHA exato. O revisor deve ser de **outra família de modelo** que a de quem escreveu o código. No nosso uso, a revisão R1 roda numa sessão nova de Claude e os cartões R2 (arriscados, quando o diff toca caminhos de risco) acrescentam uma segunda família.
-5. Aprovado, o código entra por **pull request** (o revisor abre o PR, ativa o auto-merge, o cartão só fecha com `MERGED`) ou por *fast-forward* local.
+5. Aprovado, o código entra por **pull request** (a ferramenta do fluxo abre o PR e ativa o auto-merge; o revisor só lê o código; o cartão só fecha com `MERGED`) ou por *fast-forward* local.
 6. **Consultores externos** (Claude Code, Codex CLI, Antigravity CLI) só leem e opinam, por instrução. Não despacham nem editam.
 7. O estado vive em **Obsidian** (um cofre por projeto) e no Git, não no histórico de conversa. Sessões trocam por volta de **250k tokens**, a partir do bloco `RETOMAR`.
 8. O **responsável** decide só dinheiro, contas, publicação, prioridade e a reversão das próprias decisões. O resto, os agentes decidem e registram (linha `AUTO-DECIDED`, com o motivo e como desfazer).

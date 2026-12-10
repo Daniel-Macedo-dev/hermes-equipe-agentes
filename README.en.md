@@ -6,6 +6,8 @@ Only private data was removed (project names, paths, ids, secrets, memories); th
 
 ## How to use it
 
+> **The team works in parallel, not as a queue.** The leader splits an objective into independent cards and runs them at once (up to 6 per board, 10 on the host), each with its own executor, git worktree and OpenCode run; review is per card and starts as soon as that card finishes, and an approved card is merged right away. Timeline, caps and rules (in Portuguese): [docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+
 **Who it is for:** whoever answers for one or more software projects and wants to delegate the work to Hermes agents without losing control of money, accounts and publication. You are the **responsible person**: the agents decide and log the rest.
 
 **Four steps to start:**

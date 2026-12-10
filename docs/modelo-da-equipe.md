@@ -1,6 +1,6 @@
 # O modelo da equipe, como funciona hoje
 
-Complementa o diagrama ([arquitetura.png](arquitetura.png)). As regras completas, no texto original (inglês/português), estão em
+Complementa o diagrama ([arquitetura.png](arquitetura.png)). **Como o time trabalha em paralelo (vários cartões, revisão logo após cada um):** [seção Paralelismo](#paralelismo-como-o-time-trabalha-ao-mesmo-tempo). As regras completas, no texto original (inglês/português), estão em
 [`team/nucleo/`](../team/nucleo/): `papeis.md`, `contrato_cartao.md` (+ `_detalhe`), `revisao_integracao.md`, `estados.md`, `retomada.md`, `glossario.md`.
 
 ## 1. Papéis
@@ -41,6 +41,73 @@ team/projetos/<p>.toml           o que muda neste projeto
 Ensaio por padrão; `--diff` grava diffs; `--aplicar` faz backup antes; `--desfazer <carimbo>` restaura com conferência de sha256.
 O texto do SOUL fora do bloco do elenco nunca é tocado (limite do bloco: 1536 bytes).
 
+## Paralelismo: como o time trabalha ao mesmo tempo
+
+O time **não é uma fila**. Dois níveis de paralelismo valem ao mesmo tempo:
+
+- **Entre projetos:** cada projeto tem o seu conjunto de perfis, o seu board e o seu cofre. Vários projetos andam juntos; o coordenador fica acima de todos.
+- **Dentro de um projeto:** o líder corta o objetivo em cartões **independentes** (escopo de escrita disjunto) e os roda **em paralelo**.
+
+**Regras do paralelismo**
+
+1. **Um worker, um worktree, uma rodada do OpenCode por cartão.** Cada cartão ganha o próprio worker `executor-<p>`, o próprio worktree do Git (`.worktrees/<cartão>`, branch `wt/<cartão>`) e a própria rodada do OpenCode. Nunca dois cartões escrevendo na mesma árvore.
+2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **6 cartões em `running` por board** (`kanban.max_spawn: 6`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado.
+3. **Serializa só na dependência real.** Dois cartões que mexem no mesmo arquivo, tipo ou contrato não são independentes: o líder abre antes um cartão de **contrato** (`[arquitetura]`: ADR + stub commitado) e liga os consumidores com `parents=[...]`. Sem dependência real, não se liga `parents`: o gargalo seria inventado.
+4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (outra família de modelo) lê o **SHA exato**; ele só lê o código e dá o veredito. Ninguém espera o lote inteiro.
+5. **Aprovou → integra na hora.** No fluxo por PR, a ferramenta do fluxo empurra `wt/<cartão>` (o push não é feito pelo revisor), abre o PR, o CI roda e o merge automático entra; o cartão vira `done` com o PR em `MERGED`, o líder é acordado e os cartões que dependiam dele começam.
+6. **Pediu mudanças → só aquele cartão volta.** O cartão volta ao próprio executor com `esperado / observado / escopo`; os outros não param. São 2 rodadas por cartão; na 3ª o executor bloqueia com `ESCALA-2R` e o líder abre o sucessor `g+1` (ver seção 4).
+7. **GO de objetivo (TR10).** O responsável autoriza **um objetivo inteiro**, com limites, pelo coordenador. O líder então roda **todas as frentes** sem pedir aprovação por cartão. Uma frente bloqueada (ou com decisão `[D]` para o responsável) estaciona **só ela**; as independentes seguem no mesmo turno.
+8. **Além dos cartões:** o líder usa `delegate_task` para sub-tarefas curtas (vários ajudantes em paralelo, no mesmo turno) e consultores externos de leitura (Claude Code, Codex CLI, Antigravity CLI). Trabalho longo é sempre cartão.
+
+**Exemplo: objetivo de design**
+
+O líder recebe "renovar a identidade visual do site" e abre 5 cartões de escopos disjuntos, cada um com a especialidade certa do [elenco padrão](../team/papeis/elenco_padrao.toml) (`arquitetura`, `impl` com a especialidade `tela`):
+
+| Cartão | Papel do elenco | Escopo (escrita) |
+|---|---|---|
+| C1 tokens de design | `[arquitetura]` (contrato) | `tokens/` |
+| C2 home page | `[impl]` + `tela` | `pages/home` |
+| C3 componentes | `[impl]` + `tela` | `components/` |
+| C4 movimento (motion) | `[impl]` + `tela` | `motion/` |
+| C5 acessibilidade | `[impl]` + `tela` | `a11y/` |
+
+Os cinco entram em `running` juntos (5 das 6 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
+
+Linha do tempo (cada coluna é uma fatia de tempo; as larguras são ilustrativas):
+
+```
+                              |-> tempo
+C1 tokens (arquitetura)       |========RRRM
+C2 home page (impl+tela)      |============RRRM
+C3 componentes (impl+tela)    |==========RRR<<<<RRM
+C4 motion (impl+tela)         |==============RRRM
+C5 acessibilidade (impl+tela) |=======RRRM
+C6 depende de C1 (parents)    |............======RRRM
+
+=  executor + OpenCode codando no worktree do cartão
+R  revisão do cartão no SHA exato (outra família de modelo)
+<  pediu mudanças: o cartão volta ao executor e a correção é revisada de novo
+M  PR + CI + merge; o cartão fecha e acorda o líder; filhos de `parents` liberam
+.  espera de verdade (parents), o único caso em que o time serializa
+```
+
+Lendo o diagrama: quando C5 termina, C1 a C4 ainda estão codando e a revisão de C5 já está rodando. C3 recebe mudanças, mas C2 e C4 nem sentem. C6 só começa depois do merge de C1 porque depende dele. O lote inteiro nunca é a unidade de espera.
+
+```mermaid
+flowchart LR
+  L[Líder: corta o objetivo em N cartões independentes] --> C1[Cartão 1: executor + worktree + OpenCode]
+  L --> C2[Cartão 2: executor + worktree + OpenCode]
+  L --> CN[Cartão N, até 6 por board]
+  C1 --> R1[Revisão do SHA do cartão 1]
+  C2 --> R2[Revisão do SHA do cartão 2]
+  CN --> RN[Revisão do SHA do cartão N]
+  R1 -- aprovou --> M1[PR + CI + merge, cartão done, acorda o líder]
+  R1 -. pediu mudanças .-> C1
+  R2 -- aprovou --> M2[PR + CI + merge]
+  RN -- aprovou --> MN[PR + CI + merge]
+  M1 -. libera parents .-> D[Cartão dependente]
+```
+
 ## 3. Cartão e Kanban
 
 - **Um dispatcher só** (o Kanban nativo do Hermes, dentro do gateway), para todos os boards. Limites no config raiz: `max_in_progress` (host) e `max_spawn` (por board).
@@ -59,7 +126,7 @@ O texto do SOUL fora do bloco do elenco nunca é tocado (limite do bloco: 1536 b
 - **Correções por geração:** 2 rodadas de `changes_requested` por cartão; na 3ª o implementador bloqueia com `ESCALA-2R` e o líder abre o sucessor `g+1` (no máximo `g2`).
 - **Aprovou → integra na hora (TR9).** Se algo quebrar depois, abre-se um cartão de correção; nada fica parado esperando o líder.
 - **Fluxo local:** `git merge --ff-only <sha>` (mantém o SHA). Cherry-pick/merge mudam o SHA e voltam à revisão.
-- **Fluxo por PR** (`fluxo_integracao = "pr"` no toml): o **revisor** empurra `wt/<id>`, abre o PR, o CI roda, e na aprovação ativa `gh pr merge <n> --auto --merge --match-head-commit <sha>`. Nunca na `main`, nunca `--force`, sem tags. O cartão só conclui com o PR em `MERGED`. O líder só trata exceções. Cerca de deny em `padrao.toml` (`[fluxo_pr.revisor.config]`).
+- **Fluxo por PR** (`fluxo_integracao = "pr"` no toml): a **ferramenta do fluxo** (com o config de push do perfil revisor; o revisor só lê o código) empurra `wt/<id>`, abre o PR, o CI roda, e na aprovação ativa `gh pr merge <n> --auto --merge --match-head-commit <sha>`. Nunca na `main`, nunca `--force`, sem tags. O cartão só conclui com o PR em `MERGED`. O líder só trata exceções. Cerca de deny em `padrao.toml` (`[fluxo_pr.revisor.config]`).
 - **TR11:** commits pequenos, cada um com teste verde, com a identidade Git do mantenedor humano (sem autor de IA), integrados por PR.
 
 ## 5. Estado, retomada e troca de sessão
