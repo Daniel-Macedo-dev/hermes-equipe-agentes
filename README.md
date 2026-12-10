@@ -35,9 +35,9 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 
 > **Nunca publique evidências.** Recibos, transcrições, capturas de tela, pacotes de evidência e bancos de sessão/Kanban podem conter caminhos, nomes, tokens e dados de clientes. O `.gitignore` deste repositório já os exclui; mantenha-o assim no seu núcleo e revise cada arquivo antes de um `git add`.
 
-![Arquitetura](docs/arquitetura.png)
+![Visão geral da equipe de agentes](docs/visao-geral.png)
 
-Diagrama editável: [docs/arquitetura.drawio](docs/arquitetura.drawio) (draw.io) · vetorial: [docs/arquitetura.svg](docs/arquitetura.svg).
+Diagrama detalhado (todos os campos e regras): [docs/arquitetura.png](docs/arquitetura.png) · vetorial: [docs/arquitetura.svg](docs/arquitetura.svg) · editável (draw.io): [docs/arquitetura.drawio](docs/arquitetura.drawio). A visão geral também tem [SVG](docs/visao-geral.svg) e [draw.io](docs/visao-geral.drawio).
 
 ## A ideia em 8 linhas
 

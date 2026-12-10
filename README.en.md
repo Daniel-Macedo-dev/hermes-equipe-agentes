@@ -30,7 +30,9 @@ Only private data was removed (project names, paths, ids, secrets, memories); th
 
 > **Never publish evidence.** Receipts, transcripts, screenshots, evidence bundles and session/Kanban databases can hold paths, names, tokens and customer data. The `.gitignore` here already excludes them; keep it in your own team repo and review every file before `git add`.
 
-![Architecture](docs/arquitetura.png)
+![Overview of the agent team](docs/visao-geral.en.png)
+
+Detailed diagram (all fields and rules): [PNG](docs/arquitetura.png) · [SVG](docs/arquitetura.svg) · editable [draw.io](docs/arquitetura.drawio). The overview also comes as [SVG](docs/visao-geral.en.svg) and [draw.io](docs/visao-geral.en.drawio); the Portuguese version is [docs/visao-geral.png](docs/visao-geral.png).
 
 ## The model in 8 lines
 

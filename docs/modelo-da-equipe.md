@@ -1,6 +1,6 @@
 # O modelo da equipe, como funciona hoje
 
-Complementa o diagrama ([arquitetura.png](arquitetura.png)). **Como o time trabalha em paralelo (vários cartões, revisão logo após cada um):** [seção Paralelismo](#paralelismo-como-o-time-trabalha-ao-mesmo-tempo). As regras completas, no texto original (inglês/português), estão em
+Complementa a [visão geral](visao-geral.png) e o [diagrama detalhado](arquitetura.png). **Como o time trabalha em paralelo (vários cartões, revisão logo após cada um):** [seção Paralelismo](#paralelismo-como-o-time-trabalha-ao-mesmo-tempo). As regras completas, no texto original (inglês/português), estão em
 [`team/nucleo/`](../team/nucleo/): `papeis.md`, `contrato_cartao.md` (+ `_detalhe`), `revisao_integracao.md`, `estados.md`, `retomada.md`, `glossario.md`.
 
 ## 1. Papéis
