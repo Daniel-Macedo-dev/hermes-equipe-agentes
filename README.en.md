@@ -24,6 +24,7 @@ Only private data was removed (project names, paths, ids, secrets, memories); th
 | register a project | `team/projetos/`, `team/papeis/projeto_modelo.toml` |
 | read the team rules and skills | `skills/` (see `regras-da-equipe`) |
 | operate as the coordinator | [docs/coordenador.md](docs/coordenador.md) |
+| update Hermes, OMH, OpenCode and the CLIs without breaking the team | [docs/coordenador.md, section 9](docs/coordenador.md#9-janela-de-atualização-de-ferramentas) (in Portuguese) and the [reference versions](docs/tecnologias.md#versões-de-referência) |
 | run without confirmations (optional, risky) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
 
 > **Security warning.** The shipped defaults keep approvals **on** (`approvals.mode: smart` or `manual`), protected instruction files **on**, and **no auto-approval** for turns nobody can answer (a dangerous command is **refused** there). Agents with a terminal can delete or change files on your machine: run them as a user or in a container without access to what matters. **The reviewer is read-only by instruction, not by sandbox.** The `deny` command lists compare strings and do **not** stop the same effect through a script or the file tools. Likewise, the `deny` rules of external consultants (for example `agy --settings`) block writes and command execution, **not reads**: run them with a verified settings file in an isolated folder that exposes only approved material ([docs/coordenador.md](docs/coordenador.md)). For a real boundary, see [docs/seguranca.md](docs/seguranca.md). The unattended mode we run is an **optional, risky** choice, documented in [docs/modo-autonomo.md](docs/modo-autonomo.md): read it before turning any confirmation off. `team/ferramentas/oc_run.py` refuses to start without an `opencode.json` with explicit `edit`/`bash` permissions in a worktree under `.worktrees/`; it is a convenience envelope, **not a sandbox**.
@@ -78,7 +79,7 @@ Your own subscriptions/API keys (kept in each profile's `.env` or OAuth store, n
 
 ## Caveats
 
-Skill and tool texts mention the profile `workshop` (the coordinator) and the coordinator board (`infra` by default; set `ORCH_INFRA_BOARD` to change it): rename the profile. Parts of `team/nucleo` are in Portuguese. Model names are the ones used at the diagram date. The examples were only checked with a dry-run of the renderer against an empty Hermes home. Card ids in examples (`PROJ-123`, `t_xxxxxxxx`) are fictional.
+Skill and tool texts mention the profile `workshop` (the coordinator) and the coordinator board (`infra` by default; set `ORCH_INFRA_BOARD` to change it): rename the profile. Parts of `team/nucleo` are in Portuguese. Model names are the ones used at the diagram date. The versions of the tools the team runs (Hermes, OMH, OpenCode, Orca, the CLIs) are listed in [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência). The examples were only checked with a dry-run of the renderer against an empty Hermes home. Card ids in examples (`PROJ-123`, `t_xxxxxxxx`) are fictional.
 
 ## License
 
