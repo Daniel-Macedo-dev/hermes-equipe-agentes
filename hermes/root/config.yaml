@@ -114,6 +114,7 @@ model_aliases:
 # ---------------------------------------------------------------------------------------------------------------------
 # PLUGINS and SKILLS. OMH is the workflow plugin; omh_home is per profile (see each profile config).
 plugins:
+  auto_apply: false                         # Hermes >= 1.0.4 auto-updates plugins by default; off keeps every plugin upgrade deliberate (docs/coordenador.md, section 9)
   enabled:
     - omh
     - orca-status             # optional: shows agent state in Orca tabs

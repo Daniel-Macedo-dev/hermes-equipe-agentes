@@ -26,6 +26,7 @@ delegation:
 # --- Plugins. OMH (Oh My Hermes) gives routing skills and omh_* tools. base-do-cartao is OUR small plugin that creates the
 # card branch at the card's `## BASE` sha inside kanban_create (see team/ferramentas/base_do_cartao.py); drop it if you do not use BASE shas.
 plugins:
+  auto_apply: false                         # Hermes >= 1.0.4 auto-updates plugins by default; off keeps every plugin upgrade deliberate (docs/coordenador.md, section 9)
   enabled:
     - omh
     # - base-do-cartao

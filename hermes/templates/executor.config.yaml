@@ -28,6 +28,7 @@ auxiliary:
 
 # --- Plugins: guarda-q is a small gate plugin of ours (refuses commands the unattended worker cannot answer); optional.
 plugins:
+  auto_apply: false                         # Hermes >= 1.0.4 auto-updates plugins by default; off keeps every plugin upgrade deliberate (docs/coordenador.md, section 9)
   enabled:
     - omh
     # - guarda-q

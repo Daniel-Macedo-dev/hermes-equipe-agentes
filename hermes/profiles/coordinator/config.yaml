@@ -22,6 +22,7 @@ kanban:
   auto_decompose: false
 
 plugins:
+  auto_apply: false                         # Hermes >= 1.0.4 auto-updates plugins by default; off keeps every plugin upgrade deliberate (docs/coordenador.md, section 9)
   enabled: [omh, orca-status, orca-status-panes]
   entries:
     omh:

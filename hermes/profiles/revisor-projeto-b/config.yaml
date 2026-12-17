@@ -24,6 +24,7 @@ memory:
   memory_enabled: false                     # one review per call, no persistent memory
 
 plugins:
+  auto_apply: false                         # Hermes >= 1.0.4 auto-updates plugins by default; off keeps every plugin upgrade deliberate (docs/coordenador.md, section 9)
   enabled: []                               # no OMH plugin in the reviewer. Its review skills (omh-code-review, omh-verification-gate ...)
                                             # are COPIED into a reviewer-only dir to keep the catalog small: see skills/reviewer/README.md
 
