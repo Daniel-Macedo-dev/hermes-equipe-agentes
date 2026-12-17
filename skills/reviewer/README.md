@@ -8,7 +8,7 @@ as a separate folder.
 `team/papeis/padrao.toml`, key `skills.external_dirs+`). Hermes refuses a skill name that shows up twice across skill dirs, so never add
 it to a leader or executor profile that already loads the OMH folder.
 
-Each folder is the upstream folder (references included) with one local adaptation: the frontmatter `description` is shortened and the original trigger text is moved inline into the body of `SKILL.md`. Upstream version used: OMH 5.0.3 (installed version; tag/commit not verified). To refresh, re-copy from your OMH install
+Each folder is the upstream folder (references included) with one local adaptation: the frontmatter `description` is shortened and the original trigger text is moved inline into the body of `SKILL.md`. Upstream version used: OMH 5.0.3 (tag `v5.0.3`, commit `27aa09f`). The team now runs OMH 5.0.7, whose installed skill bodies differ from these copies (restructured text); the copies were left as they are, so the hashes below still match. To refresh, re-copy from your OMH install
 (`<USER_HOME>/.omh/skills/...`) and repeat that adaptation; do not edit anything else here.
 
 | skill | SKILL.md sha256 (at export time) |
