@@ -50,9 +50,10 @@ skills:
   #   - kanban-leader-cycle
   #   - portao-especificacao
 
-# --- Tools: minimal. The worker uses the kanban_* worker tools that Hermes injects, terminal and file.
+# --- Tools: minimal. The worker uses the kanban_* worker tools that Hermes injects, terminal and file, plus `vision` so [qa]/visual cards can
+# look at screenshots (vision_analyze).
 platform_toolsets:
-  cli: [omh]
+  cli: [omh, vision]
 terminal:
   client_env_passthrough: [ORCA_HERMES_PANE, ORCA_HERMES_TAB, ORCA_HERMES_WORKTREE]
 

@@ -42,6 +42,9 @@
 "approvals.unattended_mode" = "deny"
 "approvals.cron_mode" = "deny"
 "security.protected_instruction_files" = true
+# [qa] and visual cards run on the executor, which judged screenshots from metrics only when it had no image tool. Every executor gets the
+# native `vision` toolset (vision_analyze). Undo: `hermes -p <profile> tools disable vision --platform cli`.
+"platform_toolsets.cli+" = ["vision"]
 # GPT quota can be short and a judge 429 stops the goal loop; our executors judge goal cards on Claude.
 "auxiliary.goal_judge.provider" = "anthropic"
 "auxiliary.goal_judge.model" = "claude-sonnet-5-5"
