@@ -110,3 +110,4 @@ Load the matching file when the task needs it. The full original is in your team
 - [references/post-task-cleanup.md](references/post-task-cleanup.md): Focal post-task cleanup.
 - [references/quick-commands-inspect-create-verify.md](references/quick-commands-inspect-create-verify.md): Quick Commands: inspect, create, verify.
 - [references/settings-read-write.md](references/settings-read-write.md): Reading Orca settings from profile-state.db, changing them via Settings UI, and checking a project team is really executing.
+- [references/slash-commands-in-open-tab.md](references/slash-commands-in-open-tab.md): Sending `/new` or `/skin` to another leader's open tab.
