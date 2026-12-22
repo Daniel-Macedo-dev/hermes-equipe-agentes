@@ -21,13 +21,13 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 
 | Ferramenta | Versão | Observação |
 |---|---|---|
-| Hermes Agent | v1.0.6 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
-| Oh My Hermes (OMH) | 5.0.7 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
-| OpenCode | 2.6.1 | Versão fixada (`OPENCODE_DISABLE_AUTOUPDATE=1`) e `experimental.subagent_depth: 1`. |
-| Orca | 1.4.313 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
-| Claude Code | 2.1.351 | Atualização nativa (`claude update`). |
-| Codex CLI | 0.178.0 | `exec --json` ganhou tipos de evento. |
-| Antigravity CLI (`agy`) | 1.6.0 | Refaça o teste de `deny` depois de cada atualização. |
+| Hermes Agent | v1.0.8 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
+| Oh My Hermes (OMH) | 6.0.1 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
+| OpenCode | 2.6.6 | Versão fixada (`OPENCODE_DISABLE_AUTOUPDATE=1`) e `experimental.subagent_depth: 1`. |
+| Orca | 1.4.318 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
+| Claude Code | 2.1.354 | Atualização nativa (`claude update`). |
+| Codex CLI | 0.179.0 | `exec --json` ganhou tipos de evento. |
+| Antigravity CLI (`agy`) | 1.6.1 | Refaça o teste de `deny` depois de cada atualização. |
 
 ## Hermes Agent
 
