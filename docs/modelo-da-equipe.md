@@ -51,7 +51,7 @@ O time **não é uma fila**. Dois níveis de paralelismo valem ao mesmo tempo:
 **Regras do paralelismo**
 
 1. **Um worker, um worktree, uma rodada do OpenCode por cartão.** Cada cartão ganha o próprio worker `executor-<p>`, o próprio worktree do Git (`.worktrees/<cartão>`, branch `wt/<cartão>`) e a própria rodada do OpenCode. Nunca dois cartões escrevendo na mesma árvore.
-2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **6 cartões em `running` por board** (`kanban.max_spawn: 6`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado.
+2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **8 cartões em `running` por board** (`kanban.max_spawn: 8`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado.
 3. **Serializa só na dependência real.** Dois cartões que mexem no mesmo arquivo, tipo ou contrato não são independentes: o líder abre antes um cartão de **contrato** (`[arquitetura]`: ADR + stub commitado) e liga os consumidores com `parents=[...]`. Sem dependência real, não se liga `parents`: o gargalo seria inventado.
 4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (outra família de modelo) lê o **SHA exato**; ele só lê o código e dá o veredito. Ninguém espera o lote inteiro.
 5. **Aprovou → integra na hora.** No fluxo por PR, a ferramenta do fluxo empurra `wt/<cartão>` (o push não é feito pelo revisor), abre o PR, o CI roda e o merge automático entra; o cartão vira `done` com o PR em `MERGED`, o líder é acordado e os cartões que dependiam dele começam.
@@ -71,7 +71,7 @@ O líder recebe "renovar a identidade visual do site" e abre 5 cartões de escop
 | C4 movimento (motion) | `[impl]` + `tela` | `motion/` |
 | C5 acessibilidade | `[impl]` + `tela` | `a11y/` |
 
-Os cinco entram em `running` juntos (5 das 6 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
+Os cinco entram em `running` juntos (5 das 8 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
 
 Linha do tempo (cada coluna é uma fatia de tempo; as larguras são ilustrativas):
 
@@ -97,7 +97,7 @@ Lendo o diagrama: quando C5 termina, C1 a C4 ainda estão codando e a revisão d
 flowchart LR
   L[Líder: corta o objetivo em N cartões independentes] --> C1[Cartão 1: executor + worktree + OpenCode]
   L --> C2[Cartão 2: executor + worktree + OpenCode]
-  L --> CN[Cartão N, até 6 por board]
+  L --> CN[Cartão N, até 8 por board]
   C1 --> R1[Revisão do SHA do cartão 1]
   C2 --> R2[Revisão do SHA do cartão 2]
   CN --> RN[Revisão do SHA do cartão N]

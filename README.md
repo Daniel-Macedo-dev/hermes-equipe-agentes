@@ -6,7 +6,7 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 
 > Em inglês, resumo curto: [README.en.md](README.en.md).
 
-> **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 6 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
+> **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 8 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
 
 ## Modo de uso
 
@@ -124,7 +124,7 @@ Tudo foi limpo por regras automáticas e conferido com uma busca de padrões sen
 
 - No texto das skills e das ferramentas aparece o perfil **`workshop`** (= o coordenador, aqui `coordinator`) e o board do coordenador (`infra` por padrão; troque com a variável `ORCH_INFRA_BOARD`). Renomeie o perfil `workshop` para o seu.
 - Parte das skills e dos documentos do núcleo está em português; o que é voltado para agentes está em inglês (regra TR8 das regras da equipe).
-- Nomes de modelos (`claude-opus-5-5`, `gpt-6-astra`...) são os da data do diagrama. Troque pelos seus. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
+- Nomes de modelos (`claude-opus-5-6`, `gpt-6-astra`...) são os da data do diagrama. Troque pelos seus. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
 - Os exemplos foram validados só com um ensaio do renderizador (sem aplicar) em uma cópia vazia do Hermes. Teste num perfil novo antes de usar no seu.
 - Ids de cartões e de tarefas nos exemplos (`PROJ-123`, `t_xxxxxxxx`) são fictícios.
 

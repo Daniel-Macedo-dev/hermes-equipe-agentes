@@ -54,7 +54,7 @@ A cast role with `classe = "cartao"` is a worker: create its card in the same ba
 
 ## Parallel limits
 
-The ceiling is Kanban's (`max_spawn` 6 per board, `max_in_progress` 10 on the host) and the subscription's. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
+The ceiling is Kanban's (`max_spawn` 8 per board, `max_in_progress` 10 on the host) and the subscription's. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
 
 ## Verification by risk (non-code work; code projects keep TR9, R1/R2 and CI unchanged)
 
