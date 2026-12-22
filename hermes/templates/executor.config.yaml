@@ -6,7 +6,7 @@ _config_version: 57
 
 # --- Model: a mid model is enough because the heavy code writing happens in OpenCode. Cheaper and faster than the leader.
 model:
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
   provider: anthropic                       # or the local plugin route, see hermes/providers.md
 agent:
   reasoning_effort: medium

@@ -47,5 +47,5 @@ Active cast (id->class: skills | trigger | not for):
 - revisao->revisao: omh-code-review | every candidate to integrate (R2 if the diff hits r2_caminhos) | not: none, only a reviewed SHA is integrated
 - integracao->direto: - | approved verdict on the SHA | not: an unreviewed or changed SHA
 - arquitetura->cartao [arquitetura]@executor-projeto-a contrato: design-doc | 2+ cards share a type/file/API, or 2+ viable paths: contract first | not: a decided single-file change
-Models (from the real config): revisor-projeto-a=gpt-6-astra/high; delegate_task without a route=claude-sonnet-5-5/high
+Models (from the real config): revisor-projeto-a=gpt-6-astra/high; delegate_task without a route=claude-sonnet-5-6/high
 <!-- elenco:fim -->

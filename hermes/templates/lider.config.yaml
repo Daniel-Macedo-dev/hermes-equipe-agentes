@@ -7,7 +7,7 @@ _config_version: 57
 
 # --- Model: the leader plans, cuts cards, reviews verdicts and integrates. Give it the strongest model you can afford.
 model:
-  default: claude-opus-5-5          # swap for your strongest model
+  default: claude-opus-5-6          # swap for your strongest model
   provider: anthropic               # standard route. Needs ANTHROPIC_API_KEY in <HERMES_HOME>/profiles/lider-<PROJECT>/.env (never in this file).
   # Our own setup uses a local plugin route instead: provider: claude-subscription-directsdk-experimental
   # (see hermes/providers.md). It is optional and NOT part of this repo.
@@ -18,7 +18,7 @@ agent:
 # --- Delegation: short subagents inside the leader's turn (delegate_task). A mid model is the default child.
 # Deliberate upgrades (Opus/other family) are made per call with omh_delegate_route(set) then delegate_task, then clear.
 delegation:
-  model: claude-sonnet-5-5
+  model: claude-sonnet-5-6
   provider: anthropic
   reasoning_effort: high
   auto_resume: true

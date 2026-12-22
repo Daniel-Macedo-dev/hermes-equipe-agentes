@@ -12,7 +12,7 @@ The same idea exists for OpenAI: `provider: openai-codex` uses a ChatGPT subscri
 
 | You have | In `config.yaml` | Secret goes to |
 |---|---|---|
-| Anthropic API key | `provider: anthropic`, `model: claude-opus-5-5` | `ANTHROPIC_API_KEY` in the profile's `.env` |
+| Anthropic API key | `provider: anthropic`, `model: claude-opus-5-6` | `ANTHROPIC_API_KEY` in the profile's `.env` |
 | OpenAI-compatible API (OpenAI, a gateway, a self-hosted server) | `provider: custom` + `base_url` (check the docs for your endpoint) | the key variable your endpoint expects, in `.env` |
 | ChatGPT subscription | `provider: openai-codex` | OAuth stored by `hermes auth` (never in a file you commit) |
 | Several vendors behind one key | `provider: openrouter` | `OPENROUTER_API_KEY` |

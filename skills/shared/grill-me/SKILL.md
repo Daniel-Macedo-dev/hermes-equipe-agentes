@@ -70,7 +70,7 @@ Use quando nenhuma pergunta do design cai nas reservadas ao responsável (passo 
    - o que ler: perguntas, design por seções e código citado;
    - os achados de outros grills que tocam esta frente.
 2. **Rodar.** Use o Claude Code oficial só leitura, a partir do checkout, em background com notify, conferindo antes zero `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` no ambiente:
-   `claude -p --model "claude-opus-5-5[1m]" --effort max --settings '{"fastMode":false}' --tools Read,Glob,Grep --allowedTools Read,Glob,Grep --add-dir <pasta do pacote> --strict-mcp-config --output-format json < PROMPT > grill_run1.json`
+   `claude -p --model "claude-opus-5-6[1m]" --effort max --settings '{"fastMode":false}' --tools Read,Glob,Grep --allowedTools Read,Glob,Grep --add-dir <pasta do pacote> --strict-mcp-config --output-format json < PROMPT > grill_run1.json`
    - Leva de 20 a 35 minutos e mais de 80 turnos. Siga com outras frentes enquanto isso.
    - Cada run gasta a mesma janela de sessão do Max que o coordenador e os subagentes Claude: conte-o no teto de consumidores simultâneos (`docs/coordenador.md`: respeite o limite de sessão da assinatura).
    - Uma CLI oficial separada não é subagente: a regra de não usar subagentes vale para a entrevista com o responsável.
