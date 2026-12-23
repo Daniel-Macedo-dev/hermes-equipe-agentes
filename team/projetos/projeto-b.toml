@@ -42,12 +42,14 @@ deny = ["*docker*projeto-b-db*", "*docker compose up*", "*docker compose down*",
 
 [verificacao]
 entrada = "base sha of the card + AGENTS.md + an exclusive worktree per card"
-comando = ["npm --prefix apps/web run lint", "npm --prefix apps/web run typecheck", "npm --prefix apps/web run test", "npm --prefix apps/web run build", "git diff --name-only <base>..HEAD"]
+# Local gate: only the tests linked to the changed files (vitest --changed). The full web suite and any long (API/integration)
+# suite run in the required CI check, not on this machine for every card.
+comando = ["npm --prefix apps/web run lint", "npm --prefix apps/web run typecheck", "npm --prefix apps/web run test -- --changed <base>", "npm --prefix apps/web run build", "git diff --name-only <base>..HEAD"]
 candidato = "a commit on wt/<id>; the reviewer pushes it and opens the PR as its FIRST step"
 evidencia = "card comment with candidate sha, base, each check with exit code; the verdict cites the same sha; the card completes only after GitHub shows the PR MERGED (metadata.published_pr)"
 retorno = "native Kanban wake to lider-projeto-b; structured failure (expected, observed, scope) as a card comment"
 aceite_vinculado = "acceptance holds for: the reviewed sha, the base and this contract version; any change drops it"
-falha_repetida = "ESCALA-2R at the 3rd changes_requested; successor g+1, at most g2"
+falha_repetida = "the same finding returned twice goes to the leader, who changes the approach, the scope or the card (e.g. a successor card g+1) instead of asking for a third patch; record the new hypothesis; needs_input only when the decision is the user's"
 max_rodadas_correcao = 2
 max_geracoes = 2
 

@@ -47,7 +47,7 @@ candidato = "a Git commit on the card branch wt/<id>; the review request and the
 evidencia = "card comment with the candidate sha, base sha, every check with command and exit code; reviewer verdict in the completion metadata, citing the same sha"
 retorno = "the verdict returns to lider-projeto-a through the native Kanban wake; a structured failure (expected, observed, scope) goes in a card comment"
 aceite_vinculado = "acceptance holds only for: the reviewed sha, the base and this contract's version; if any changes, acceptance falls and the unit goes back to review"
-falha_repetida = "corrections are counted PER GENERATION (card): at the 3rd changes_requested the implementer blocks ESCALA-2R and the leader opens successor g+1 (same parents, `sucede` field, SUCEDIDO-POR comment, old one archived), at most g2"
+falha_repetida = "the same finding returned twice goes to the leader, who changes the approach, the scope or the card (e.g. a successor card g+1) instead of asking for a third patch; record the new hypothesis; needs_input only when the decision is the user's"
 max_rodadas_correcao = 2
 max_geracoes = 2
 

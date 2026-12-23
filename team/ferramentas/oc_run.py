@@ -61,8 +61,9 @@ SCREEN_STACK_SKILLS = ("ui-ux-pro-max-local-web", "ui-ux-pro-max-local-javafx", 
 # only the finding, so OpenCode trusted the captures of an earlier round and read no image in this one. oc_run adds
 # the same look step the 1st round's prompt carries (contrato_cartao.md step 2), so the round looks at its own screen.
 SCREEN_RESUME_LINE = ("Screen card, resumed session: images read in an earlier round do not count for this one. "
-                      "Before the CONVENTIONS_ACK and OC_HANDOFF lines, on the current code: capture 390 and 1440 in "
-                      "each theme, read the PNGs, compare with the reference, fix; list the images you read in this round.")
+                      "Before the CONVENTIONS_ACK and OC_HANDOFF lines, on the current code: capture "
+                      "the project's screen sizes (AGENTS.md or the card; a website that names none: 390 and 1440) "
+                      "in each theme, read the PNGs, compare with the reference, fix; list the images you read in this round.")
 
 
 def round_prompt(prompt: str, screen: bool, session) -> tuple:

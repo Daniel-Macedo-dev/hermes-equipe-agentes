@@ -6,6 +6,7 @@ Le SQLite em modo somente leitura; confirma todos os destinos antes de remover o
 Uma inscricao nova comeca no cursor da CLI; eventos antigos nao sao reexecutados.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import json
 import os
@@ -21,6 +22,7 @@ import caminhos  # noqa: E402
 H = caminhos.hermes_home()
 LOCAL_ID = re.compile(r"local-[0-9a-f]{64}")
 TERMINAL = {"done", "archived"}
+WORKERS = 6  # one CLI start per card takes seconds; in series both sessions got notices for ~4 minutes
 
 
 def ro(path):
@@ -111,24 +113,28 @@ def migrate(db, a, old, new, originals):
             print(f"  seco {task} thread={thread!r}")
         return len(originals)
 
-    for key, flags in expected.items():
-        task, platform, thread = key
-        if key not in dest:
-            hermes(a.board, a.perfil, "notify-subscribe", task, *cli_key(platform, new, thread), *flags)
+    missing = [(key, flags) for key, flags in expected.items() if key not in dest]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(lambda item: hermes(a.board, a.perfil, "notify-subscribe", item[0][0],
+                                          *cli_key(item[0][1], new, item[0][2]), *item[1]), missing))
     # Check the whole batch, not just the last command's result.
     dest = subscriptions(db, new)
     for key in expected:
         verify(key, dest)
 
-    removed = set()
+    removed, drop = set(), []
     for key, flags in expected.items():
-        task, platform, thread = key
+        task = key[0]
         current = subscriptions(db, old, key).get(key)
         if current is None or current["status"] in TERMINAL:
             continue
         if route_flags(current, a.perfil) != flags:
             raise ValueError(f"{task}: rota original mudou durante a copia")
         verify(key, subscriptions(db, new, key))
+        drop.append(key)
+
+    def unsubscribe(key):
+        task, platform, thread = key
         try:
             hermes(a.board, a.perfil, "notify-unsubscribe", task, *cli_key(platform, old, thread))
         except ValueError as exc:
@@ -137,6 +143,9 @@ def migrate(db, a, old, new, originals):
                 raise
             print(f"religar: {task}: old row already gone, skipped")
         removed.add(key)
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(unsubscribe, drop))
 
     remaining = subscriptions(db, old)
     dest = subscriptions(db, new)
