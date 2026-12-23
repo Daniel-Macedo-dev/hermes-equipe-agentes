@@ -14,13 +14,13 @@ metadata:
 
 O líder escreve **o que** a entrega faz e **como se sabe que acabou**, tira as dúvidas, e um leitor sem contexto prova que entendeu a mesma coisa. Só então cria cartões. Evita o retrabalho de descobrir o requisito no meio da execução.
 
-**Não é um segundo sistema de tarefas.** O plano fica no tracker, a fila no Kanban, o desenho (o **como**) na `design-doc`. Esta skill não cria tarefa, cartão, `tasks.md` nem pasta `.specify`, e não instala nada.
+**Não é um segundo sistema de tarefas.** O plano fica no MANDATO e nas frentes do PENDENCIAS.md do projeto, a fila no Kanban, o desenho (o **como**) na `design-doc`. Esta skill não cria tarefa, cartão, `tasks.md` nem pasta `.specify`, e não instala nada.
 
 Os templates ficam em `templates/`, ao lado deste arquivo. O cliente carrega só este `SKILL.md`: **abra cada template com leitura de arquivo** quando chegar ao passo.
 
 ## Quando roda
 
-No ciclo do líder (`kanban-leader-cycle`), **antes** de criar o grafo de cartões de uma entrega nova (unidade com chave no tracker). Não roda em wake de cartão existente, em integração, nem em correção pontual.
+No ciclo do líder (`kanban-leader-cycle`), **antes** de criar o grafo de cartões de uma entrega nova (uma frente nova do PENDENCIAS.md). Não roda em wake de cartão existente, em integração, nem em correção pontual.
 
 O portão pode levar vários turnos (perguntas, subagente). O turno de criação do grafo só começa depois dele.
 
@@ -42,7 +42,7 @@ Em dúvida entre duas faixas, suba uma. Registre a faixa e os sinais no cabeçal
 ## Passos
 
 1. **Especificar.** Abra `templates/spec.md`.
-   - Levante os fatos antes, só com leitura (código, tracker, board, docs) e cite `arquivo:linha`.
+   - Levante os fatos antes, só com leitura (código, cofre, board, docs) e cite `arquivo:linha`.
    - **Testes que fixam o escopo** (S1,: `screen.test.tsx` REQ-01 proibia literal pt-BR em `src/home/**`, a spec não viu e o executor parou). Para cada arquivo ou pasta do Escopo, `git grep -l -w -F <nome>` nos arquivos de teste e no `AGENTS.md`. Teste que fixa texto, contrato ou estrutura do que o cartão muda entra na spec como restrição, ou amplia o Escopo, antes do cartão. O `preparar_oc.py` repete a busca e põe a lista no contexto do executor (`.oc/contexto_cartao.md`); a decisão de escopo continua sendo do líder, aqui.
    - Preencha: o que faz (comportamento que se vê, sem tecnologia), critério de pronto (`<UN>:RF-01…`, sempre com o prefixo da unidade, cada um com verbo, objeto e medida), fora de escopo, premissas, bordas.
    - Dúvida que muda o escopo vira `[PERGUNTA]`. Detalhe sem importância vira **premissa** escrita, não pergunta.
@@ -66,7 +66,7 @@ Em dúvida entre duas faixas, suba uma. Registre a faixa e os sinais no cabeçal
    - **Sem órfãos no Kanban:** todo cartão cita pelo menos um RF, e todo RF tem cartão. Depois de criar os cartões, confira de novo (`kanban_list` contra a matriz).
 5. **Explique de volta.** Abra `templates/prompt-explique-de-volta.md`.
    - Lance **um subagente novo** (`delegate_task`, uma tarefa por chamada, só leitura). Ele recebe **apenas** o caminho da spec e os arquivos que ela cita. **Não resuma a entrega no prompt e não passe a conversa.**
-   - **Outra família de modelo no portão completo:** o subagente herda o modelo do líder. No portão completo, o explique de volta é feito por outra família, com o mesmo prompt e só o caminho da spec. Assim o leitor sem contexto também é de outra família. Use a rota R-B (Antigravity primeiro, `agy -p` somente leitura; `codex exec -m gpt-6-astra -s read-only --skip-git-repo-check` só em corte crítico ou se o agy falhar; parecer gravado ao lado da spec) ou a lane de revisão (`kanban_request_review` para `revisor-<p>`). Não crie cartão `ready` assinado pelo revisor: na lane de implementação, o app-server do Codex morre no `initialize` no Windows, porque recebe `writable_roots` com barras invertidas (veja `docs/coordenador.md`, armadilhas de perfis novos). No portão enxuto, o subagente basta.
+   - **Outra família de modelo no portão completo:** o subagente herda o modelo do líder. No portão completo, o explique de volta é feito por outra família, com o mesmo prompt e só o caminho da spec. Assim o leitor sem contexto também é de outra família. Use a rota R-B (Antigravity primeiro, `agy -p` somente leitura; `codex exec -m gpt-6.3-astra -s read-only --skip-git-repo-check` só em corte crítico ou se o agy falhar; parecer gravado ao lado da spec) ou a lane de revisão (`kanban_request_review` para `revisor-<p>`). Não crie cartão `ready` assinado pelo revisor: na lane de implementação, o app-server do Codex morre no `initialize` no Windows, porque recebe `writable_roots` com barras invertidas (veja `docs/coordenador.md`, armadilhas de perfis novos). No portão enxuto, o subagente basta.
    - Ele devolve: (a) a entrega explicada com as palavras dele; (b) o teste que escreveria para cada RF; (c) tudo que teve de adivinhar, com gravidade Blocker, Major ou Nit; (d) as marcas do checklist, cada uma com justificativa.
    - Compare (a) com o que você pretende. **Divergência é ambiguidade da spec**: corrija a spec. Nunca explique a intenção ao revisor.
    - Máximo de **2 rodadas**, cada uma com subagente novo. Blocker que sobrar depois da segunda vai ao consultor; se for reservado ao responsável, ele decide.
@@ -78,9 +78,9 @@ Em dúvida entre duas faixas, suba uma. Registre a faixa e os sinais no cabeçal
      - Blocker ou Major vira correção da spec, ou uma decisão registrada com o motivo.
      - Portão enxuto (1 ou 2 sinais): basta o explique de volta; o painel é opcional.
 6. **Aprovar e criar os cartões.** Estado `APROVADA` quando: zero `[PERGUNTA]`; checklist marcado, ou com exceção justificada; matriz sem lacuna; explique de volta sem Blocker.
-   - Publique a spec no tracker como documento ligado à issue (`create_document` e `link_document_issue`). Se estiver fora do ar, grave no local de desenhos do projeto e suba depois. Nunca no checkout sem pedido.
+   - Grave a spec no local de desenhos do projeto e cite o caminho no cartão e no cofre. Nunca no checkout sem pedido.
    - Siga `kanban-leader-cycle`, seção 1. O corpo de cada cartão cita `SPEC <link> v<n>` e os RF que cobre, e o **Aceite** (ids I-, D-, J-) sai da matriz.
-   - **Card fields:** no `## Acceptance probes` rows and no `## Proof controls`. The Aceite is checked by build + the project's test suite once on the final commit, one review pass (diff + render at 390 and 1440) and green CI.
+   - **Card fields:** no `## Acceptance probes` rows and no `## Proof controls`. The Aceite is checked by build + the project's test suite once on the final commit, one review pass (diff + render at the project's screen sizes) and green CI.
    - **Para o revisor do cartão:** se um cartão `done` tem diff que não toca os arquivos prometidos no cartão ou na matriz, ele está "concluído sem código" e volta. A ideia vem da extensão `verify-tasks` do Spec Kit.
    - Spec que muda depois de `APROVADA` sobe de versão, registra a mudança em "Medida" e reavalia os cartões afetados (o aceite vinculado cai, como em `projetos/<p>.toml`).
 
@@ -115,11 +115,11 @@ No recibo da unidade, escreva uma linha: `Pendências pós-cartão: N (faltante 
   - **Mínimo:** escrito na spec; o piso comum é 8/10, e o projeto pode pedir mais. Abaixo do mínimo, a tela não integra, mesmo com a revisão de código aprovada.
   - **Sem acordo em 3 voltas:** leve a galeria ao responsável, que tem a palavra final.
   - A nota do próprio worker não aprova.
-- **Skills de tela do cartão `[impl]`, pela stack** (desde elas vão **pelo nome no prompt do OpenCode** e não no campo `skills` do cartão, que pré-carrega no máximo 2: `nucleo/contrato_cartao.md`): web: `claude-design`, `make-interfaces-feel-better`, `omh-visual-qa`, `omh-award-bar-score`; JavaFX: `ui-ux-pro-max-local-javafx`, `projeto-e-focused-tdd` (ou a de TDD do projeto), `make-interfaces-feel-better`, `omh-visual-qa`. Use as `replica-*` quando houver referência visual. Ordene o prompt do OpenCode a carregá-las (`opencode-executor`).
+- **Skills de tela do cartão `[impl]`, pela stack** (elas chegam ao OpenCode pelo `--tela` e pelos extratos dos pins, não por uma ordem no prompt: `nucleo/contrato_cartao.md`, step 3c): web: `claude-design`, `make-interfaces-feel-better`, `omh-visual-qa`, `omh-award-bar-score`; JavaFX: `ui-ux-pro-max-local-javafx`, `projeto-e-focused-tdd` (ou a de TDD do projeto), `make-interfaces-feel-better`, `omh-visual-qa`. Use as `replica-*` quando houver referência visual.
 - **Referência visual:** quem monta pode ver capturas da referência. O que nunca se copia: código, logo, texto, imagem e cor de marca.
 - **Correção não é salto visual.** Um cartão de formato (locale, cor pelo sinal, rótulos) deixa a tela quase igual e, se for apresentado como "o visual", decepciona. Quando o pedido é melhorar o visual, a spec redesenha **telas inteiras**: hierarquia, grid, espaçamento, cartões, gráficos com os estados vazio, erro e carregando, e a tipografia e a paleta do DESIGN.md. As capturas de antes e depois também mostram a tela inteira: recortes de cada ponto alterado escondem que nada mudou no conjunto.
 - **Movimento da referência:** capturas estáticas não registram animação, e a abertura animada aparece como quadros escuros, que são descartados. Se a referência tem movimento, grave-a em vídeo ou em sequência de quadros (abertura, rolagem, hover, troca de seção). Descreva cada animação em sala limpa: o que se move, a duração, a curva e o gatilho. Um teto de movimento na spec (por exemplo, só opacidade e poucos px) precisa de motivo escrito, porque corta exatamente isso. Respeite sempre `prefers-reduced-motion`; com ele ligado, tudo fica estático. Galeria em vídeo ou GIF.
-- **Galeria que o responsável acha:** gere um `GALERIA.html` na pasta de evidências, com os pares antes e depois lado a lado e a escala de cada um. Mande a ele o **caminho absoluto** e abra o arquivo no navegador dele (`powershell Start-Process '<caminho>'`). Uma nota "capturas postadas" no tracker sem caminho deixa o responsável sem saber onde olhar.
+- **Galeria que o responsável acha:** gere um `GALERIA.html` na pasta de evidências, com os pares antes e depois lado a lado e a escala de cada um. Mande a ele o **caminho absoluto** e abra o arquivo no navegador dele (`powershell Start-Process '<caminho>'`). Uma nota "capturas postadas" sem caminho deixa o responsável sem saber onde olhar.
 
 ## Armadilhas
 

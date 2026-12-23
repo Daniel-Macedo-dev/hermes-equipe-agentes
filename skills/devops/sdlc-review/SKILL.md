@@ -44,7 +44,7 @@ This skill is loaded automatically by the review dispatcher. Start with `kanban_
 
 1. Read the task specification and the latest `review_requested` handoff.
 2. Inspect the actual deliverable and run relevant verification.
-3. **One pass.** Read the diff once; for a screen change render it once at 390 and 1440. Do not rerun the suite: the executor ran build + tests once on the final commit, and CI must be green before integration. Page scores come only from the two judges, per page.
+3. **One pass.** Read the diff once; for a screen change render it once at the project's screen sizes (AGENTS.md or the card; a website that names none: 390 and 1440). Do not rerun the suite: the executor ran build + tests once on the final commit, and CI must be green before integration. Page scores come only from the two judges, per page.
 4. Choose exactly one verdict: approve, request changes, or escalate.
 5. Record concrete evidence in the terminal Kanban transition.
 
@@ -53,21 +53,19 @@ This skill is loaded automatically by the review dispatcher. Start with `kanban_
 | Verdict | When | Final action |
 |---|---|---|
 | Approve | Acceptance criteria and verification pass | `kanban_complete` |
-| Request changes | Correctable implementation defects remain | `kanban_comment`, then `kanban_request_changes` |
+| Request changes | At least one `must` finding (`<TEAM_REPO>/nucleo/revisao_integracao.md`, "Finding format"); with none, approve and list the rest | `kanban_comment`, then `kanban_request_changes` |
 | Escalate | A human decision or external prerequisite is required | `kanban_block` |
 
 A requested-changes transition returns the task to its original implementer. When that implementer requests review again without naming a reviewer, the persisted reviewer provenance routes the re-review back to the same reviewer profile.
 
 ## Review Lenses
 
-Vary how you look at the work on each round instead of repeating the same inspection. Decorrelated lenses catch different defect classes: a cold read of the artifact surfaces design and correctness problems that the implementer's narrative would have framed away, execution surfaces claims that do not reproduce, and a strict contract audit surfaces quiet scope drift. Repeating the round-1 lens on round 3 mostly re-finds what round 1 already found.
-
 Determine the current round from the history the task record already gives you: count the `changes_requested` entries in the "Prior attempts on this task" section of your worker context (also visible as prior runs in `kanban_show`). The current review round is that count plus one. Round 1 therefore shows zero `changes_requested` attempts; round 2 shows one; and so on.
 
 | Round | Lens | How to apply it |
 |---|---|---|
 | 1 | Artifact | Read the diff or deliverable cold, before the implementer's summary. Form an independent judgment, then compare it against the handoff narrative and investigate every mismatch. |
-| 2+ | Same pass | One diff pass + one render at 390 and 1440; confirm each returned finding landed. |
+| 2+ | New changes | Confirm each returned finding landed, then review only the diff since the SHA of your last verdict and what it can break, with one render at the same sizes if a screen changed. Do not reopen points already closed or look for new ones in unchanged code; a serious defect you happen to see there (wrong money, data loss, security) still blocks. |
 
 The baseline duties in the Procedure section still apply on every round; the lens sets which inspection you lead with and weight most heavily.
 
@@ -143,7 +141,7 @@ kanban_request_changes(
 
 State where the defect is, how it reproduces, why it violates the task, and what minimum outcome would resolve it. The transition does not use blocker recurrence accounting.
 
-**Return reason.** Name each defect, where it is and the minimum fix. No `causa:`, `probes:` or `skills-check:` line.
+**Return reason.** Name each defect, where it is and the minimum fix. No `causa:`, `probes:` or `skills-check:` line. Cite the pull request as `PR 42`, never by its link: a link in a comment written in the same second as the return keeps the card stopped for up to 24 h (`respawn_guarded`, `active_pr`).
 
 #### Escalate
 

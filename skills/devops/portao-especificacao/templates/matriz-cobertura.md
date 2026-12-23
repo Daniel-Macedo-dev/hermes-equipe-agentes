@@ -22,7 +22,7 @@
 - [ ] Todo teste aponta um RF (teste sem RF: remova ou justifique).
 - [ ] Cada **Aceite** (I-, D-, J-) do contrato do cartão aparece nesta tabela com o RF que ele prova.
 - [ ] RF que só um cartão de outra unidade cobre: está citado com a chave dele (`OUTRA-12`), e a dependência consta em "Dependências" do cartão.
-- [ ] Duas fatias que mexem no mesmo arquivo: está dito quem é o responsável e a ordem (regra de "Fatias paralelas" da `design-doc`, passo 3).
+- [ ] Duas fatias que mexem no mesmo arquivo: está escrito em "known conflicts" dos dois cartões. Só vira ordem (`parents`) nos casos da `kanban-leader-cycle`, seção 1, item 3.
 - [ ] IDs com o prefixo da unidade, estáveis; nada foi renumerado (itens retirados ficam como `(retirado)`).
 
 ## Lacunas encontradas

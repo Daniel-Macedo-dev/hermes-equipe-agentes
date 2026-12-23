@@ -4,7 +4,7 @@ The body format, native fields and the executor recipe are in `nucleo/contrato_c
 
 ## Fields and language
 
-- Title, body and comments in English (the OMH router only matches English triggers); replies to the user, the vault and the user's queue stay in the user's language.
+- Title, body and comments in English (the OMH router only matches English triggers); only replies to the user and the user's notepad are in the user's language (TR8).
 - Pins: 1-3 skills from the card's phase line in `mapa-lider` that the assignee can load (its role catalog minus `skills.disabled`). `omh_recommend` suggestions are often leader-only; an unloadable pin refuses the turn or is dropped silently. Code card: `opencode-executor` plus what the task needs.
 - `kanban_create` in the leader's session signs `created_by`. The `hermes kanban` CLI is also used for `create --body-file`, reading (`show --json`) and state changes (`schedule`, `unblock`, `archive`, `assign`, `reopen-review`, `edit` before the 1st claim).
 
@@ -14,10 +14,16 @@ The dispatcher checks out an existing card branch as it is and makes a missing o
 
 **Child that must start from its parent's code** (not just after it): the only card that waits blocked, with the exact trigger in its reason (`waits <parent id> SHA`). Create it complete with `--parent`. **Local flow:** when the parent is approved, write the integrated SHA in its `## BASE` and unblock: the plugin makes the branch. **PR flow (`fluxo_integracao = "pr"`; the reviewer completes the parent only after MERGED):** write `## BASE` `sha: at-promotion` and create it `blocked` (`waits <parent id> MERGED`). The word is not a hex sha, so the plugin skips the card and the dispatcher cuts `wt/<id>` from the checkout HEAD at promotion; that HEAD holds the parent only after you fast-forward it (`SKILL.md` section 1 step 2). On the parent's `done`: fast-forward the checkout, then unblock. No SHA to write. Creating a card `blocked` adds no block count. A parent link alone would release the child before any branch or checkout HEAD holds the parent's code. A leaf verifier is the exception: create it unblocked (its step-1 ancestry check blocks on a stale HEAD).
 
+**Body changed after the claim:** `edit` is clean only before the first claim. If the worker started on the old body: `hermes kanban --board <b> reclaim <id> --reason "<why>"`, `edit <id> --body "$(cat <file>)"`, then check that `wt/<id>` is still at the BASE sha. A comment alone does not reach a running worker.
+
+**Child whose body depends on the parent's decision:** it is promoted the moment the parent is `done`, with the old body. Reread and rewrite it before it is claimed.
+
+**Input that is not a card** (CI artifact, download, a run you trigger): no parent link, it would release the child before the input exists. Write `[ ] after <event>: create <card>` in `PENDENCIAS.md` and create it then, with the path in the body.
+
 ## Graph and J
 
 - E1 `[impl]` and E2 `[doc]` in the same reply, then J `[juncao]` with `parents=[E1,E2]` using the returned ids.
-- J: `reviewer="revisor-<p>"` explicit; metadata with `tarefa_sha256`, `contrato` and `pais`; the correction rule and ESCALA-2R in the same card; the finding format of `nucleo/revisao_integracao.md` item 3 copied into the body (the reviewer reads the body, not the núcleo): per finding `id`, `severity` (`must|should|nice`), `case` (input or state -> observed vs expected), `evidence` (`file:line` or command + output), `change`, `verify`; the report ends with `Not checked:`. Also valid on a single linear card.
+- J: `reviewer="revisor-<p>"` explicit; metadata with `tarefa_sha256`, `contrato` and `pais`; the correction rule (contract, Rules, "Corrections") in the same card; the finding format of `nucleo/revisao_integracao.md` item 3 copied into the body (the reviewer reads the body, not the núcleo): per finding `id`, `severity` (`must|should|nice`), `case` (input or state -> observed vs expected), `evidence` (`file:line` or command + output), `change`, `verify`; the report ends with `Not checked:`. Also valid on a single linear card.
 - Linear card: its own acceptance ids; Delivery = `kanban_request_review(reviewer="revisor-<p>", metadata={commit_sha, base, verificacoes})`.
 - A high return rate is a board bottleneck: put the reviewer's recurring findings in the next cards' bodies before the 1st run, and the worker checks them before `request_review`.
 
@@ -40,7 +46,7 @@ The dispatcher checks out an existing card branch as it is and makes a missing o
 - A site page gets a code card only after the direction step 0 is picked and approved by the creative director (the creative-director model; contract Rules). The user only gets the non-blocking gallery.
 - **A visual fix is not a visual leap.** Say in the plan and the report which one the card is. A visual front plans the redesign of the whole screen with the whole kit (approved direction, reference in view, acceptance by the two blind judges of `revisao_integracao.md` item 7); a content-only fix with cropped captures reads as "nothing changed".
 - **Motion enters the scope when the reference is animated:** record it on video or frame by frame, describe each animation (what moves, duration, curve, trigger), use the approved motion libraries and respect `prefers-reduced-motion`.
-- **Before/after gallery:** `GALERIA.html` in the evidence folder with pairs of whole screens side by side at 2x; open it for the user (`powershell Start-Process <path>`) and send the full path.
+- **Before/after gallery:** `GALERIA.html` in the evidence folder with pairs of whole screens side by side at 2x; open it for the user (`powershell Start-Process <path>`) and send the full path. He may open it on a phone: viewport meta, one column under 700 px, each image labelled (never "left/right").
 
 ## Specialty lanes (own cards)
 
@@ -54,7 +60,7 @@ A cast role with `classe = "cartao"` is a worker: create its card in the same ba
 
 ## Parallel limits
 
-The ceiling is Kanban's (`max_spawn` 8 per board, `max_in_progress` 10 on the host) and the subscription's. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
+The ceiling is Kanban's (`max_spawn` 6 per board, `max_in_progress` 10 on the host) and the subscription's. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
 
 ## Verification by risk (non-code work; code projects keep TR9, R1/R2 and CI unchanged)
 
