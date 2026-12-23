@@ -25,7 +25,7 @@ ativo = false
 [[papel]]
 id = "tela"
 responsabilidade = "screen quality: responsive layout, accessibility, tokens, render evidence"
-artefato = "captures 390x844 and 1440x900 listed in the HANDOFF"
+artefato = "captures at the project's screen sizes (AGENTS.md; a website that names none: 390x844 and 1440x900) listed in the HANDOFF"
 classe = "pin"
 skills = []
 rota = { categoria = "perfil", esforco = "medium" }

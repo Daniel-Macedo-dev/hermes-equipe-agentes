@@ -19,7 +19,7 @@
         ".jsx",
         ".css"
       ],
-      "artefato": "OpenCode looked at the render at 390/1440; build + suite once on the final commit (TR9: no PROVA.md/rodada receipt)"
+      "artefato": "OpenCode looked at the render at the project's screen sizes; build + suite once on the final commit (TR9: no PROVA.md/rodada receipt)"
     },
     "tela-javafx": {
       "extrato": "nucleo/extratos/tela-javafx.md",

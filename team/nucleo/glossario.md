@@ -5,7 +5,7 @@
 | **Profile** (Hermes) | identity + configuration + memory + skills + sessions, in one folder (`default` = root; `workshop`; `revisor-codex`) | not a process, does not multiply subscription quota, does not isolate the operating system | `hermes profile list` |
 | **Session** | a conversation (one `session_id`) of a profile | not a permanent agent; closing the tab does not delete the session | Orca tab; `/status` |
 | **Owner** (responsável) | a persistent session with a fixed role in a project (sole writer of the checkout, integrator) | does not execute long slices inside its own turn | tab "Hermes — <project>" |
-| **Card** (Kanban) | durable unit of work: body = contract, `assignee` = profile, native states | not the product's goal (that lives in tracker) | Panel 9119 → Kanban; `hermes kanban show` |
+| **Card** (Kanban) | durable unit of work: body = contract, `assignee` = profile, native states | not the product's goal (that lives in the MANDATO of the project's PENDENCIAS.md) | Panel 9119 → Kanban; `hermes kanban show` |
 | **Board** | one Kanban board per project (`infra` for the coordinator, `projeto-a`, `projeto-b`, …) | has no dispatcher of its own: the dispatcher sweeps all of them | `hermes kanban boards list` |
 | **Worker** | the process that executes **one attempt** of a card; temporary; its own session | not a resident "bot" | Panel 9119 → Kanban (active workers) |
 | **Attempt (run)** | one execution of a card, with a `run_id`; a crash generates another attempt with the card's context | does not resend the prompt by anyone's hand | `hermes kanban runs <id>` |

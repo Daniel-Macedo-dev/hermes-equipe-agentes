@@ -1,13 +1,13 @@
 # Tests: each check covers a risk or contract
 
-**Process:** Card = goal + scope + done-when; the executor has OpenCode write while looking at the render; build + test suite once on the final commit; one reviewer pass on the diff plus one render at 390/1440; approve -> integrate -> CI green -> done; if it breaks, a fix card; page scores by the two blind judges at page level.
+**Process:** TR9, one text for every project, in `contrato_cartao.md` (paragraph "Process").
 
 | Check | Risk/contract it covers | When it runs | Reuse the evidence? |
 |---|---|---|---|
 | Focal tests of the touched files | local regression | inside OpenCode's loop, while it writes | not applicable |
 | Build + full test suite | interaction between modules | ONCE, by the executor, on the final commit | yes at review; again at integration only if the base changed |
 | Lint/types/guard (`ruff`, `basedpyright`, `commit_guard`) | mechanical errors, secrets | with the build + suite run, and at integration | no: cheap, always run at integration |
-| Review by another family | the implementer's reasoning error | one pass on the diff + one render at 390/1440 | yes, if `sha256(patch)` is equal; if it changed, a focal review of the delta |
+| Review by another family | the implementer's reasoning error | one pass on the diff + one render at the project's screen sizes | yes, if `sha256(patch)` is equal; if it changed, a focal review of the delta |
 | CI on the integrated commit | the integrated tree builds and passes | after integration | no: green CI = done; red CI = a fix card |
 | Resumption (crash + new attempt) | duplicated effect, old owner | once per change in the dispatch mechanism | yes (rehearsal `t_xxxxxxxx`) until the Hermes version or the Kanban config changes |
 

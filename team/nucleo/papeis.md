@@ -18,7 +18,7 @@ The leader (or the coordinator, in the infra) decides without asking:
 - order of cards of the same priority;
 - a retry after a passing failure (network, quota or worker crash), without circumventing a limit;
 - model and effort within the current matrix (R4.2), without touching quota, fallback or plan;
-- opening the ESCALA-2R successor `g+1`, with the same scope;
+- opening a successor card `g+1` with the same scope when a finding came back twice;
 - pausing and resuming cards with `schedule`/`unblock`, and archiving a card that was replaced or stuck in `triage` by opening the successor (`kanban-leader-cycle`, Pitfalls).
 
 Each decision becomes a dated line in the project vault's Record. That way the user can see afterwards what was decided on their behalf.

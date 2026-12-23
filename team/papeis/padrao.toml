@@ -9,16 +9,16 @@
 # Rollback: catalogo_por_papel.py --tudo --desfazer <STAMP> (backup in <TEAM_REPO>/estado/backup_render, env RENDER_BACKUP).
 
 [papel.lider.config]
-"model.default" = "claude-opus-5-5"
+"model.default" = "claude-opus-5-6"   # Claude Code route: "claude-opus-5-6[1m]" asks for the 1M window (hermes/providers.md)
 "model.provider" = "anthropic"   # our local plugin route is optional: see hermes/providers.md
 "agent.reasoning_effort" = "high"
 # Sonnet is the default child for ordinary delegations; Opus/Fable are deliberate omh_delegate_route calls.
-"delegation.model" = "claude-sonnet-5-5"
+"delegation.model" = "claude-sonnet-5-6"
 "delegation.provider" = "anthropic"
 "delegation.reasoning_effort" = "high"
 # No Anthropic API key in any profile: paid API credits, if you have any, stay in a separate evaluation lane and are never a fallback.
 "plugins.enabled+" = ["omh"]
-"auxiliary.approval.fallback_chain?" = [{ provider = "anthropic", model = "claude-sonnet-5-5" }]
+"auxiliary.approval.fallback_chain?" = [{ provider = "anthropic", model = "claude-sonnet-5-6" }]
 # SAFE PUBLIC DEFAULTS. Approvals stay ON and the instruction files stay protected. Hermes approval modes are smart | manual | off
 # (https://hermes-agent.nousresearch.com/docs/user-guide/security). A turn nobody can answer (Kanban worker, -q, cron, webhook) has its
 # dangerous commands DENIED, not auto-approved: single_query_mode / unattended_mode / cron_mode = deny.
@@ -32,7 +32,7 @@
 "security.protected_instruction_files" = true
 
 [papel.executor.config]
-"model.default" = "claude-sonnet-5-5"
+"model.default" = "claude-sonnet-5-6"   # Claude Code route: "claude-sonnet-5-6[1m]" (1M window for executors and reviewers)
 "model.provider" = "anthropic"   # our local plugin route is optional: see hermes/providers.md
 "agent.reasoning_effort" = "medium"
 "plugins.enabled+" = ["omh"]   # + "guarda-q" if you use our optional gate plugin
@@ -47,14 +47,14 @@
 "platform_toolsets.cli+" = ["vision"]
 # GPT quota can be short and a judge 429 stops the goal loop; our executors judge goal cards on Claude.
 "auxiliary.goal_judge.provider" = "anthropic"
-"auxiliary.goal_judge.model" = "claude-sonnet-5-5"
+"auxiliary.goal_judge.model" = "claude-sonnet-5-6"
 "auxiliary.goal_judge.reasoning_effort" = "medium"
 
 [papel.revisor.config]
 # DEFAULT: the reviewer should be a different model family from the code writer. In OUR setup R1 reviews run on a fresh Claude session
 # and R2 (risky) cards add a second family (agy / codex, see nucleo/revisao_integracao.md). Set model.default / model.provider to what you have.
 # No fallback_providers on reviewers. revisor-codex (manual, GPT, R-B route) is not a project profile and is intentionally not rendered from here.
-"model.default" = "gpt-6-astra"
+"model.default" = "gpt-6.3-astra"   # a Claude reviewer on the Claude Code route: "claude-opus-5-6[1m]" plus agent.reasoning_overrides.<model> = "high"
 "model.provider" = "openai-codex"
 "agent.reasoning_effort" = "high"
 # Approvals ON, nothing auto-approved when nobody can answer (a Kanban worker is a -q session).
