@@ -29,7 +29,7 @@ Um cartão tem: objetivo numa frase, escopo (o que entra e o que fica fora), cri
 
 ## 4. Roteamento de revisão
 
-- O revisor dá o veredito sobre o **SHA exato** e deve ser de **outra família de modelo** que a de quem escreveu o código.
+- O revisor dá o veredito sobre o **SHA exato** numa sessão nova, que não escreveu o código. Nos cartões de risco (R2) exige-se também **outra família de modelo**.
 - **R1:** revisão numa sessão nova, só de revisão. **R2** (diff toca caminhos de risco listados no `.toml` do projeto): acrescenta uma segunda família sobre o mesmo SHA, em paralelo.
 - Cota é do tempo: quem tem cota trabalha; o cartão nunca fica parado esperando a cota de uma família. Uma recusa, um limite ou um revisor ausente agenda o cartão com o motivo (não o bloqueia em loop).
 - O veredito de R2 é um **arquivo ligado ao cartão e ao SHA exato** (por exemplo `<familia>_verdict__<modelo>__<sha12>.json`, no schema de [`team/nucleo/schemas/`](../team/nucleo/schemas/)); o guarda de integração só o aceita se o SHA bater. Se o PR receber um commit novo, o veredito antigo não vale.

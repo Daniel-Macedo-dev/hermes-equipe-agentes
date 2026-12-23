@@ -32,7 +32,7 @@ The state names in bold are the labels `painel_equipe.py` prints, in Portuguese;
 | **sem capacidade** (no capacity) | `ready` and the host's `running` cards already occupy `kanban.max_in_progress` | A fazer |
 | **falhas repetidas** (repeated failures) | `ready` with 2+ consecutive failures (`consecutive_failures`); it is a failure count, not proof of a hang | Em andamento + comment |
 | **na fila** (queued) | `ready` with a free slot (the dispatcher picks it up on the next 60 s cycle) / `todo` waiting for parents | A fazer |
-| **feito** (done) | `done` (with a verdict from another family and the integrated sha in the metadata) | Entra (em uso) / Concluído |
+| **feito** (done) | `done` (with an independent review verdict and the integrated sha in the metadata) | Entra (em uso) / Concluído |
 
 `ferramentas/painel_equipe.py` applies these rules to all boards and shows them per project; `scheduled` and `triage` still show up in it as **na fila** (`sonda_triage.py` flags the triage caused by a pause).
 

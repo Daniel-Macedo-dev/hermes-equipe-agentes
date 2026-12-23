@@ -46,7 +46,7 @@ Diagrama detalhado (todos os campos e regras): [docs/arquitetura.png](docs/arqui
 1. **Um coordenador** (perfil Hermes) cuida da infraestrutura compartilhada e conversa com o responsável pelo projeto (você).
 2. **Cada projeto tem o seu conjunto de perfis:** `lider-<projeto>`, `executor-<projeto>`, `revisor-<projeto>`, com **board Kanban**, checkout, SOUL, memória e home do OMH próprios.
 3. O **líder** planeja e corta cartões **independentes, rodados em paralelo** ([como](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)). Cada cartão tem o seu **executor** (worker), que usa o **OpenCode** para escrever o código num *git worktree* só dele.
-4. O **revisor** dá o veredito sobre o SHA exato. O revisor deve ser de **outra família de modelo** que a de quem escreveu o código. No nosso uso, a revisão R1 roda numa sessão nova de Claude e os cartões R2 (arriscados, quando o diff toca caminhos de risco) acrescentam uma segunda família.
+4. O **revisor** dá o veredito sobre o SHA exato. A revisão comum (R1) roda numa sessão nova, que não escreveu o código; no nosso uso, de Claude. Os cartões R2 (quando o diff toca caminhos de risco) acrescentam **outra família de modelo**.
 5. Aprovado, o código entra por **pull request** (o revisor abre o PR e ativa o auto-merge, sem editar o código; o cartão só fecha com `MERGED`) ou por *fast-forward* local.
 6. **Consultores externos** (Claude Code, Codex CLI, Antigravity CLI) só leem e opinam, por instrução. Não despacham nem editam.
 7. O estado vive em **Obsidian** (um cofre por projeto) e no Git, não no histórico de conversa. Sessões trocam por volta de **250k tokens**, a partir do bloco `RETOMAR`.

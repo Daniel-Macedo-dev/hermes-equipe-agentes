@@ -11,7 +11,7 @@ Complementa a [visão geral](visao-geral.png) e o [diagrama detalhado](arquitetu
 | **Coordenador** | `coordinator` (o nosso se chama `workshop`) | Núcleo compartilhado (`team/`), criação de perfis e boards, gateway, prioridades transversais, cofre da infra. Com um objetivo autorizado pelo responsável (TR10), é o ponto único de contato do responsável. | Não escreve checkout de produto, não despacha cartão à mão. |
 | **Líder de projeto** | `lider-<p>` | Planeja, corta cartões, integra o SHA revisado, grava o cofre. Único escritor do checkout. | Não lê home, memória ou board de outro projeto. Não deixa trabalho longo no próprio turno. |
 | **Executor** | `executor-<p>` | Worker do cartão `[impl]`: lê o cartão, roda o OpenCode no worktree, verifica, comita e pede revisão. | Sem memória, sem push, sem integrar. |
-| **Revisor** | `revisor-<p>` (+ `revisor-codex` manual) | Veredito no SHA exato, só leitura. **Outra família de modelo** que a de quem escreveu o código. | Não edita, não integra. |
+| **Revisor** | `revisor-<p>` (+ `revisor-codex` manual) | Veredito no SHA exato, só leitura, em **sessão nova**. Em diffs de risco (R2) soma-se **outra família de modelo**. | Não edita, não integra. |
 | **Consultor sob demanda** | CLIs externas | Parecer em arquivo, só leitura. | Não despacha, não edita. |
 
 O líder **decide sozinho e registra** tudo que não é do responsável (lista em `papeis.md` e na regra TR2): fechar abas, limpezas dentro da retenção, trocas de sessão, ordem e paralelismo dentro de um objetivo autorizado... A linha `AUTO-DECIDED: ... | como desfazer` vai para `PENDENCIAS.md`.
@@ -53,7 +53,7 @@ O time **não é uma fila**. Dois níveis de paralelismo valem ao mesmo tempo:
 1. **Um worker, um worktree, uma rodada do OpenCode por cartão.** Cada cartão ganha o próprio worker `executor-<p>`, o próprio worktree do Git (`.worktrees/<cartão>`, branch `wt/<cartão>`) e a própria rodada do OpenCode. Nunca dois cartões escrevendo na mesma árvore.
 2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **6 cartões em `running` por board** (`kanban.max_spawn: 6`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado. Suba os tetos só se a máquina e a cota aguentarem.
 3. **Serializa só na dependência real.** Dois cartões que mexem no mesmo arquivo, tipo ou contrato não são independentes: o líder abre antes um cartão de **contrato** (`[arquitetura]`: ADR + stub commitado) e liga os consumidores com `parents=[...]`. Sem dependência real, não se liga `parents`: o gargalo seria inventado.
-4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (outra família de modelo) lê o **SHA exato**; ele não edita o código, só dá o veredito. Ninguém espera o lote inteiro.
+4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (sessão nova; nos cartões R2, também outra família de modelo) lê o **SHA exato**; ele não edita o código, só dá o veredito. Ninguém espera o lote inteiro.
 5. **Aprovou → integra na hora.** No fluxo por PR, o revisor empurra o branch `wt/<cartão>` e abre o PR como primeiro passo, para o CI rodar durante a revisão; ao aprovar, ativa o auto-merge. O cartão vira `done` com o PR em `MERGED`, o líder é acordado e os cartões que dependiam dele começam.
 6. **Pediu mudanças → só aquele cartão volta.** O cartão volta ao próprio executor com `esperado / observado / escopo`; os outros não param. Se o mesmo achado volta duas vezes, o líder muda a abordagem, o escopo ou o cartão em vez de pedir um terceiro remendo (ver seção 4).
 7. **GO de objetivo (TR10).** O responsável autoriza **um objetivo inteiro**, com limites, pelo coordenador. O líder então roda **todas as frentes** sem pedir aprovação por cartão. Uma frente bloqueada (ou com decisão `[D]` para o responsável) estaciona **só ela**; as independentes seguem no mesmo turno.
@@ -85,7 +85,7 @@ C5 acessibilidade (impl+tela) |=======RRRM
 C6 depende de C1 (parents)    |............======RRRM
 
 =  executor + OpenCode codando no worktree do cartão
-R  revisão do cartão no SHA exato (outra família de modelo)
+R  revisão do cartão no SHA exato (sessão nova; R2 soma outra família)
 <  pediu mudanças: o cartão volta ao executor e a correção é revisada de novo
 M  PR + CI + merge; o cartão fecha e acorda o líder; filhos de `parents` liberam
 .  espera de verdade (parents), o único caso em que o time serializa
@@ -121,7 +121,7 @@ flowchart LR
 - **Telas:** as capturas são nos tamanhos do próprio projeto (`AGENTS.md` ou o cartão). Só um site que não informa nenhum usa 390 e 1440.
 - **Janela de contexto:** se o modelo e a rota oferecem 1 milhão de tokens, peça-o também no executor e no revisor, não só no líder ([providers.md](../hermes/providers.md#janela-de-contexto-de-1-milhão)).
 - **Trabalho longo é cartão**, não turno do líder. `delegate_task` só para filho curto; modo `--goal --goal-max-turns 8 --max-runtime 45m` para cartões com juiz de meta.
-- **Código:** o executor roda o OpenCode ([integracoes.md](integracoes.md)) e o cartão volta a `ready` quando a rodada termina (cron `retorno-oc`, sem agente).
+- **Código:** o executor roda o OpenCode ([integracoes.md](integracoes.md)) e confere o resultado na mesma execução do cartão (goal mode). Um cartão sem goal mode pode ser estacionado durante a rodada e volta a `ready` pelo cron `retorno-oc`, sem agente.
 
 ## 4. Revisão e integração (R1 / R2)
 

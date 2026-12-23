@@ -42,7 +42,7 @@ Detailed diagram (all fields and rules): [PNG](docs/arquitetura.png) · [SVG](do
 1. One **coordinator** profile owns the shared infrastructure and talks to the responsible person.
 2. Each project has its own profile set: `lider-<project>`, `executor-<project>`, `revisor-<project>`, with its own **Kanban board**, checkout, SOUL, memory and OMH home.
 3. The **leader** plans and cuts **independent cards that run in parallel**. The **executor** is the card's Kanban worker and drives **OpenCode**, which writes the code in the card's git worktree.
-4. The **reviewer** gives a verdict on the exact SHA and should be a different model family from the code writer. In our setup R1 reviews run on a fresh Claude session and R2 (risky) cards add a second family.
+4. The **reviewer** gives a verdict on the exact SHA. Ordinary (R1) reviews run in a fresh session that did not write the code (Claude, in our setup); R2 (risky) cards add a different model family.
 5. Approved work lands through a **pull request** (the reviewer opens it and arms auto-merge without editing code; the card completes only on `MERGED`) or a local fast-forward.
 6. **External consultants** (Claude Code, Codex CLI, Antigravity CLI) read and give opinions only, by instruction.
 7. State lives in **Obsidian** (one vault per project) and Git, not in chat history. Sessions are switched around **250k tokens** from a `RETOMAR` block.
