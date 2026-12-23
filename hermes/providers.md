@@ -21,6 +21,10 @@ The same idea exists for OpenAI: `provider: openai-codex` uses a ChatGPT subscri
 The full, current list of provider ids is in the comments of the stock `config.yaml` and in the Hermes docs ("AI Providers").
 Run `hermes model` to pick one interactively; it writes the right keys for you.
 
+## Janela de contexto de 1 milhão
+
+On a Claude Code subscription route, appending `[1m]` to the model id (`claude-opus-5-6[1m]`, `claude-sonnet-5-6[1m]`) asks for the 1M-token window. Put it in `model.default` of the leader, the executor and the Claude reviewer; a session that gets the smaller window summarises itself in the middle of a long card and re-reads what it already had. With a plain API provider, follow that provider's own way of enabling the window. After a model change, confirm in a new session which window it really got (`/status`).
+
 ## Swapping providers in the templates
 
 Every template in `hermes/` uses `provider: anthropic` (Claude role) or `provider: openai-codex` (other family). To change:

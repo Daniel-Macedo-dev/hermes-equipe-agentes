@@ -5,7 +5,7 @@
 # (container backend with read-only mounts, HERMES_WRITE_SAFE_ROOT for the file tools, or `codex exec -s read-only` as a separate process).
 _config_version: 57
 model:
-  default: gpt-6-astra
+  default: gpt-6.3-astra
   provider: openai-codex           # ChatGPT subscription login via `hermes auth`; or an OpenAI-compatible endpoint (provider: custom + base_url)
 agent:
   reasoning_effort: high

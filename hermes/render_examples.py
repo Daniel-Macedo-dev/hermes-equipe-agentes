@@ -20,8 +20,8 @@ PROJECTS = [
         "PROJECT_NAME": "Project A",
         "BOARD": "projeto-a",
         "REPO_PATH": "<PROJECTS_ROOT>/projeto-a",
-        "REVIEWER_MODEL": "gpt-6-astra",
-        "DELEGATION_MODEL": "claude-sonnet-5-5",
+        "REVIEWER_MODEL": "gpt-6.3-astra",
+        "DELEGATION_MODEL": "claude-sonnet-5-6",
         "PROJECT_SPECIFIC_FENCES": "",
     },
     {
@@ -29,8 +29,8 @@ PROJECTS = [
         "PROJECT_NAME": "Project B",
         "BOARD": "projeto-b",
         "REPO_PATH": "<PROJECTS_ROOT>/projeto-b",
-        "REVIEWER_MODEL": "gpt-6-astra",
-        "DELEGATION_MODEL": "claude-sonnet-5-5",
+        "REVIEWER_MODEL": "gpt-6.3-astra",
+        "DELEGATION_MODEL": "claude-sonnet-5-6",
         # Example of a project-specific fence: a project that owns a real local database or service.
         "PROJECT_SPECIFIC_FENCES": (
             "- Project B keeps a real local database (the project's `projeto-b-db` container): never `docker compose up/start/run/down`,\n"

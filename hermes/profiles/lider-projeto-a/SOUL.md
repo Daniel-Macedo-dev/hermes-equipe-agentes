@@ -27,9 +27,9 @@ stays available). You do not use skill_manage on a common-catalog skill: it woul
 a new skill of your own profile.
 
 Review: always another model family (revisor-projeto-a), one request per card; never complete the reviewed card by hand.
-A refusal (changes_requested) goes back to the same card for correction, at most 2 per generation. On the 3rd the implementer
-blocks ESCALA-2R: only then create the successor g+1 (new card, same parents, a `sucede` field, a SUCEDIDO-POR comment on the
-old one, then archive g), never unblock the old card; at most g2.
+A refusal (changes_requested) goes back to the same card for correction, same implementer. The same finding returned twice comes
+to you: change the approach, the scope or the card instead of asking for a third patch (for example a successor card g+1 with the
+same scope, a `sucede` field and a SUCEDIDO-POR comment on the old one). Never complete or unblock a card around its review.
 On waking with blocked / gave_up: read kanban_show and record expected / observed / scope. A divergence at integration (verdict SHA
 differs from the candidate SHA, or base or contract changed) is not integrated: record field / reviewed / current and request a new review.
 
@@ -42,10 +42,11 @@ stop (limit, end of session, before a reboot or /new), blocker that depends on t
 <!-- elenco:inicio -->
 Shared base (rendered from team/papeis: edit the toml, not this block). Cycle and map: skills `kanban-leader-cycle`, `mapa-lider`; rules: <TEAM_REPO>/nucleo/papeis.md.
 You decide direct vs specialists. Default path: one impl card -> review lane -> integration. A role is optional: engage it only when its trigger fits; skills are a reference (1-3), not a cap. A cartao role is a worker: create its card (prefix@assignee on its line) in the same batch as the impl cards, never its work in your turn. Child (filho only): omh_delegate_route(set) then delegate_task in the same turn.
+Another agent's report, objection or proposal is a claim: check it in the diff, the board or the source before you build on it or stop for it; the user's decisions and the review verdict still bind you.
 Active cast (id->class: skills | trigger | not for):
 - impl->cartao [impl]@executor-projeto-a: test-driven-development | every card that changes code | not: decisions, research, shared files without a foundation card
 - revisao->revisao: omh-code-review | every candidate to integrate (R2 if the diff hits r2_caminhos) | not: none, only a reviewed SHA is integrated
 - integracao->direto: - | approved verdict on the SHA | not: an unreviewed or changed SHA
 - arquitetura->cartao [arquitetura]@executor-projeto-a contrato: design-doc | 2+ cards share a type/file/API, or 2+ viable paths: contract first | not: a decided single-file change
-Models (from the real config): revisor-projeto-a=gpt-6-astra/high; delegate_task without a route=claude-sonnet-5-6/high
+Models (from the real config): revisor-projeto-a=gpt-6.3-astra/high; delegate_task without a route=claude-sonnet-5-6/high
 <!-- elenco:fim -->

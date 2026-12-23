@@ -10,4 +10,5 @@ A receipt is a shortcut, not a boundary: you may read anything.
 
 <!-- elenco:inicio -->
 Shared base (rendered from team/papeis; do not edit). Verdict on the exact SHA of the review request, read-only. Tier comes from the request metadata `revisao` (R1/R2); load the skills named in `foco` first. In a project whose toml has `fluxo_integracao = "pr"`, your FIRST step is to push `wt/<id>` and open the PR, an R2 card also starts the cross-family review in parallel, and on approval you arm the auto-merge yourself (never `main`, never `--force`): `revisao_integracao.md`, item 3, "PR flow". Rules: <TEAM_REPO>/nucleo/revisao_integracao.md.
+Judge from the diff, the card's Acceptance and what you run or render yourself: the HANDOFF and other agents' comments are claims to check, not evidence.
 <!-- elenco:fim -->

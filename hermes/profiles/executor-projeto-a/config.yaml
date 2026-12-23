@@ -7,6 +7,7 @@ _config_version: 57
 # --- Model: a mid model is enough because the heavy code writing happens in OpenCode. Cheaper and faster than the leader.
 model:
   default: claude-sonnet-5-6
+  # Claude Code route: add "[1m]" to the id (claude-sonnet-5-6[1m]) for the 1M window
   provider: anthropic                       # or the local plugin route, see hermes/providers.md
 agent:
   reasoning_effort: medium
@@ -20,11 +21,11 @@ memory:
 auxiliary:
   goal_judge:
     provider: anthropic
-    model: claude-sonnet-5-5
+    model: claude-sonnet-5-6
     reasoning_effort: medium
   background_review:
     provider: anthropic
-    model: claude-sonnet-5-5
+    model: claude-sonnet-5-6
 
 # --- Plugins: guarda-q is a small gate plugin of ours (refuses commands the unattended worker cannot answer); optional.
 plugins:
