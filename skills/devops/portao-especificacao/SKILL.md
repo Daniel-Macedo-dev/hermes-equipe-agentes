@@ -111,7 +111,7 @@ No recibo da unidade, escreva uma linha: `Pendências pós-cartão: N (faltante 
 - **Laço visual separado da cota de correção funcional:** até 3 iterações de captura → `omh-visual-qa` → os piores defeitos → prompt. Captura antes e depois, com a mesma fixture e os tamanhos do projeto. Números e datas no locale do produto.
 - **Aceite visual é da gerência** (`nucleo/revisao_integracao.md`, item 7; no Project C o avaliador está em piloto no Fable 5.2 high desde):
   - **Quem dá a nota:** um ajudante Opus do líder que não fez a tela, numa sessão nova e só de leitura. Ele recebe as capturas da tela inteira, a referência ao lado (com o vídeo, se ela tem movimento) e a rubrica. Não recebe código, spec nem a nota do worker.
-  - **O revisor de outra família:** confere só código e testes, e a nota dele não aprova tela. Ele mede contra a nossa spec e contra fotos paradas, e por isso dá nota alta a tela fraca.
+  - **O revisor do cartão:** confere só código e testes, e a nota dele não aprova tela. Ele mede contra a nossa spec e contra fotos paradas, e por isso dá nota alta a tela fraca.
   - **Mínimo:** escrito na spec; o piso comum é 8/10, e o projeto pode pedir mais. Abaixo do mínimo, a tela não integra, mesmo com a revisão de código aprovada.
   - **Sem acordo em 3 voltas:** leve a galeria ao responsável, que tem a palavra final.
   - A nota do próprio worker não aprova.

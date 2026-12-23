@@ -74,7 +74,7 @@ opencode_bash = ["npm --prefix apps/web run lint", "npm --prefix apps/web run ty
 
 [papeis.revisor]
 perfil = "revisor-projeto-b"
-dono = "lider-projeto-b; a different model family than the executor's code writer"
+dono = "lider-projeto-b; a fresh session that did not write the code; R2 adds another model family"
 fontes = ["the commit cited in the request", "AGENTS.md", "this toml"]
 entrega = "R1 = fresh review-only session. R2 (the diff hits [revisao].r2_caminhos, or metadata revisao=R2) ALSO needs an approval of another family on the exact sha (Antigravity `agy -p` first, Codex `-s read-only` when agy is out of quota, and the reverse). Then: arm `gh pr merge <n> --auto --merge --match-head-commit <sha>`; complete only after MERGED"
 permissoes = "read-only on code; may push wt/<id> and run gh pr create/merge; never main, never --force, no tags, no repo edits"

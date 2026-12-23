@@ -7,7 +7,7 @@
 | Focal tests of the touched files | local regression | inside OpenCode's loop, while it writes | not applicable |
 | Build + full test suite | interaction between modules | ONCE, by the executor, on the final commit | yes at review; again at integration only if the base changed |
 | Lint/types/guard (`ruff`, `basedpyright`, `commit_guard`) | mechanical errors, secrets | with the build + suite run, and at integration | no: cheap, always run at integration |
-| Review by another family | the implementer's reasoning error | one pass on the diff + one render at the project's screen sizes | yes, if `sha256(patch)` is equal; if it changed, a focal review of the delta |
+| Independent review (R2 adds another family) | the implementer's reasoning error | one pass on the diff + one render at the project's screen sizes | yes, if `sha256(patch)` is equal; if it changed, a focal review of the delta |
 | CI on the integrated commit | the integrated tree builds and passes | after integration | no: green CI = done; red CI = a fix card |
 | Resumption (crash + new attempt) | duplicated effect, old owner | once per change in the dispatch mechanism | yes (rehearsal `t_xxxxxxxx`) until the Hermes version or the Kanban config changes |
 

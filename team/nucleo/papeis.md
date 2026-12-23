@@ -27,7 +27,7 @@ Each decision becomes a dated line in the project vault's Record. That way the u
 
 ## When a Kanban card, when `delegate_task`
 
-- **Kanban card:** a unit > ~20 min, that must survive the user's turn, be resumed after a crash, or go through review by another family. The result stays on the card and on disk.
+- **Kanban card:** a unit > ~20 min, that must survive the user's turn, be resumed after a crash, or go through independent review. The result stays on the card and on disk.
 - **`delegate_task`:** short reasoning that the user consumes in the same turn. One task per call.
 - **OMH DAG:** inside a delivery with several dependent parts, conducted by the user in a TUI (never by a Kanban worker).
 - **OpenCode (code executor):** every card with product code. The card's worker builds the prompt, launches and waits for `oc_run.py`, runs the role's checks and delivers. The leader, in its own turn, does not write product code: it creates a card. The Orca OpenCode tab is for the user to follow or chat; code through it only in the worktree of a card with its `opencode.json`, delivered through the card. Without code (docs, cards, integration): the worker does it alone.

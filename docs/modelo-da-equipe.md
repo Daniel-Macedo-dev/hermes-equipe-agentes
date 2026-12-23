@@ -9,7 +9,7 @@ Complementa a [visão geral](visao-geral.png) e o [diagrama detalhado](arquitetu
 |---|---|---|---|
 | **Responsável** (humano, você) | n/a | Decide dinheiro, contas, publicação/push na branch principal, operação real, prioridade entre projetos e a reversão das próprias decisões. | Não é mensageiro entre agentes. |
 | **Coordenador** | `coordinator` (o nosso se chama `workshop`) | Núcleo compartilhado (`team/`), criação de perfis e boards, gateway, prioridades transversais, cofre da infra. Com um objetivo autorizado pelo responsável (TR10), é o ponto único de contato do responsável. | Não escreve checkout de produto, não despacha cartão à mão. |
-| **Líder de projeto** | `lider-<p>` | Planeja, corta cartões, integra o SHA revisado, grava o cofre. Único escritor do checkout. | Não lê home, memória ou board de outro projeto. Não deixa trabalho longo no próprio turno. |
+| **Líder de projeto** | `lider-<p>` | Planeja, corta cartões, integra o SHA revisado (no fluxo de PR, só as exceções), grava o cofre. Único escritor do checkout. | Não lê home, memória ou board de outro projeto. Não deixa trabalho longo no próprio turno. |
 | **Executor** | `executor-<p>` | Worker do cartão `[impl]`: lê o cartão, roda o OpenCode no worktree, verifica, comita e pede revisão. | Sem memória, sem push, sem integrar. |
 | **Revisor** | `revisor-<p>` (+ `revisor-codex` manual) | Veredito no SHA exato, só leitura, em **sessão nova**. Em diffs de risco (R2) soma-se **outra família de modelo**. | Não edita, não integra. |
 | **Consultor sob demanda** | CLIs externas | Parecer em arquivo, só leitura. | Não despacha, não edita. |
@@ -87,7 +87,7 @@ C6 depende de C1 (parents)    |............======RRRM
 =  executor + OpenCode codando no worktree do cartão
 R  revisão do cartão no SHA exato (sessão nova; R2 soma outra família)
 <  pediu mudanças: o cartão volta ao executor e a correção é revisada de novo
-M  PR + CI + merge; o cartão fecha e acorda o líder; filhos de `parents` liberam
+M  CI + merge (o PR abriu no começo da revisão); o cartão fecha e acorda o líder; filhos de `parents` liberam
 .  espera de verdade (parents), o único caso em que o time serializa
 ```
 
@@ -101,10 +101,10 @@ flowchart LR
   C1 --> R1[Revisão do SHA do cartão 1]
   C2 --> R2[Revisão do SHA do cartão 2]
   CN --> RN[Revisão do SHA do cartão N]
-  R1 -- aprovou --> M1[PR + CI + merge, cartão done, acorda o líder]
+  R1 -- aprovou --> M1[CI + merge, cartão done, acorda o líder]
   R1 -. pediu mudanças .-> C1
-  R2 -- aprovou --> M2[PR + CI + merge]
-  RN -- aprovou --> MN[PR + CI + merge]
+  R2 -- aprovou --> M2[CI + merge]
+  RN -- aprovou --> MN[CI + merge]
   M1 -. libera parents .-> D[Cartão dependente]
 ```
 

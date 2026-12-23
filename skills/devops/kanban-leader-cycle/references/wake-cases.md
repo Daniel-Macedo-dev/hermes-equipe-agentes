@@ -18,7 +18,7 @@ Its sandbox does not reach Docker, Git Bash/MSYS or a local service. Do not ask 
 
 `kanban_show` of the card -> look for the `INTEGRANDO`/receipt comment with `t_id` and sha -> check whether the SHA is in the target (`git merge-base --is-ancestor <sha> <target>`; PR flow: `gh pr view <n> --json state,mergeCommit`).
 - Merged, no receipt: only write the receipt comment.
-- Neither: integrate and write it.
+- Neither: integrate (local flow) or handle the exception (PR flow), and write it.
 - Both: do nothing.
 At each session start, handle `done` or `review` cards without a receipt for more than 30 min by this rule.
 

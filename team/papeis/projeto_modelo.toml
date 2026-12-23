@@ -40,7 +40,7 @@ proibido = ["rede", "credenciais (auth.json, .env)", "remoto git / push", "outro
 [verificacao]
 entrada = "sha base do commit inicial + TAREFA.md (versao deste contrato) + workspace exclusivo do cartao"
 comando = ["(a definir: comandos de teste e lint)", "git diff --name-only <base>..HEAD  (conferir caminhos permitidos)"]
-criterio = "reprova se: qualquer comando sair != 0; diff tocar fora dos caminhos permitidos; o autocheck do autor faltar. Autocheck do autor nao substitui o revisor de outra familia"
+criterio = "reprova se: qualquer comando sair != 0; diff tocar fora dos caminhos permitidos; o autocheck do autor faltar. Autocheck do autor nao substitui o revisor independente"
 evidencia = "comentario no cartao com sha do commit, sha base, comandos e exit codes, saida resumida; veredito do revisor ao lado do commit"
 #@ retorno = "veredito do revisor volta ao @LIDER@ pela rota nativa configurada; falha estruturada (esperado, observado, escopo) em comentario do cartao"
 aceite_vinculado = "o aceite guarda: sha revisado, versao deste contrato e TAREFA.md, base; se qualquer um mudar, o aceite cai e a unidade volta a revisao"
@@ -65,7 +65,7 @@ quando_faltar_dado = "kanban_block com block_kind explicito e a lacuna descrita;
 
 [papeis.revisor]
 #@ perfil = "@REVISOR@"
-#@ dono = "@LIDER@ (aciona a revisao); familia diferente da do executor"
+#@ dono = "@LIDER@ (aciona a revisao); sessao nova que nao escreveu o codigo; R2 soma outra familia"
 fontes = ["commit e sha citados no pedido de revisao", "TAREFA.md", "contrato [verificacao]"]
 entrega = "veredito APPROVED | APPROVED_WITH_LIMITS | CHANGES_REQUIRED com achados (esperado, observado, escopo) sobre o sha exato"
 permissoes = "somente leitura; sem memoria persistente (revisao por chamada); nao edita codigo; nao integra"

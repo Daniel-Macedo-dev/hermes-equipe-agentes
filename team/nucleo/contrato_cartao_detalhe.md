@@ -8,7 +8,7 @@ While tracker is active (paused since), the title is prefixed with the tracker I
 
 ## Native fields
 
-- **No model on the card:** a card override also applies at review (`gateway/session_kanban.py:53`) and breaks the other-family rule; a role that needs another model gets its own profile by a recorded decision.
+- **No model on the card:** a card override also applies at review (`gateway/session_kanban.py:53`) and changes the reviewer's model; a role that needs another model gets its own profile by a recorded decision.
 - **Worktree fallback (`workspace_kind: dir`):** the leader runs `git fetch <staging> <sha>` before integrating.
 - **Linked-worktree checkout:** with `workspace_path` = checkout the card would run in the integration checkout with no isolation (`hermes_cli/kanban_db_workspace.py:754-771`). The worktree lands at `<checkout>/.worktrees/<id>` (branch `<slug>/<id>-…`); check `project_id` and `workspace_path` in `kanban_show` before releasing the executor. Integration stays by SHA (`merge-base --is-ancestor`).
 - **BASE branch:** at claim the dispatcher checks out an existing card branch as it is (`kanban_db_workspace.py:696-697`); only a missing branch is born from the checkout's HEAD (`:699`). Plugin `base-do-cartao` (`equipe/ferramentas/base_do_cartao.py`): on `kanban_create` with `## BASE ... sha: <sha>` it creates the card blocked, runs `git branch <branch> <sha>` (`<branch>` = `branch_name`, empty = `wt/<card-id>`) and unblocks, inside the one call (comment `BASE-BRANCH <branch> created at <sha>`). On `kanban_unblock` it creates a missing branch from the body's BASE and refuses the unblock when the branch does not contain the BASE sha. The CLI bypasses tool hooks: create the branch, then `hermes kanban create ... --branch <branch>`.

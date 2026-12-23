@@ -72,7 +72,7 @@ opencode_bash = ["python -I -B -m unittest discover -s tests -t . -v", "python -
 [papeis.revisor]
 perfil = "revisor-projeto-a"
 perfil_contingencia = "revisor-codex (route R-B, manual)"
-dono = "lider-projeto-a (opens the review); a different model family than the executor's code writer"
+dono = "lider-projeto-a (opens the review); a fresh session that did not write the code; R2 adds another model family"
 fontes = ["the commit cited in the review request", "AGENTS.md", "this toml [verificacao]"]
 entrega = "APPROVED | CHANGES_REQUIRED on the exact sha, findings as expected / observed / scope"
 permissoes = "read-only; no persistent memory; does not edit or integrate"

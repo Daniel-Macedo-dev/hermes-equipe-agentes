@@ -11,7 +11,7 @@ It belongs to no product. Put it anywhere (we call ours "Shared tools") and star
 ## Roles
 - **Coordinator:** the shared core, profile/board creation, gateway, cross-project priorities. On an authorized objective it is the user's single point of contact; leaders escalate with `avisar_coordenador.py`.
 - **Project leader:** profile `lider-<p>`, board `<p>`, own checkout, SOUL and memory.
-- **Reviewer:** profile `revisor-<p>`, another model family; gives the verdict only.
+- **Reviewer:** profile `revisor-<p>`, a fresh session that did not write the code (R2 adds another model family); gives the verdict only.
 - **On-demand consultant** (Claude Code, Codex CLI, Antigravity CLI): gives an opinion and only reads. Does not dispatch, does not edit.
 - **The user decides:** money, accounts, publication/push, real operation, priority, and the reversal of their own decisions. The user is not a messenger between agents.
 

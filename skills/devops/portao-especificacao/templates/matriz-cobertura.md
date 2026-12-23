@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | <UN>:RF-01 | | | lint · unitário · integração · navegador · revisão | impl | I-1 | |
 
-**Degraus (da `design-doc`):** 1 lint e análise estática · 2 unitário · 3 integração · 4 navegador (se há interface) · 5 revisão independente de outra família.
+**Degraus (da `design-doc`):** 1 lint e análise estática · 2 unitário · 3 integração · 4 navegador (se há interface) · 5 revisão independente.
 
 ## Conferência (marque ao fim)
 

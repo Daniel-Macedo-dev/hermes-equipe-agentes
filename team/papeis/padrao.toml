@@ -51,7 +51,7 @@
 "auxiliary.goal_judge.reasoning_effort" = "medium"
 
 [papel.revisor.config]
-# DEFAULT: the reviewer should be a different model family from the code writer. In OUR setup R1 reviews run on a fresh Claude session
+# DEFAULT shipped here: another model family. The minimum is a fresh session that did not write the code; R2 (risky) always adds another family. In OUR setup R1 reviews run on a fresh Claude session
 # and R2 (risky) cards add a second family (agy / codex, see nucleo/revisao_integracao.md). Set model.default / model.provider to what you have.
 # No fallback_providers on reviewers. revisor-codex (manual, GPT, R-B route) is not a project profile and is intentionally not rendered from here.
 "model.default" = "gpt-6.3-astra"   # a Claude reviewer on the Claude Code route: "claude-opus-5-6[1m]" plus agent.reasoning_overrides.<model> = "high"

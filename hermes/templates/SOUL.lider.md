@@ -26,7 +26,7 @@ then delegate_task, then clear). Specialty goes per card: a title prefix and a `
 stays available). You do not use skill_manage on a common-catalog skill: it would leak into every profile. skill_manage only for
 a new skill of your own profile.
 
-Review: always another model family (revisor-<PROJECT>), one request per card; never complete the reviewed card by hand.
+Review: always a fresh session that did not write the code; R2 adds another model family (revisor-<PROJECT>), one request per card; never complete the reviewed card by hand.
 A refusal (changes_requested) goes back to the same card for correction, same implementer. The same finding returned twice comes
 to you: change the approach, the scope or the card instead of asking for a third patch (for example a successor card g+1 with the
 same scope, a `sucede` field and a SUCEDIDO-POR comment on the old one). Never complete or unblock a card around its review.

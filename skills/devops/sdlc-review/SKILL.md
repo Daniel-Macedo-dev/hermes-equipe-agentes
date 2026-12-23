@@ -52,7 +52,7 @@ This skill is loaded automatically by the review dispatcher. Start with `kanban_
 
 | Verdict | When | Final action |
 |---|---|---|
-| Approve | Acceptance criteria and verification pass | `kanban_complete` |
+| Approve | Acceptance criteria and verification pass | `kanban_complete` (PR flow: arm auto-merge first, complete after `MERGED`) |
 | Request changes | At least one `must` finding (`<TEAM_REPO>/nucleo/revisao_integracao.md`, "Finding format"); with none, approve and list the rest | `kanban_comment`, then `kanban_request_changes` |
 | Escalate | A human decision or external prerequisite is required | `kanban_block` |
 

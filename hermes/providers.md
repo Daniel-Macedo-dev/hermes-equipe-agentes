@@ -29,7 +29,7 @@ On a Claude Code subscription route, appending `[1m]` to the model id (`claude-o
 
 Every template in `hermes/` uses `provider: anthropic` (Claude role) or `provider: openai-codex` (other family). To change:
 
-1. Decide the **family split first**: writer family (executor + OpenCode) and reviewer family must differ. Which vendors fill the two slots is yours.
+1. Decide the **family split first**: writer family (executor + OpenCode) and the family of the second reviewer on risky diffs (R2) must differ; the ordinary reviewer is at least a fresh session. Which vendors fill the two slots is yours.
 2. Replace `provider:` and `model:` in `model`, `delegation`, `auxiliary.*` and `model_aliases`. Keep the *role* of each slot (see the comments).
 3. If a slot cannot be filled, leave `fallback_chain: []` and let it fail loudly. We never configure a paid fallback.
 

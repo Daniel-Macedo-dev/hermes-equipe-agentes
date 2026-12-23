@@ -26,7 +26,7 @@ Choose for quality and fit, not for the lowest price.
 | Bounded child (closed contract, bug with repro) | mid model, medium | omh_delegate_route category |
 | Open / long / ambiguous investigation | strongest model, high | omh_delegate_route `deep` |
 | Executor worker (card driver) | mid model, medium; the code is written by OpenCode | `executor-<p>` profile |
-| Reviewer | OTHER family than the code writer | `revisor-<p>` profile |
+| Reviewer | fresh session that did not write the code; R2 adds another family | `revisor-<p>` profile |
 | Goal judge, approval guard, MCP guard | other family than the main model | `auxiliary.*` |
 | Titles, rewrites, tags, monitor | cheapest model, low effort | `auxiliary.*` |
 Saved configuration does not prove the active session: check /status and /reasoning. A model or effort claim is config, not fact: probe it.

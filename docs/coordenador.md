@@ -52,7 +52,7 @@ Claude Code, Codex CLI e Antigravity CLI dão **parecer em arquivo e só leem**:
 2. **Pasta isolada.** As regras de `deny` só bloqueiam **escrita e execução**; a leitura continua livre no disco. Por isso rode a CLI numa pasta que contenha **somente** o material aprovado para leitura (um worktree limpo ou uma cópia exportada), nunca perto de `.env`, credenciais ou do home dos agentes. O prompt também diz "somente leitura; não crie, edite, mova ou apague arquivos; não rode comandos".
 3. **Saída fora da pasta.** Grave o resultado fora do worktree e julgue pelo `git status` antes/depois. Nunca use o modo `plan`, `--dangerously-skip-permissions` nem `--continue` (pode retomar a sessão de uma pessoa).
 4. **Cota.** Consulte o comando de uso da CLI antes de um lote; abaixo de ~15% troque de família. Nunca habilite cobrança extra por automação. Defina um tempo máximo e **não faça laço de repetição** em erro de capacidade.
-5. **Independência.** Uma mudança escrita por uma família não é revisada por ela mesma.
+5. **Independência.** Quem escreveu a mudança não a revisa: a revisão é de uma sessão nova e, em mudança de risco (R2), soma outra família de modelo.
 
 ## 6. Reuse primeiro, mecanismo mínimo
 

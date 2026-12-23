@@ -81,7 +81,7 @@ ativo = false
 
 [[papel]]
 id = "integracao"
-responsabilidade = "merge the reviewed SHA, run the checks, write the RECIBO"
+responsabilidade = "local flow: merge the reviewed SHA, run the checks, write the RECIBO"
 artefato = "RECIBO comment on the reviewed card"
 classe = "direto"
 skills = []
