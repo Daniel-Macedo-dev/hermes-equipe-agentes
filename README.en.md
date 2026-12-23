@@ -2,11 +2,11 @@
 
 This repository is a **manual with ready-made files** for setting up a Hermes agent team: one coordinator and, per project, a leader, an executor and a reviewer.
 It ships configs, SOULs, skills, the card contract, the tools that render profiles from a project registry, and an infrastructure diagram.
-Only private data was removed (project names, paths, ids, secrets, memories); the structure is the real one. Main docs are in Brazilian Portuguese: [README.md](README.md).
+Only private data was removed (project names, paths, ids, secrets, memories); the structure is the real one. The detailed docs are in Brazilian Portuguese; the Portuguese version of this page is [README.md](README.md).
 
 ## How to use it
 
-> **The team works in parallel, not as a queue.** The leader splits an objective into independent cards and runs them at once (up to 8 per board, 10 on the host), each with its own executor, git worktree and OpenCode run; review is per card and starts as soon as that card finishes, and an approved card is merged right away. Timeline, caps and rules (in Portuguese): [docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+> **The team works in parallel, not as a queue.** The leader splits an objective into independent cards and runs them at once (up to 6 per board, 10 on the host), each with its own executor, git worktree and OpenCode run; review is per card and starts as soon as that card finishes, and an approved card is merged right away. Timeline, caps and rules (in Portuguese): [docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
 
 **Who it is for:** whoever answers for one or more software projects and wants to delegate the work to Hermes agents without losing control of money, accounts and publication. You are the **responsible person**: the agents decide and log the rest.
 
@@ -19,13 +19,15 @@ Only private data was removed (project names, paths, ids, secrets, memories); th
 
 | I want to... | Go to |
 |---|---|
-| understand roles and the card flow | `docs/modelo-da-equipe.md`, `team/nucleo/` |
-| configure a profile | `hermes/templates/`, `hermes/profiles/` (rendered examples) |
-| register a project | `team/projetos/`, `team/papeis/projeto_modelo.toml` |
-| read the team rules and skills | `skills/` (see `regras-da-equipe`) |
+| understand roles and the card flow | [docs/modelo-da-equipe.md](docs/modelo-da-equipe.md), [team/nucleo/](team/nucleo/) |
+| configure a profile | [hermes/templates/](hermes/templates/), [hermes/profiles/](hermes/profiles/) (rendered examples) |
+| register a project | [team/projetos/](team/projetos/), [team/papeis/projeto_modelo.toml](team/papeis/projeto_modelo.toml) |
+| read the team rules and skills | [skills/](skills/README.md), especially `regras-da-equipe` |
 | operate as the coordinator | [docs/coordenador.md](docs/coordenador.md) |
+| know whether the team is improving | [docs/melhoria.md](docs/melhoria.md) (in Portuguese) |
 | update Hermes, OMH, OpenCode and the CLIs without breaking the team | [docs/coordenador.md, section 9](docs/coordenador.md#9-janela-de-atualização-de-ferramentas) (in Portuguese) and the [reference versions](docs/tecnologias.md#versões-de-referência) |
 | run without confirmations (optional, risky) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
+| know what each technology does | [docs/tecnologias.md](docs/tecnologias.md), [docs/omh.md](docs/omh.md), [docs/integracoes.md](docs/integracoes.md) |
 
 > **Security warning.** The shipped defaults keep approvals **on** (`approvals.mode: smart` or `manual`), protected instruction files **on**, and **no auto-approval** for turns nobody can answer (a dangerous command is **refused** there). Agents with a terminal can delete or change files on your machine: run them as a user or in a container without access to what matters. **The reviewer is read-only by instruction, not by sandbox.** The `deny` command lists compare strings and do **not** stop the same effect through a script or the file tools. Likewise, the `deny` rules of external consultants (for example `agy --settings`) block writes and command execution, **not reads**: run them with a verified settings file in an isolated folder that exposes only approved material ([docs/coordenador.md](docs/coordenador.md)). For a real boundary, see [docs/seguranca.md](docs/seguranca.md). The unattended mode we run is an **optional, risky** choice, documented in [docs/modo-autonomo.md](docs/modo-autonomo.md): read it before turning any confirmation off. `team/ferramentas/oc_run.py` refuses to start without an `opencode.json` with explicit `edit`/`bash` permissions in a worktree under `.worktrees/`; it is a convenience envelope, **not a sandbox**.
 
@@ -39,12 +41,14 @@ Detailed diagram (all fields and rules): [PNG](docs/arquitetura.png) · [SVG](do
 
 1. One **coordinator** profile owns the shared infrastructure and talks to the responsible person.
 2. Each project has its own profile set: `lider-<project>`, `executor-<project>`, `revisor-<project>`, with its own **Kanban board**, checkout, SOUL, memory and OMH home.
-3. The **leader** plans and cuts cards. The **executor** is the card's Kanban worker and drives **OpenCode**, which writes the code in the card's git worktree.
+3. The **leader** plans and cuts **independent cards that run in parallel**. The **executor** is the card's Kanban worker and drives **OpenCode**, which writes the code in the card's git worktree.
 4. The **reviewer** gives a verdict on the exact SHA and should be a different model family from the code writer. In our setup R1 reviews run on a fresh Claude session and R2 (risky) cards add a second family.
-5. Approved work lands through a **pull request** (the reviewer opens it, arms auto-merge, the card completes only on `MERGED`) or a local fast-forward.
+5. Approved work lands through a **pull request** (the reviewer opens it and arms auto-merge without editing code; the card completes only on `MERGED`) or a local fast-forward.
 6. **External consultants** (Claude Code, Codex CLI, Antigravity CLI) read and give opinions only, by instruction.
 7. State lives in **Obsidian** (one vault per project) and Git, not in chat history. Sessions are switched around **250k tokens** from a `RETOMAR` block.
 8. The **responsible person** decides money, accounts, publication, priority and the reversal of their own decisions; agents decide and log everything else (an `AUTO-DECIDED` line with the reason and how to undo).
+
+Details: [team/README.md](team/README.md) and [docs/modelo-da-equipe.md](docs/modelo-da-equipe.md).
 
 ## Layout
 
@@ -52,9 +56,10 @@ Detailed diagram (all fields and rules): [PNG](docs/arquitetura.png) · [SVG](do
 |---|---|
 | `hermes/root`, `hermes/templates`, `hermes/profiles` | Commented root config; per-role config + SOUL templates; rendered examples (`coordinator`, `*-projeto-a`, `*-projeto-b`, `revisor-codex`). |
 | `hermes/providers.md` | Providers: our optional local route and the standard Anthropic/OpenAI alternatives. |
+| `hermes/infra-cwd/AGENTS.md` | Neutral folder where the coordinator opens its session. |
 | `team/` | Team core: `nucleo/` rules, `papeis/` role defaults + project template, `projetos/` registry (two examples), `ferramentas/` renderer, onboarding, OpenCode envelope, cron return loop. |
 | `skills/` | The skills (team rules, leader map, kanban-leader-cycle, spec gate, sdlc-review, opencode-executor, reviewer copies...). See `skills/README.md`. |
-| `docs/` | Diagram (`.drawio`, `.png`, `.svg`), `tecnologias.md`, `omh.md`, `integracoes.md`, `novo-projeto.md`, `modelo-da-equipe.md`, `coordenador.md`, `seguranca.md`, `modo-autonomo.md`. |
+| `docs/` | Diagram (`.drawio`, `.png`, `.svg`), `tecnologias.md`, `omh.md`, `integracoes.md`, `novo-projeto.md`, `modelo-da-equipe.md`, `coordenador.md`, `seguranca.md`, `modo-autonomo.md`, `melhoria.md` (how to know if the team is improving). |
 | `LICENSES/` | Third-party license texts (see `NOTICE.md`). |
 
 ## Quick start
@@ -64,22 +69,26 @@ Detailed diagram (all fields and rules): [PNG](docs/arquitetura.png) · [SVG](do
 (edit the `PROJECTS` list), copy the rendered `config.yaml` + `SOUL.md` into `<HERMES_HOME>/profiles/<profile>/` and fill the remaining `<PLACEHOLDERS>`.
 Create the board with `hermes kanban boards create <p>` and pass `--board` in every Kanban call.
 
+The templates ship with confirmations on (`approvals.mode: smart`; `-q`, cron and Kanban sessions that nobody can answer **refuse** a dangerous command). If a card stops on a refusal, adjust the card or approve that step by hand; only turn confirmations off after reading [docs/modo-autonomo.md](docs/modo-autonomo.md). The templates use `provider: anthropic` for the strong model and `provider: openai-codex` for the other family; swap in what you have: [hermes/providers.md](hermes/providers.md).
+
 **B. Full setup:** copy `team/` as your team repo, set `ORCH_TEAM`, `ORCH_LAB`, `ORCH_PROJECTS`, `HERMES_HOME`, add a `projetos/<key>.toml`
 (start from `projeto-a.toml` or `projeto-b.toml`, or run `team/ferramentas/onboarding.py <key> --dry-run`), then
 `python team/ferramentas/catalogo_por_papel.py --tudo --projeto <key>` (dry run), `--aplicar` to write (backs up first, `--desfazer <stamp>` restores).
-Install the tools you want from `docs/tecnologias.md`.
+Install the tools you want from [docs/tecnologias.md](docs/tecnologias.md) (how each one plugs in: [docs/integracoes.md](docs/integracoes.md), [docs/omh.md](docs/omh.md)). Open the coordinator session in the neutral folder (`hermes/infra-cwd/`) and the leader sessions with `team/ferramentas/abrir_perfil.cmd` (or `.sh`).
+
+The raw outputs of `oc_run.py` (`events.jsonl`, `stderr.txt`, `run.diff`, evidence bundles) are not safe to publish.
 
 ## You provide
 
-Your own subscriptions/API keys (kept in each profile's `.env` or OAuth store, never in files), your own paths, projects, repositories and Obsidian vaults, and a GitHub login for the PR flow.
+Your own subscriptions/API keys (kept in each profile's `.env` or OAuth store, never in files), your own paths (`<HERMES_HOME>`, `<REPO_ROOT>` for this repository, `<TEAM_REPO>` for your team core, `<PROJECTS_ROOT>`, `<VAULT_ROOT>`), your projects, repositories and Obsidian vaults, and, for the PR flow, a GitHub account that the reviewer profile is signed in to.
 
 ## NOT included
 
-`preparar_oc.py` (imported by `oc_run.py`; you supply your own, and `oc_run.py` refuses to start without it); credentials of any kind; agent memories, session and Kanban databases, logs, OMH/Orca state; local Hermes patches and the local subscription-route plugin; private projects (the `projeto-a`/`projeto-b` examples are invented); the PC rebuild snapshot; skills tied to internal studies; a few private reference files (marked "not published").
+`preparar_oc.py` (imported by `oc_run.py`; you supply your own, and `oc_run.py` refuses to start without it); credentials of any kind; agent memories, session and Kanban databases, logs, OMH/Orca state; local Hermes patches and the local subscription-route plugin; private projects (the `projeto-a`/`projeto-b` examples are invented); the PC rebuild snapshot; skills tied to internal studies; a few private reference files (marked "not published"). Everything was cleaned by automatic rules and checked with a search for sensitive patterns before publication.
 
 ## Caveats
 
-Skill and tool texts mention the profile `workshop` (the coordinator) and the coordinator board (`infra` by default; set `ORCH_INFRA_BOARD` to change it): rename the profile. Parts of `team/nucleo` are in Portuguese. Model names are the ones used at the diagram date. The versions of the tools the team runs (Hermes, OMH, OpenCode, Orca, the CLIs) are listed in [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência). The examples were only checked with a dry-run of the renderer against an empty Hermes home. Card ids in examples (`PROJ-123`, `t_xxxxxxxx`) are fictional.
+Skill and tool texts mention the profile `workshop` (the coordinator) and the coordinator board (`infra` by default; set `ORCH_INFRA_BOARD` to change it): rename the profile. Part of the skills and core documents is in Portuguese; what agents read is in English (team rule TR8). Model names (`claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra`...) are the ones used at the diagram date; replace them with yours. The versions of the tools the team runs (Hermes, OMH, OpenCode, Orca, the CLIs) are listed in [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência). The examples were only checked with a dry-run of the renderer against an empty Hermes home. Card ids in examples (`PROJ-123`, `t_xxxxxxxx`) are fictional.
 
 ## License
 

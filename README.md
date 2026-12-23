@@ -4,9 +4,9 @@ Este repositório é um **manual com os arquivos prontos** para montar um time d
 Traz configs, SOULs, skills, o contrato dos cartões, as ferramentas que geram os perfis e um diagrama da infraestrutura.
 Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, memórias). A estrutura é a real.
 
-> Em inglês, resumo curto: [README.en.md](README.en.md).
+> Versão em inglês: [README.en.md](README.en.md).
 
-> **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 8 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
+> **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 6 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
 
 ## Modo de uso
 
@@ -28,6 +28,7 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 | registrar um projeto | [team/projetos/](team/projetos/), [team/papeis/projeto_modelo.toml](team/papeis/projeto_modelo.toml) |
 | ver as regras da equipe e as skills | [skills/](skills/README.md), em especial `regras-da-equipe` |
 | operar como coordenador | [docs/coordenador.md](docs/coordenador.md) |
+| saber se o time está melhorando | [docs/melhoria.md](docs/melhoria.md) |
 | atualizar Hermes, OMH, OpenCode e as CLIs sem quebrar o time | [docs/coordenador.md, seção 9](docs/coordenador.md#9-janela-de-atualização-de-ferramentas) e as [versões de referência](docs/tecnologias.md#versões-de-referência) |
 | rodar sem confirmações (opcional, com riscos) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
 | saber o que cada tecnologia faz | [docs/tecnologias.md](docs/tecnologias.md), [docs/omh.md](docs/omh.md), [docs/integracoes.md](docs/integracoes.md) |
@@ -46,7 +47,7 @@ Diagrama detalhado (todos os campos e regras): [docs/arquitetura.png](docs/arqui
 2. **Cada projeto tem o seu conjunto de perfis:** `lider-<projeto>`, `executor-<projeto>`, `revisor-<projeto>`, com **board Kanban**, checkout, SOUL, memória e home do OMH próprios.
 3. O **líder** planeja e corta cartões **independentes, rodados em paralelo** ([como](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)). Cada cartão tem o seu **executor** (worker), que usa o **OpenCode** para escrever o código num *git worktree* só dele.
 4. O **revisor** dá o veredito sobre o SHA exato. O revisor deve ser de **outra família de modelo** que a de quem escreveu o código. No nosso uso, a revisão R1 roda numa sessão nova de Claude e os cartões R2 (arriscados, quando o diff toca caminhos de risco) acrescentam uma segunda família.
-5. Aprovado, o código entra por **pull request** (a ferramenta do fluxo abre o PR e ativa o auto-merge; o revisor só lê o código; o cartão só fecha com `MERGED`) ou por *fast-forward* local.
+5. Aprovado, o código entra por **pull request** (o revisor abre o PR e ativa o auto-merge, sem editar o código; o cartão só fecha com `MERGED`) ou por *fast-forward* local.
 6. **Consultores externos** (Claude Code, Codex CLI, Antigravity CLI) só leem e opinam, por instrução. Não despacham nem editam.
 7. O estado vive em **Obsidian** (um cofre por projeto) e no Git, não no histórico de conversa. Sessões trocam por volta de **250k tokens**, a partir do bloco `RETOMAR`.
 8. O **responsável** decide só dinheiro, contas, publicação, prioridade e a reversão das próprias decisões. O resto, os agentes decidem e registram (linha `AUTO-DECIDED`, com o motivo e como desfazer).
@@ -67,7 +68,7 @@ Detalhes: [team/README.md](team/README.md) e [docs/modelo-da-equipe.md](docs/mod
 | `team/projetos/` | **Registro de projetos** com dois exemplos completos: `projeto-a.toml` (local, sem PR) e `projeto-b.toml` (PR, R2, verificadores-folha). |
 | `team/ferramentas/` | Renderizador de perfis (`render_papel.py`), onboarding de projeto, `oc_run.py` (OpenCode), retorno por cron, avisos entre sessões etc. |
 | `skills/` | O conjunto de skills: regras da equipe, mapa do líder, `kanban-leader-cycle`, portão de especificação, `sdlc-review`, `opencode-executor`, revisor etc. |
-| `docs/` | Diagrama, [tecnologias](docs/tecnologias.md), [OMH](docs/omh.md), [integrações](docs/integracoes.md), [novo projeto](docs/novo-projeto.md), [coordenador](docs/coordenador.md), [segurança](docs/seguranca.md), [modo autônomo](docs/modo-autonomo.md). |
+| `docs/` | Diagrama, [tecnologias](docs/tecnologias.md), [OMH](docs/omh.md), [integrações](docs/integracoes.md), [novo projeto](docs/novo-projeto.md), [coordenador](docs/coordenador.md), [segurança](docs/seguranca.md), [modo autônomo](docs/modo-autonomo.md), [como saber se o time está melhorando](docs/melhoria.md). |
 | `LICENSES/` | Textos das licenças de terceiros (ver [NOTICE.md](NOTICE.md)). |
 
 ## Início rápido
@@ -124,7 +125,7 @@ Tudo foi limpo por regras automáticas e conferido com uma busca de padrões sen
 
 - No texto das skills e das ferramentas aparece o perfil **`workshop`** (= o coordenador, aqui `coordinator`) e o board do coordenador (`infra` por padrão; troque com a variável `ORCH_INFRA_BOARD`). Renomeie o perfil `workshop` para o seu.
 - Parte das skills e dos documentos do núcleo está em português; o que é voltado para agentes está em inglês (regra TR8 das regras da equipe).
-- Nomes de modelos (`claude-opus-5-6`, `gpt-6-astra`...) são os da data do diagrama. Troque pelos seus. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
+- Nomes de modelos (`claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra`...) são os da data do diagrama. Troque pelos seus. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
 - Os exemplos foram validados só com um ensaio do renderizador (sem aplicar) em uma cópia vazia do Hermes. Teste num perfil novo antes de usar no seu.
 - Ids de cartões e de tarefas nos exemplos (`PROJ-123`, `t_xxxxxxxx`) são fictícios.
 

@@ -51,11 +51,11 @@ O time **não é uma fila**. Dois níveis de paralelismo valem ao mesmo tempo:
 **Regras do paralelismo**
 
 1. **Um worker, um worktree, uma rodada do OpenCode por cartão.** Cada cartão ganha o próprio worker `executor-<p>`, o próprio worktree do Git (`.worktrees/<cartão>`, branch `wt/<cartão>`) e a própria rodada do OpenCode. Nunca dois cartões escrevendo na mesma árvore.
-2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **8 cartões em `running` por board** (`kanban.max_spawn: 8`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado.
+2. **Tetos (config raiz, `hermes/root/config.yaml`):** até **6 cartões em `running` por board** (`kanban.max_spawn: 6`) e até **10 no host inteiro**, somando todos os boards (`kanban.max_in_progress: 10`). O que passar disso espera em `ready` até abrir vaga. Não há teto por área: o pool é compartilhado. Suba os tetos só se a máquina e a cota aguentarem.
 3. **Serializa só na dependência real.** Dois cartões que mexem no mesmo arquivo, tipo ou contrato não são independentes: o líder abre antes um cartão de **contrato** (`[arquitetura]`: ADR + stub commitado) e liga os consumidores com `parents=[...]`. Sem dependência real, não se liga `parents`: o gargalo seria inventado.
-4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (outra família de modelo) lê o **SHA exato**; ele só lê o código e dá o veredito. Ninguém espera o lote inteiro.
-5. **Aprovou → integra na hora.** No fluxo por PR, a ferramenta do fluxo empurra `wt/<cartão>` (o push não é feito pelo revisor), abre o PR, o CI roda e o merge automático entra; o cartão vira `done` com o PR em `MERGED`, o líder é acordado e os cartões que dependiam dele começam.
-6. **Pediu mudanças → só aquele cartão volta.** O cartão volta ao próprio executor com `esperado / observado / escopo`; os outros não param. São 2 rodadas por cartão; na 3ª o executor bloqueia com `ESCALA-2R` e o líder abre o sucessor `g+1` (ver seção 4).
+4. **A revisão é por cartão e começa assim que o cartão termina (pipeline).** Enquanto o cartão 1 está em revisão, os cartões 2 a 5 continuam codando. O revisor (outra família de modelo) lê o **SHA exato**; ele não edita o código, só dá o veredito. Ninguém espera o lote inteiro.
+5. **Aprovou → integra na hora.** No fluxo por PR, o revisor empurra o branch `wt/<cartão>` e abre o PR como primeiro passo, para o CI rodar durante a revisão; ao aprovar, ativa o auto-merge. O cartão vira `done` com o PR em `MERGED`, o líder é acordado e os cartões que dependiam dele começam.
+6. **Pediu mudanças → só aquele cartão volta.** O cartão volta ao próprio executor com `esperado / observado / escopo`; os outros não param. Se o mesmo achado volta duas vezes, o líder muda a abordagem, o escopo ou o cartão em vez de pedir um terceiro remendo (ver seção 4).
 7. **GO de objetivo (TR10).** O responsável autoriza **um objetivo inteiro**, com limites, pelo coordenador. O líder então roda **todas as frentes** sem pedir aprovação por cartão. Uma frente bloqueada (ou com decisão `[D]` para o responsável) estaciona **só ela**; as independentes seguem no mesmo turno.
 8. **Além dos cartões:** o líder usa `delegate_task` para sub-tarefas curtas (vários ajudantes em paralelo, no mesmo turno) e consultores externos de leitura (Claude Code, Codex CLI, Antigravity CLI). Trabalho longo é sempre cartão.
 
@@ -71,7 +71,7 @@ O líder recebe "renovar a identidade visual do site" e abre 5 cartões de escop
 | C4 movimento (motion) | `[impl]` + `tela` | `motion/` |
 | C5 acessibilidade | `[impl]` + `tela` | `a11y/` |
 
-Os cinco entram em `running` juntos (5 das 8 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
+Os cinco entram em `running` juntos (5 das 6 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
 
 Linha do tempo (cada coluna é uma fatia de tempo; as larguras são ilustrativas):
 
@@ -97,7 +97,7 @@ Lendo o diagrama: quando C5 termina, C1 a C4 ainda estão codando e a revisão d
 flowchart LR
   L[Líder: corta o objetivo em N cartões independentes] --> C1[Cartão 1: executor + worktree + OpenCode]
   L --> C2[Cartão 2: executor + worktree + OpenCode]
-  L --> CN[Cartão N, até 8 por board]
+  L --> CN[Cartão N, até 6 por board]
   C1 --> R1[Revisão do SHA do cartão 1]
   C2 --> R2[Revisão do SHA do cartão 2]
   CN --> RN[Revisão do SHA do cartão N]
@@ -116,17 +116,23 @@ flowchart LR
 - **Estados:** `ready → running → review → done`; mais `blocked`, `scheduled` (pausa: agenda, nunca bloqueia), `triage`. Detalhe em `estados.md`.
 - **Grafo padrão:** `[impl]` (+ `[doc]` em paralelo) → `[juncao]` com `parents=[...]` → revisão citando o SHA. Tarefa linear: um `[impl]` que pede a revisão.
 - **Pool de workers compartilhado** por board, sem teto por área: um worker nasce por cartão e termina com ele. A área vai no prefixo do título e nos pins. Verificadores-folha (`[dominio]`, `[produto]`, `[qa]`) leem o código já integrado, não bloqueiam a cadeia e abrem cartões de correção.
+- **O executor nomeia o teste que prova cada linha de aceite** que descreve um comportamento (um teste que falha sem a mudança). Onde nenhum teste consegue mostrar, aponta a captura de tela ou `arquivo:linha`.
+- **Testes:** enquanto corrige, só os testes do que mudou; build e suíte completa uma vez, no commit final. Suíte longa (API, integração, ponta a ponta) roda só no CI, quando o toml do projeto faz do CI o portão completo; o portão local pode rodar só os testes ligados aos arquivos mudados (por exemplo, `vitest --changed`). Exemplo em [`projeto-b.toml`](../team/projetos/projeto-b.toml).
+- **Telas:** as capturas são nos tamanhos do próprio projeto (`AGENTS.md` ou o cartão). Só um site que não informa nenhum usa 390 e 1440.
+- **Janela de contexto:** se o modelo e a rota oferecem 1 milhão de tokens, peça-o também no executor e no revisor, não só no líder ([providers.md](../hermes/providers.md#janela-de-contexto-de-1-milhão)).
 - **Trabalho longo é cartão**, não turno do líder. `delegate_task` só para filho curto; modo `--goal --goal-max-turns 8 --max-runtime 45m` para cartões com juiz de meta.
 - **Código:** o executor roda o OpenCode ([integracoes.md](integracoes.md)) e o cartão volta a `ready` quando a rodada termina (cron `retorno-oc`, sem agente).
 
 ## 4. Revisão e integração (R1 / R2)
 
 - **R1:** sessão nova do revisor do projeto, só leitura, no SHA do pedido. Vereditos: aprovar ou `changes_requested` com `esperado / observado / escopo`. Rejeitar **nunca** é `kanban_complete`.
-- **R2:** quando o diff toca os `r2_caminhos` do projeto (migrações, identidade, config, CI, dependências...), exige também aprovação de **outra família** no mesmo SHA: Antigravity (`agy -p`) primeiro, Codex (`-s read-only`) se a cota do primeiro acabar, e o contrário.
-- **Correções por geração:** 2 rodadas de `changes_requested` por cartão; na 3ª o implementador bloqueia com `ESCALA-2R` e o líder abre o sucessor `g+1` (no máximo `g2`).
+- **R2:** quando o diff toca os `r2_caminhos` do projeto (migrações, identidade, config, CI, dependências...), exige também aprovação de **outra família** no mesmo SHA: Antigravity (`agy -p`) primeiro, Codex (`-s read-only`) se a cota do primeiro acabar, e o contrário. Cota baixa não é cota esgotada. Se as duas outras famílias estão de fato indisponíveis, a revisão do Claude e o CI verde bastam para integrar; o líder anota uma **segunda olhada tardia**, feita quando a cota voltar (ou, enquanto não houver, por uma sessão nova do Claude que não escreveu nem revisou). Exceção: projeto em que um erro custa dinheiro de verdade espera a outra família.
+- **O que devolve o cartão** (uma definição só, a mesma para as duas revisões): um achado `must`, que é um destes: (a) defeito que a mudança cria ou expõe e que uma pessoa encontra no uso normal; (b) requisito declarado não atendido, com o produto se comportando errado; (c) teste vermelho causado pelo cartão, ou trabalho fora do escopo; (d) dado errado ou perdido, dinheiro errado ou falha de segurança criada, exposta ou facilitada pela mudança. Sem `must`, o veredito é **aprovar**, com o resto listado na aprovação. Um problema grave que já existia na base, e que a mudança não piora, não segura este merge: ganha cartão próprio na hora, antes do resto, e segura o próximo release.
+- **Um `should` só vira cartão** se é defeito de produto num caminho comum, ou se pode mostrar dinheiro errado, perder dado ou expô-lo. Os demais ficam anotados na aprovação, sem cartão.
+- **Correções:** o número de devoluções (`changes_requested`) vai escrito em cada retorno. O mesmo achado devolvido duas vezes vai ao líder, que muda a abordagem, o escopo ou o cartão.
 - **Aprovou → integra na hora (TR9).** Se algo quebrar depois, abre-se um cartão de correção; nada fica parado esperando o líder.
 - **Fluxo local:** `git merge --ff-only <sha>` (mantém o SHA). Cherry-pick/merge mudam o SHA e voltam à revisão.
-- **Fluxo por PR** (`fluxo_integracao = "pr"` no toml): a **ferramenta do fluxo** (com o config de push do perfil revisor; o revisor só lê o código) empurra `wt/<id>`, abre o PR, o CI roda, e na aprovação ativa `gh pr merge <n> --auto --merge --match-head-commit <sha>`. Nunca na `main`, nunca `--force`, sem tags. O cartão só conclui com o PR em `MERGED`. O líder só trata exceções. Cerca de deny em `padrao.toml` (`[fluxo_pr.revisor.config]`).
+- **Fluxo por PR** (`fluxo_integracao = "pr"` no toml): o **revisor** (com o config de push do perfil dele, sem editar código) empurra `wt/<id>` e abre o PR antes de ler o diff; o CI roda; na aprovação ele ativa `gh pr merge <n> --auto --merge --match-head-commit <sha>`. Nunca na `main`, nunca `--force`, sem tags. O cartão só conclui com o PR em `MERGED`. O líder só trata exceções. Cerca de deny em `padrao.toml` (`[fluxo_pr.revisor.config]`).
 - **TR11:** commits pequenos, cada um com teste verde, com a identidade Git do mantenedor humano (sem autor de IA), integrados por PR.
 
 ## 5. Estado, retomada e troca de sessão
@@ -135,6 +141,8 @@ flowchart LR
 - **Troca de sessão em ~250k tokens por chamada** (TR5), num ponto seguro: `RETOMAR` escrito, nenhuma edição pela metade, subagentes e fila vazios. O líder religa as assinaturas do Kanban na sessão nova (`religar_inscricoes.py`).
 - **Pausa** de um projeto inteiro = `pausado = "<razão>"` no topo do toml; o cron `retorno-oc` ignora esse board.
 - **Quatro momentos de registro no cofre, sem ser pedido:** marco fechado, decisão, parada, bloqueio.
+
+Para saber se uma mudança nestas regras melhorou o time, veja [melhoria.md](melhoria.md).
 
 ## 6. Consultores e pesquisa
 
