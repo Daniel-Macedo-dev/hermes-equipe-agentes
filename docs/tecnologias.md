@@ -95,6 +95,6 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 ## restic (backup)
 
 - **O que é:** programa de backup com snapshots criptografados e deduplicados.
-- **Por que usamos:** o código-texto da equipe vai para o Git; os dados vivos (bancos, memórias, cron, estado do OMH) não. O restic guarda snapshots em outro disco, e há uma cópia zip diária dos dados vivos. A senha do repositório fica **fora** de qualquer repositório Git.
+- **Por que usamos:** o código-texto da equipe vai para o Git; os dados vivos (bancos, memórias, cron, estado do OMH) não. O restic guarda snapshots diários numa pasta da nuvem, já com a cópia dos dados vivos. A senha do repositório fica **fora** de qualquer repositório Git.
 - **Como encaixa:** fora do Hermes; um agendador do sistema roda o backup. Restaurar é a última fase da reconstrução do PC (ideia em [novo-projeto.md](novo-projeto.md)).
 - **Instalar:** https://restic.net/ (manual: https://restic.readthedocs.io/)

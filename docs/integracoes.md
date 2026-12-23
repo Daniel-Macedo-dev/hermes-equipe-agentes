@@ -29,7 +29,7 @@ Claude Code, Codex CLI e Antigravity CLI: só leitura, uma tarefa por chamada, r
 
 ## Backup
 
-Código-texto: Git (repositório privado da equipe e dos cofres). Dados vivos (bancos, memórias, cron, OMH): zip diário + snapshots restic em outro disco. Segredos: gerenciador de senhas, nunca no Git; a senha do restic fica fora de qualquer repositório.
+Código-texto: Git (repositório privado da equipe e dos cofres). Dados vivos (bancos, memórias, cron, OMH): snapshots diários do restic numa pasta da nuvem, com cópia dos dados vivos. Segredos: gerenciador de senhas, nunca no Git; a senha do restic fica fora de qualquer repositório.
 
 ## Gateway e dashboard
 

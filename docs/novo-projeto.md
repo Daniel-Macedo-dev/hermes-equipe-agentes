@@ -50,7 +50,7 @@ Mantemos um `reconstruir/` privado que refaz a infra num PC formatado. Ele **nã
 1. Sistema: caminhos longos, Git, GitHub CLI, Python, Node, Docker, Obsidian, Orca.
 2. Repositórios: o núcleo da equipe e os cofres (Git privado).
 3. Hermes, patches locais (se houver) e CLIs; só então o provedor.
-4. Dados vivos: restaurar do backup nativo (`hermes backup/import`), do zip diário ou, no pior caso, só do Git (perde conversas, cartões e memórias).
+4. Dados vivos: restaurar do backup nativo (`hermes backup/import`), do snapshot diário do restic ou, no pior caso, só do Git (perde conversas, cartões e memórias).
 5. Segredos: sempre com o responsável, do gerenciador de senhas; nenhum agente digita senha.
 
 Regras que valem durante a reconstrução: o responsável decide dinheiro, contas, push e operação real; não copiar credenciais, homes ou históricos entre perfis; board explícito em toda chamada Kanban.
