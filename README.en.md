@@ -2,11 +2,13 @@
 
 This repository is a **manual with ready-made files** for setting up a Hermes agent team: one coordinator and, per project, a leader, an executor and a reviewer.
 It ships configs, SOULs, skills, the card contract, the tools that render profiles from a project registry, and an infrastructure diagram.
-Only private data was removed (project names, paths, ids, secrets, memories); the structure is the real one. The detailed docs are in Brazilian Portuguese; the Portuguese version of this page is [README.md](README.md).
+Only private data was removed (project names, paths, ids, secrets, memories); the structure is the real one. The detailed docs are in Brazilian Portuguese, except [how we audit](docs/melhoria.en.md); the Portuguese version of this page is [README.md](README.md).
 
 ## How to use it
 
 > **The team works in parallel, not as a queue.** The leader splits an objective into independent cards and runs them at once (up to 6 per board, 10 on the host), each with its own executor, git worktree and OpenCode run; review is per card and starts as soon as that card finishes, and an approved card is merged right away. Timeline, caps and rules (in Portuguese): [docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+
+> **How do you audit the agents' work?** Each task is a card, the reviewer is never the writer, and the aim is to measure every rule change. Short answer, numbers and a checklist to copy: **[How we audit](docs/melhoria.en.md)**.
 
 **Who it is for:** whoever answers for one or more software projects and wants to delegate the work to Hermes agents without losing control of money, accounts and publication. You are the **responsible person**: the agents decide and log the rest.
 
@@ -24,7 +26,7 @@ Only private data was removed (project names, paths, ids, secrets, memories); th
 | register a project | [team/projetos/](team/projetos/), [team/papeis/projeto_modelo.toml](team/papeis/projeto_modelo.toml) |
 | read the team rules and skills | [skills/](skills/README.md), especially `regras-da-equipe` |
 | operate as the coordinator | [docs/coordenador.md](docs/coordenador.md) |
-| know whether the team is improving | [docs/melhoria.md](docs/melhoria.md) (in Portuguese) |
+| know how we audit the work and whether the team is improving | [docs/melhoria.en.md](docs/melhoria.en.md) |
 | update Hermes, OMH, OpenCode and the CLIs without breaking the team | [docs/coordenador.md, section 9](docs/coordenador.md#9-janela-de-atualização-de-ferramentas) (in Portuguese) and the [reference versions](docs/tecnologias.md#versões-de-referência) |
 | run without confirmations (optional, risky) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
 | know what each technology does | [docs/tecnologias.md](docs/tecnologias.md), [docs/omh.md](docs/omh.md), [docs/integracoes.md](docs/integracoes.md) |

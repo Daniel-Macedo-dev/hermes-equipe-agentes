@@ -8,6 +8,8 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 
 > **O time trabalha em paralelo, não em fila.** O líder corta o objetivo em cartões independentes e roda todos ao mesmo tempo (até 6 por board, 10 no host), cada um com o próprio executor, worktree e rodada do OpenCode. A revisão é por cartão e começa assim que ele termina; aprovou, o PR é integrado na hora. Linha do tempo, tetos e regras: **[Paralelismo: como o time trabalha ao mesmo tempo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo)**.
 
+> **Como vocês auditam o trabalho dos agentes?** Cada tarefa é um cartão, quem revisa não é quem escreveu, e a ideia é medir cada mudança de regra. Resposta curta, números e lista para copiar: **[Como auditamos](docs/melhoria.md)**.
+
 ## Modo de uso
 
 **Para quem é:** para quem responde por um ou mais projetos de software e quer delegar o trabalho a agentes Hermes sem perder o controle de dinheiro, contas e publicação. Você é o **responsável**: os agentes decidem e registram o resto.
@@ -28,7 +30,7 @@ Só foi removido o que é privado (nomes de projetos, caminhos, ids, segredos, m
 | registrar um projeto | [team/projetos/](team/projetos/), [team/papeis/projeto_modelo.toml](team/papeis/projeto_modelo.toml) |
 | ver as regras da equipe e as skills | [skills/](skills/README.md), em especial `regras-da-equipe` |
 | operar como coordenador | [docs/coordenador.md](docs/coordenador.md) |
-| saber se o time está melhorando | [docs/melhoria.md](docs/melhoria.md) |
+| saber como auditamos o trabalho e se o time está melhorando | [docs/melhoria.md](docs/melhoria.md) |
 | atualizar Hermes, OMH, OpenCode e as CLIs sem quebrar o time | [docs/coordenador.md, seção 9](docs/coordenador.md#9-janela-de-atualização-de-ferramentas) e as [versões de referência](docs/tecnologias.md#versões-de-referência) |
 | rodar sem confirmações (opcional, com riscos) | [docs/modo-autonomo.md](docs/modo-autonomo.md) |
 | saber o que cada tecnologia faz | [docs/tecnologias.md](docs/tecnologias.md), [docs/omh.md](docs/omh.md), [docs/integracoes.md](docs/integracoes.md) |
@@ -68,7 +70,7 @@ Detalhes: [team/README.md](team/README.md) e [docs/modelo-da-equipe.md](docs/mod
 | `team/projetos/` | **Registro de projetos** com dois exemplos completos: `projeto-a.toml` (local, sem PR) e `projeto-b.toml` (PR, R2, verificadores-folha). |
 | `team/ferramentas/` | Renderizador de perfis (`render_papel.py`), onboarding de projeto, `oc_run.py` (OpenCode), retorno por cron, avisos entre sessões etc. |
 | `skills/` | O conjunto de skills: regras da equipe, mapa do líder, `kanban-leader-cycle`, portão de especificação, `sdlc-review`, `opencode-executor`, revisor etc. |
-| `docs/` | Diagrama, [tecnologias](docs/tecnologias.md), [OMH](docs/omh.md), [integrações](docs/integracoes.md), [novo projeto](docs/novo-projeto.md), [coordenador](docs/coordenador.md), [segurança](docs/seguranca.md), [modo autônomo](docs/modo-autonomo.md), [como saber se o time está melhorando](docs/melhoria.md). |
+| `docs/` | Diagrama, [tecnologias](docs/tecnologias.md), [OMH](docs/omh.md), [integrações](docs/integracoes.md), [novo projeto](docs/novo-projeto.md), [coordenador](docs/coordenador.md), [segurança](docs/seguranca.md), [modo autônomo](docs/modo-autonomo.md), [como auditamos e como saber se o time está melhorando](docs/melhoria.md). |
 | `LICENSES/` | Textos das licenças de terceiros (ver [NOTICE.md](NOTICE.md)). |
 
 ## Início rápido
