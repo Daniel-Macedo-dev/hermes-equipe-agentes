@@ -47,7 +47,7 @@
       ],
       "pins_padrao": [
         "replica-diff",
-        "omh-design-quality-gate"
+        "omh-visual-qa"
       ],
       "artefato": "MEDIDAS.md das referencias citado no cartao (portao-medidas do lider)"
     }

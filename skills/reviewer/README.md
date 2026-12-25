@@ -9,7 +9,7 @@ as a separate folder.
 it to a leader or executor profile that already loads the OMH folder.
 
 Each folder is the upstream folder (references included) with one local adaptation: the frontmatter `description` is shortened and the original trigger text is moved inline into the body of `SKILL.md`. Upstream version used: OMH 5.0.3 (tag `v5.0.3`, commit `27aa09f`). The team now runs OMH 7.0.0, whose installed skill bodies differ from these copies; the copies were left as they are, so the hashes below still match. To refresh, re-copy from your OMH install
-(`<USER_HOME>/.omh/skills/...`) and repeat that adaptation; do not edit anything else here.
+(`<USER_HOME>/.omh/skills/...`) and repeat that adaptation; do not edit anything else here. Since OMH 7.0.0 the upstream `SKILL.md` carries `fallback_for_tools: [skill_view]`: also delete that line in the copy, or the skill disappears from the reviewer's index. The 5.0.3 copies still name `omh-design-quality-gate`, which OMH 7.0.0 merged into `omh-visual-qa`.
 
 | skill | SKILL.md sha256 (at export time) |
 |---|---|
