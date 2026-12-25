@@ -6,7 +6,7 @@ The team's preferences and decisions are recorded, but a leader that reads only 
 1. **Current decisions of the project:** the project vault's current-decisions note  and the `### standing rules` block under the MANDATO in `cofre_pendencias`. Global preferences: `<VAULT_ROOT>/InfraestruturaAgentes/Preferencias.md`.
 2. **Research index of the project** when the card touches look, motion or a reference .
 3. **Your own recall:** `memory`/USER.md is already in your prompt; `session_search` with the topic words finds earlier reasons; `omh_memory(action="recall", query=...)` returns records only if your profile runs `memory.provider: omh` with a store (`omh_memory(action="status")`). The coordinator's OMH store is not yours. An empty recall means "not stored here", not "no decision": rely on 1 and 2.
-4. **Skills:** the `mapa-lider` skills (`omh_recommend` only for a new request from the user).
+4. **Skills:** the `mapa-lider` skills (`skills_list` only when no line fits).
 
 A screen card's release block names the current-decisions note, the research index and one guard line: "a green build, tests or a11y run is not visual quality; progress is the rendered page judged by the two blind judges".
 

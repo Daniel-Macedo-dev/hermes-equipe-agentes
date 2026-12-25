@@ -12,7 +12,7 @@ metadata:
 
 # Leader map: situation -> skill
 
-- First restate the user's request (if it is not in English) as ONE English task sentence and route with it: `omh_recommend(message="<English sentence>", limit=3)`. Reply to the user in the user's language.
+- First restate the user's request (if it is not in English) as ONE English task sentence and pick the skills from the lines below with it (OMH 7 has no `omh_recommend` tool and its skills are not in the prompt index; every one still loads by name with `skill_view`). If no line fits, `skills_list`; optional second opinion from the CLI: `omh --hermes-home "$HERMES_HOME" recommend --limit 3 "<English sentence>"` (it prints catalog ids, not skill names: `code-review` is `omh-code-review`; load only a name `skills_list` shows). Reply to the user in the user's language.
 - Then find the matching line(s) below and open each skill with `skill_view` (bare name, no category).
 - Woke on a card, verdict, SHA, BLOCK, crash, triage, coordinator answer -> `kanban-leader-cycle`
 - Plan a phase, write or split cards, acceptance criteria, run fronts in parallel -> `portao-especificacao`, `design-doc`, `omh-plan`, `intent-driven-development`, `ulw-work`, `before-you-code` (the executor auto-loads it: do not pin; quote its six answers in the card)

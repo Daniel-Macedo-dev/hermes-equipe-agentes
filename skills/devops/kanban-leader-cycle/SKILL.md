@@ -47,7 +47,7 @@ The user, through the coordinator, authorizes a whole objective with limits; the
 
 ## Wake and triage: classify by the board, not by the notification text
 
-- **TR1, skills first:** on every wake that creates, changes or judges work, `skill_view` the matching `mapa-lider` skills (`omh_recommend` only for a new request from the user) in your own session, even under a "keep context low" brief (that covers suites, logs and code, never skills). Open a skill before you pin it.
+- **TR1, skills first:** on every wake that creates, changes or judges work, `skill_view` the matching `mapa-lider` skills (`skills_list` only when no line fits) in your own session, even under a "keep context low" brief (that covers suites, logs and code, never skills). Open a skill before you pin it.
 - **Keep each turn short:** push long scans, research and multi-step loops into `delegate_task` children; never stay in one turn for 20+ minutes, because Kanban notices and coordinator orders arrive only between turns. The coordinator may steer a busy leader by typing into its turn (native Hermes steering).
 - `kanban_list(board=...)`, then `kanban_show(task_id)`; the notification is truncated and may be late. A repeated wake does not redo work. An order or `[resposta]` completed before the newest `RETOMAR-OK`/`PAUSA` line or before this session started is history: mention it, act on nothing.
 - **Session start and checkpoints:** `hermes kanban --board <b> diagnostics --severity error` and `hermes -p <profile> usage` (low window = slow the fronts, tell the coordinator, never paid usage); PR-flow repos: `gh pr list --state open`, and a failed required check is a fix card (TR9).

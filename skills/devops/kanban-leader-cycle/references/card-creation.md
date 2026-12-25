@@ -5,7 +5,7 @@ The body format, native fields and the executor recipe are in `nucleo/contrato_c
 ## Fields and language
 
 - Title, body and comments in English (the OMH router only matches English triggers); only replies to the user and the user's notepad are in the user's language (TR8).
-- Pins: 1-3 skills from the card's phase line in `mapa-lider` that the assignee can load (its role catalog minus `skills.disabled`). `omh_recommend` suggestions are often leader-only; an unloadable pin refuses the turn or is dropped silently. Code card: `opencode-executor` plus what the task needs.
+- Pins: 1-3 skills from the card's phase line in `mapa-lider` that the assignee can load (its role catalog minus `skills.disabled`). A name found outside the map may be leader-only; an unloadable pin refuses the turn or is dropped silently. Code card: `opencode-executor` plus what the task needs.
 - `kanban_create` in the leader's session signs `created_by`. The `hermes kanban` CLI is also used for `create --body-file`, reading (`show --json`) and state changes (`schedule`, `unblock`, `archive`, `assign`, `reopen-review`, `edit` before the 1st claim).
 
 ## BASE through the card's branch
