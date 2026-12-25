@@ -21,8 +21,8 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 
 | Ferramenta | Versão | Observação |
 |---|---|---|
-| Hermes Agent | v1.1.0 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
-| Oh My Hermes (OMH) | 6.0.1 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
+| Hermes Agent | v1.1.1 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
+| Oh My Hermes (OMH) | 7.0.0 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
 | OpenCode | 2.6.7 | Versão fixada (`OPENCODE_DISABLE_AUTOUPDATE=1`) e `experimental.subagent_depth: 1`. |
 | Orca | 1.4.321 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
 | Claude Code | 2.1.357 | Atualização nativa (`claude update`). |
@@ -41,7 +41,7 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 
 ## Oh My Hermes (OMH)
 
-- **O que é:** pacote de workflows para o Hermes: ~150 skills (planejar, revisar, verificar, pesquisar...), ferramentas `omh_*` (roteamento, DAG, memória, delegação), plugin e CLI. Licença MIT. Versão em uso: 6.0.1 (tabela de versões acima).
+- **O que é:** pacote de workflows para o Hermes: ~150 skills (planejar, revisar, verificar, pesquisar...), ferramentas `omh_*` (roteamento, DAG, memória, delegação), plugin e CLI. Licença MIT. Versão em uso: 7.0.0 (tabela de versões acima).
 - **Por que usamos:** roteamento pronto de pedido → skill, `omh_delegate_route` para escolher o modelo de um subagente, e as skills de revisão que o revisor usa.
 - **Como encaixa:** plugin `omh` habilitado nos perfis de líder e executor; cada perfil tem o seu `omh_home` (memória e estado separados). Veja [omh.md](omh.md).
 - **Instalar:** repositório https://github.com/rlaope/oh-my-hermes (metadata do pacote Python `oh-my-hermes`; site https://omher.app/). Siga o README de lá.
