@@ -6,7 +6,7 @@ Para cada ferramenta: o que é, por que usamos, onde ela encaixa, e o link ofici
 | Ferramenta | Obrigatória? | Papel |
 |---|---|---|
 | Hermes Agent | sim | O agente. Perfis, Kanban, skills, plugins, gateway. |
-| Oh My Hermes (OMH) | recomendado | Plugin de workflows: roteamento de skills, `omh_*`, DAG. |
+| Oh My Hermes (OMH) | recomendado | Plugin de workflows: skills, `omh_*`, DAG. |
 | OpenCode | recomendado | Escreve o código dentro dos cartões do executor. |
 | Orca | opcional | Gerenciador de abas de terminal/navegador e worktrees. |
 | Claude Code | opcional | Consultor/revisor externo, somente leitura. |
@@ -42,7 +42,7 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 ## Oh My Hermes (OMH)
 
 - **O que é:** pacote de workflows para o Hermes: ~150 skills (planejar, revisar, verificar, pesquisar...), ferramentas `omh_*` (roteamento, DAG, memória, delegação), plugin e CLI. Licença MIT. Versão em uso: 7.0.0 (tabela de versões acima).
-- **Por que usamos:** roteamento pronto de pedido → skill, `omh_delegate_route` para escolher o modelo de um subagente, e as skills de revisão que o revisor usa.
+- **Por que usamos:** skills de workflow prontas (o `mapa-lider` diz qual abrir; `skills_list` de reserva), `omh_delegate_route` para escolher o modelo de um subagente, e as skills de revisão que o revisor usa.
 - **Como encaixa:** plugin `omh` habilitado nos perfis de líder e executor; cada perfil tem o seu `omh_home` (memória e estado separados). Veja [omh.md](omh.md).
 - **Instalar:** repositório https://github.com/rlaope/oh-my-hermes (metadata do pacote Python `oh-my-hermes`; site https://omher.app/). Siga o README de lá.
 
