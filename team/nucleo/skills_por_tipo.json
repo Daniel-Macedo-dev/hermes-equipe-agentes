@@ -7,7 +7,7 @@
   "tipos": {
     "tela-web": {
       "extrato": "nucleo/extratos/tela-web-originais.md",
-      "extrato_nota": "The three ready-made skills listed in 'cobre', in full. We keep no summary of our own for web screens: one house summary tends to give every project the same look. The effect of this choice has not been measured. The file is not published here; get each skill from its source (skills/README.md).",
+      "extrato_nota": "The three ready-made skills listed in 'cobre', in full. We keep no summary of our own for web screens: one house summary can give every project the same look. The effect of this choice has not been measured. The file is not published here; get each skill from its source (skills/README.md).",
       "cobre": [
         "make-interfaces-feel-better",
         "frontend-design",
