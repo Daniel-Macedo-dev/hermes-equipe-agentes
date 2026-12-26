@@ -2,6 +2,14 @@
 
 Um projeto novo é: **um toml + três perfis + um board + um checkout + um cofre**. Nenhuma infraestrutura nova.
 
+## Antes do primeiro cartão: o que já existe pronto
+
+1. **Projetos parecidos.** Abra de 3 a 5 e anote o que fazem bem, o que falta e a licença. Aproveite ideias, não código.
+2. **Partes prontas.** Liste cada parte da primeira versão e a solução madura escolhida para ela, incluindo frameworks e soluções completas: kit de interface e estilo, tabelas, formulários, gráficos, login, leitura de arquivos, templates. Anote versão, licença, última atualização e o que ainda será escrito à mão, com o motivo.
+3. **Só então o plano e os cartões.** A linha `Library:` de cada cartão sai dessa lista.
+
+Escolher biblioteca cartão por cartão, uma tela de cada vez, tende a terminar em muito CSS próprio e qualidade irregular.
+
 ## Passo a passo
 
 1. **Escolha a chave** (`minuscula-com-hifens`, ex. `meu-app`). Ela vira o board e o sufixo dos perfis.
