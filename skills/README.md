@@ -26,5 +26,11 @@ Também não publicamos: `skill-scouting` (triagem de posts e repositórios, lig
 
 ## Pins por tipo de cartão
 
-`team/nucleo/skills_por_tipo.json` guarda, por tipo de cartão, um extrato compacto de skills (`team/nucleo/extratos/`, não publicado aqui) e a lista `cobre`.
+`team/nucleo/skills_por_tipo.json` guarda, por tipo de cartão, o texto de skills que vai ao código (`team/nucleo/extratos/`, não publicado aqui) e a lista `cobre`.
+Em tela web, o programa que escreve o código recebe três skills prontas, inteiras, com pequenos acréscimos locais, e não um resumo nosso: um resumo único da casa tende a dar a mesma cara a todos os projetos. O efeito dessa escolha ainda não foi medido. Fontes:
+
+- [`make-interfaces-feel-better`](https://github.com/jakubkrehel/make-interfaces-feel-better) (Jakub Krehel, MIT)
+- [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (Anthropic, Apache-2.0)
+- [`senior-frontend`](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/senior-frontend) (claude-code-templates, MIT), que adaptamos
+
 Regra aprendida em medição: **2 a 3 pins** rendem mais que 4 ou mais. Cartões de código fixam `test-driven-development`; o revisor carrega `omh-visual-qa` e `omh-accessibility-audit` quando há tela.
