@@ -3,6 +3,7 @@
   "origem": "Per-card-type skill suggestions: the skill text for the card type plus the text of each pinned skill reach OpenCode (read by preparar_oc.py). A suggestion list only; no card pin, skill receipt or proof artifact is required ('artefato' is informative).",
   "orcamento_extrato_bytes": 31000,
   "orcamento_skill_bytes": 3000,
+  "orcamento_skill_bytes_nota": "test-driven-development.md is the only exception to this limit: the full ready-made SKILL.md plus short team rules (skills/README.md). The effect of this choice has not been measured.",
   "tipos": {
     "tela-web": {
       "extrato": "nucleo/extratos/tela-web-originais.md",

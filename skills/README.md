@@ -33,4 +33,18 @@ Em tela web, o programa que escreve o código recebe três skills prontas, intei
 - [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (Anthropic, Apache-2.0)
 - [`senior-frontend`](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/senior-frontend) (claude-code-templates, MIT), que adaptamos
 
+Em código, o `test-driven-development` também vai inteiro, como exceção ao limite de tamanho por skill: é a skill que vem com o
+[Hermes Agent](https://github.com/NousResearch/hermes-agent/tree/main/skills/software-development/test-driven-development) (adaptada de `obra/superpowers`, MIT),
+seguida de regras curtas da equipe, que valem sobre o texto dela:
+
+- guardar a saída do teste vermelho (comando, saída e a asserção que falhou) para o relatório de entrega;
+- depois do verde, rodar a suíte inteira do pacote, sem falha nem aviso novo;
+- a asserção traz a regra ou o número do cartão, nunca o que o código faz hoje;
+- corrigir a classe do erro, não só o caso: testar também a variação antes de mexer no código;
+- não enfraquecer, pular nem afrouxar teste existente para passar;
+- fixtures não dependem do checkout (fim de linha, caminho absoluto, relógio ou rede);
+- na execução não há a quem perguntar nem `delegate_task`, não se faz commit, e em conflito vale o cartão.
+
+O efeito dessa mudança também não foi medido.
+
 Regra aprendida em medição: **2 a 3 pins** rendem mais que 4 ou mais. Cartões de código fixam `test-driven-development`; o revisor carrega `omh-visual-qa` e `omh-accessibility-audit` quando há tela.
