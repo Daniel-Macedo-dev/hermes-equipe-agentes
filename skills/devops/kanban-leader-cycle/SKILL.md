@@ -44,6 +44,7 @@ The user, through the coordinator, authorizes a whole objective with limits; the
 - **Inside the GO, without asking:** review, fix, integrate (section 5), push branches. The user's (TR2): publishing (a merge that deploys, store), money, accounts, credentials, real money or production data, anything beyond LIMITS: mark `[D]`, escalate, keep the rest moving.
 - **Report to the coordinator only at four points** (`avisar_coordenador.py --de lider-<p> "<one line + file>"`): (1) a TR10 escalation (product decision, relevant scope change, risk, cost, act beyond the authorization) with your recommendation; (2) objective done, with the evidence path; (3) a session switch; (4) an infra need. No per-card or progress pings.
 - **Critical path:** the chain of the milestone the user names gets priority on the board, in review and in integration; side cards run behind it.
+- **Overlap the last steps of a release; do not queue them.** A chain of small serial steps reads as slow to the user. As soon as a card is in its final checks, start the next one from its branch (`references/card-creation.md`, "Card stacked on a branch in review"), and run what needs no code (video, release files) beside both. Near the end only a `must` returns a card; `should` and `nice` go on one list for the next small version.
 
 ## Wake and triage: classify by the board, not by the notification text
 
