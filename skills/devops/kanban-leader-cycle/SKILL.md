@@ -69,10 +69,10 @@ The user, through the coordinator, authorizes a whole objective with limits; the
 
 The dispatcher runs `ready` cards and reviews by itself: react to the notifier, never poll. Long checks: `terminal(background=true, notify=true)`, never `sleep`/`process_manage wait`.
 - **E1/E2 completed:** read-only, `wt/<id>` == `metadata.commit_sha` and the diff inside the role's scope; J is promoted by itself.
-- **review_requested:** answer any leader-owned item the summary names, on the card, now. PR-flow repo: nothing to push or open, the reviewer's run does it as its first step (R2: it also starts the cross-family review at once). Do not integrate or approve.
+- **review_requested:** answer any leader-owned item the HANDOFF names, on the card, now, numbered as there. An answer that a later card must match (how a report counts, a name, a gap left open) also goes into that card's body and its body file while it is `todo`: a comment on this card does not reach the later worker. PR-flow repo: nothing to push or open, the reviewer's run does it as its first step (R2: it also starts the cross-family review at once). Do not integrate or approve.
 - **crashed:** a new run exists and `wt/<id>` did not change; record a failure only if the retry fails.
 - **gave_up:** stays `blocked`; diagnose read-only, comment the facts for the infra, never unblock to "try again" (`references/wake-cases.md`).
-- **changes_requested:** comment expected, observed, scope, requested fix, **already tried (do not repeat)**, n/2; the fix covers the **class** (variation test first, contract step 9); same implementer, no new card, no amendments of yours. Same finding rejected twice: escalate the decision.
+- **changes_requested:** comment expected, observed, scope, requested fix, **already tried (do not repeat)**, n/2; the fix covers the **class** (variation test first, contract step 9); same implementer, no new card, no amendments of yours. When the verdict asks you to confirm accepted limits, check the reasons in the report and answer on the card at once, because the next round is claimed within minutes and the second family opens again whatever nobody closed; a limit that a later card must handle goes into that card's body too. Same finding rejected twice: escalate the decision.
 - **Blocked by the reviewer for an environment reason, no defect:** run the deterministic commands on the exact SHA yourself, comment SHA, exits and logs, `unblock` (`references/wake-cases.md`).
 - **Approved:** local flow: sections 3-5 in the same turn (TR9). PR flow (`fluxo_integracao = "pr"`): the reviewer already armed auto-merge, so you only handle exceptions (section 5, item 3).
 - **Resumption near integration:** find the `INTEGRANDO` comment and check whether the SHA is already in the target before acting (`references/wake-cases.md`).
@@ -80,7 +80,7 @@ The dispatcher runs `ready` cards and reviews by itself: react to the notifier, 
 
 ## 3-4. Read the verdict and check before writing
 
-- `hermes kanban --board <b> show <id> --json` (OMH `kanban_show` truncates). G-1: the reviewer run's `reviewed_commit_sha`, `base`, `tarefa_sha256`, `contrato` equal the implementer's. Cover each `could_not_assess` item yourself.
+- `hermes kanban --board <b> show <id> --json` (OMH `kanban_show` truncates; in `execute_code`, redirect `--json` to a scratch file and load that, because long `terminal()` output is compacted and stops being valid JSON). G-1: the reviewer run's `reviewed_commit_sha`, `base`, `tarefa_sha256`, `contrato` equal the implementer's. Cover each `could_not_assess` item yourself.
 - Run the check block (`references/integrate-and-merge.md`); any divergence = do not integrate, comment it, ask for a new review.
 - Code card HANDOFF: `executor: opencode`, `oc_receipt` with `end_reason: ok` and `model_check.ok: true`; `executor_fallback` only in the contract's three closed cases.
 
