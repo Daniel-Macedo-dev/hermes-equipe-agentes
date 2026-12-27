@@ -98,7 +98,7 @@ The dispatcher runs `ready` cards and reviews by itself: react to the notifier, 
 
 ## 6. Session switch (TR5)
 
-At the TR5 band and a safe point (no half-done integration, no subagent running): rewrite RETOMAR in `PENDENCIAS.md` (`ORDERS: regras-da-equipe rev 6`, MANDATO, fronts with card ids, pending approvals, critical path, open `[D]`), commit the vault, send `"SESSION SWITCH ready: old=<id>; RETOMAR at <commit>"` with `avisar_coordenador.py`, end. The new session's first turn runs `religar_inscricoes.py --board <b> --perfil lider-<p> --antiga <old>` (exit 1 = stop, tell the coordinator; when the coordinator says the notices were already moved, only confirm with `notify-list` that every open card, waiting ones included, has the new session and not the old one), acts on the events since the RETOMAR commit, sends `"SESSION SWITCH done: new=<id>"`, ends (`references/retrieve-and-resume.md`).
+At the TR5 band and a safe point (no half-done integration, no subagent running): rewrite RETOMAR in `PENDENCIAS.md` (`ORDERS: regras-da-equipe rev 7`, MANDATO, fronts with card ids, pending approvals, critical path, open `[D]`), commit the vault, send `"SESSION SWITCH ready: old=<id>; RETOMAR at <commit>"` with `avisar_coordenador.py`, end. The new session's first turn runs `religar_inscricoes.py --board <b> --perfil lider-<p> --antiga <old>` (exit 1 = stop, tell the coordinator; when the coordinator says the notices were already moved, only confirm with `notify-list` that every open card, waiting ones included, has the new session and not the old one), acts on the events since the RETOMAR commit, sends `"SESSION SWITCH done: new=<id>"`, ends (`references/retrieve-and-resume.md`).
 
 ## Pitfalls
 
