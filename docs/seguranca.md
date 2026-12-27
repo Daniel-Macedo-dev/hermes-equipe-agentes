@@ -22,6 +22,7 @@ O modo sem confirmações é opcional e arriscado: [modo-autonomo.md](modo-auton
 
 - **Listas `approvals.deny`.** São padrões de texto sobre a linha de comando. Não impedem o mesmo efeito por um script em arquivo, um interpretador, as ferramentas de arquivo ou outro binário.
 - **"O revisor só lê."** É regra do SOUL e do contrato do cartão. O terminal do revisor existe (para `git show`, `git diff`, testes de leitura) e as ferramentas de arquivo também; o que o impede de escrever é a instrução e o gate de aprovação, não o sistema operacional.
+- **`command_allowlist` por prefixo.** `docker rm -f meu-app-*` também aceita um segundo nome na mesma linha. Se liberar a limpeza de contêineres de teste, negue no `deny` o nome de cada banco real.
 - **Worktrees.** Isolam histórico do Git, não o disco.
 - **Permissões do OpenCode (`opencode.json`) e o `oc_run.py`.** Reduzem o que o executor pode fazer pela API do OpenCode; um comando de shell permitido ainda pode escrever fora da pasta.
 - **Regras de `deny` do Antigravity (`agy --settings`).** Bloqueiam escrita e execução; **a leitura continua livre no disco**. Veja [coordenador.md](coordenador.md) (pasta isolada).

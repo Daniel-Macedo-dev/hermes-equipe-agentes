@@ -14,8 +14,10 @@ Um time de agentes por cartões (líder, executor, revisor) trabalha em turnos q
 | `approvals.single_query_mode`, `unattended_mode`, `cron_mode` | `deny` | `approve` | Sessões `-q`, webhooks, API e crons aprovam tudo o que pedirem. |
 | `delegation.subagent_auto_approve` / `write_approval` (perfil do coordenador) | `false` / `true` | `true` / `false` | Subagentes e escritas de arquivo seguem sem pedir. |
 | `security.protected_instruction_files` | `true` | `false` | O agente pode editar `AGENTS.md`/`CLAUDE.md`/`SOUL.md` sem passar pelo bloqueio nativo. |
-| `command_allowlist` | ausente | categorias liberadas (por exemplo, abrir PR e ativar *auto-merge*) | Esses comandos passam mesmo em turnos sem ninguém. |
+| `command_allowlist` | ausente | comandos liberados um a um (por exemplo, ativar o *auto-merge*; parar e remover os contêineres do próprio teste, só pelo prefixo do nome, como `docker rm -f -v meu-app-*`) | Esses comandos passam mesmo em turnos sem ninguém. O prefixo aceita um segundo nome na mesma linha: mantenha no `deny` o nome de cada banco real. |
 | Fluxo de PR do revisor | recusa `gh pr merge` sem ninguém para aprovar | libera só o *merge* com `--match-head-commit <SHA>` | O revisor conclui o PR sozinho depois do veredito. |
+
+**No nosso time hoje (27/12/2026):** coordenador, líderes e executores rodam com `approvals.mode: off`, e as listas `deny` continuam valendo. Os **revisores não**: ficam no padrão do Hermes, com a lista `deny` e só os comandos listados no `command_allowlist`. É isso, junto com a autorização por objetivo (TR10), que dispensa o responsável de aprovar cartão por cartão.
 
 Para ligar: edite `team/papeis/padrao.toml` (ou o `.toml` do projeto, em `[perfis.<perfil>.config]`), rode `catalogo_por_papel.py --tudo --projeto <chave>` (ensaio) e depois `--aplicar`. Desfazer: `--desfazer <STAMP>` ou volte os valores da tabela.
 

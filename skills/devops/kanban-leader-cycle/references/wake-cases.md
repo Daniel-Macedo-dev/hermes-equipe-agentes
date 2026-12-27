@@ -31,7 +31,7 @@ Its sandbox does not reach Docker, Git Bash/MSYS or a local service. Do not ask 
 
 ## Containers left by a review
 
-A reviewer that may not remove containers names them in its comment, and they can hold the port the next run needs. Before removing: exact name, creation time and compose working directory belong to that finished review, and the project's rules let you touch them. Remove by exact name with the volume (a reused compose project would otherwise start with old data), never by filter. Then say on the card that the port is free.
+What a reviewer may remove itself is in `nucleo/revisao_integracao.md` item 3: one plain command per call, on a Compose project named `<project>-<card id>`, so ask for that name on the card. When its guard still refuses, it names the project in the verdict and looks for no other way. You then use only the forms in your own `command_allowlist` (project toml); a volume, network or image that they do not cover goes to the coordinator in one line. Leftover containers can hold memory and the port the next run needs. Before removing: exact name, creation time and compose working directory belong to that finished review, and the project's rules let you touch them. Remove by exact name with the volume (a reused compose project would otherwise start with old data), never by filter. Then say on the card that the port is free.
 
 ## Blocked for work that needs a person's hands (the user, or the coordinator at a desktop program)
 

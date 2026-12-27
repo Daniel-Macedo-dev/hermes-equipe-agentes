@@ -10,7 +10,7 @@
 - **We count [five numbers](#the-five-numbers)**, taken from the board and from Git, and [compare](#how-to-compare) cards of similar size.
 - **We change one thing at a time**, with an expected number and a way to undo it. What does not help goes.
 - **The reading** is requested by the person responsible; the coordinator counts on the board and in Git and checks against the notes.
-- **Where we are** (one project, 23/12/2026): 38 of 52 cards approved at first review; up to 300 lines, 35 of 40; above that, 3 of 12 ([details](#newer-reading-by-card-size-23122026)). We cannot say we are above average.
+- **Where we are** (two projects, 23 to 27/12/2026): 80 of 122 cards approved at first review; up to 300 lines, 67 of 79; above that, 13 of 43 ([details](#newest-reading-by-card-size-27122026)). We cannot say we are above average.
 
 Changing a rule, a model or a tool without counting the effect is guessing. This is the method: few numbers, from the board and Git, one change at a time.
 
@@ -87,7 +87,21 @@ A: 18/12 to 22/12/2026 06:36. B: 22/12 06:36 to 18:30. C: the first 50 cards fro
 
 Period C beats A on all three numbers. Part of the gain, though, came from smaller cards, and the definition of what returns a card changed along the way: the table alone does not prove which change did what. That is why each change has its own count. Some stayed (one single definition of what returns a card; the executor naming the test that proves each acceptance line). Others were removed for giving no gain: telling the agent to read the card again and warning that the search through the end-to-end tests did not mean running them locally (22/12), and writing the expected results before the code (23/12: followed in 3 of 5 cases, the agreed minimum was 4). Before that, on 18/11, removing process checks gave the clearest gain so far, seen in two projects.
 
-## Newer reading, by card size (23/12/2026)
+## Newest reading, by card size (27/12/2026)
+
+Two projects, cards merged from 23/12 04:42 to 27/12 16:00, with a verdict and at least one product line. Product lines = lines of code and CSS added plus removed, no tests or documents. Agent minutes = all executor and reviewer runs of the card.
+
+| Size | Cards | Approved first | Returns per card | Agent minutes per card (median / mean) | Agent minutes per 100 lines |
+|---|---|---|---|---|---|
+| up to 300 lines | 79 | 67 (85%) | 0.20 | 34 / 46 | 43 |
+| over 300 lines | 43 | 13 (30%) | 0.86 | 85 / 111 | 10 |
+
+- **The small card passes more often and ends sooner, but each line costs more**, because every card pays a fixed price (read, prepare, test, review). This does **not** show a gain in total time.
+- **Part of the difference is easier work:** many small cards are fixes, and most large ones are screens.
+- **Size is measured afterwards:** a returned card grows while it is corrected.
+- **Controlled comparison:** running, with pages of the same kind cut both ways. There is no result yet.
+
+## Earlier reading, by card size (23/12/2026)
 
 Product lines = lines added plus removed in the merged pull request, product code only (no tests or documents). Hours = median per finished card.
 

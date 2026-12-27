@@ -12,7 +12,7 @@ Mudar regra, modelo ou ferramenta sem contar o efeito é palpite. Este é o mét
 - **Contamos [cinco números](#os-cinco-números)**, tirados do board e do Git, e [comparamos](#como-comparar) cartões de tamanho parecido.
 - **Mudamos uma coisa por vez**, com o número esperado e um jeito de desfazer. O que não ajuda sai.
 - **A leitura** é pedida pelo responsável; o coordenador conta no board e no Git e confere com as notas.
-- **Onde estamos** (um projeto, 23/12/2026): 38 de 52 cartões aprovados na primeira revisão; até 300 linhas, 35 de 40; acima disso, 3 de 12 ([detalhes](#leitura-mais-nova-por-tamanho-do-cartão-23122026)). Não dá para dizer que estamos acima da média.
+- **Onde estamos** (dois projetos, 23 a 27/12/2026): 80 de 122 cartões aprovados na primeira revisão; até 300 linhas, 67 de 79; acima disso, 13 de 43 ([detalhes](#leitura-mais-nova-por-tamanho-do-cartão-27122026)). Não dá para dizer que estamos acima da média.
 
 ## Os cinco números
 
@@ -87,7 +87,21 @@ A: 18/12 a 22/12/2026 06h36. B: 22/12 06h36 a 18h30. C: os primeiros 50 cartões
 
 O período C é melhor que A nos três números. Parte do ganho, porém, veio de cartões menores, e a definição do que devolve um cartão mudou no meio: a tabela sozinha não prova qual mudança fez o quê. Por isso cada mudança tem a própria contagem. Algumas ficaram (uma definição única do que devolve o cartão; o executor nomear o teste que prova cada linha de aceite). Outras saíram por não dar ganho: mandar o agente reler o cartão e avisar que a busca nos testes ponta a ponta não era para rodá-los localmente (22/12), e escrever os resultados esperados antes do código (23/12: seguido em 3 de 5 vezes, o mínimo combinado era 4). Antes disso, em 18/11, tirar checagens de processo deu o ganho mais claro até hoje, visto em dois projetos.
 
-## Leitura mais nova, por tamanho do cartão (23/12/2026)
+## Leitura mais nova, por tamanho do cartão (27/12/2026)
+
+Dois projetos, cartões mesclados de 23/12 04h42 a 27/12 16h00, com veredito e pelo menos uma linha de produto. Linhas de produto = linhas somadas e removidas de código e CSS, sem testes nem documentos. Minutos de agente = todas as execuções de executor e revisor do cartão.
+
+| Tamanho | Cartões | Aprovados na primeira | Devoluções por cartão | Minutos de agente por cartão (mediana / média) | Minutos de agente por 100 linhas |
+|---|---|---|---|---|---|
+| até 300 linhas | 79 | 67 (85%) | 0,20 | 34 / 46 | 43 |
+| mais de 300 linhas | 43 | 13 (30%) | 0,86 | 85 / 111 | 10 |
+
+- **O cartão pequeno passa mais e termina antes, mas cada linha custa mais**, porque todo cartão paga um preço fixo (ler, preparar, testar, revisar). Isto **não mostra** ganho no tempo total.
+- **Parte da diferença é trabalho mais fácil:** muitos cartões pequenos são correções, e a maioria dos grandes é de telas.
+- **O tamanho é medido depois:** um cartão devolvido cresce ao ser corrigido.
+- **Comparação controlada:** está rodando, com páginas do mesmo tipo cortadas dos dois jeitos. Ainda não há resultado.
+
+## Leitura anterior, por tamanho do cartão (23/12/2026)
 
 Linhas de produto = linhas somadas e removidas no PR mesclado, só de código do produto (sem testes e documentos). Horas = mediana por cartão concluído.
 
