@@ -27,7 +27,7 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 | Orca | 1.4.323 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
 | Claude Code | 2.1.358 | Atualização nativa (`claude update`). |
 | Codex CLI | 0.180.0 | `exec --json` ganhou tipos de evento. |
-| Antigravity CLI (`agy`) | 1.6.3 | Refaça o teste de `deny` depois de cada atualização. |
+| Antigravity CLI (`agy`) | 1.6.4 | Refaça o teste de `deny` depois de cada atualização. |
 
 ## Hermes Agent
 

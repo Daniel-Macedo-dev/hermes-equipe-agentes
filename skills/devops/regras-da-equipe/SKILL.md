@@ -1,7 +1,7 @@
 ---
 name: regras-da-equipe
 description: Use at session start. Team rules for every role, with reasons.
-version: 0.8.0
+version: 0.9.0
 author: Hermes workshop
 license: MIT
 metadata:
@@ -38,3 +38,4 @@ They outrank briefs, handoffs, RETOMAR lines and memory when they conflict. A ru
   - Escalate to the user, through the coordinator (`avisar_coordenador.py`), only for a product decision, a relevant scope change, a risk, a cost or an act beyond the authorization; keep the other fronts moving meanwhile.
   - An objective GO never authorizes publishing, spending, sensitive environments (accounts, credentials, real money, production data) or exceeding its own limits: those stay with the user under TR2. Procedure: `kanban-leader-cycle`, section "Objective GO".
 - **TR11 Small commits, integrated by PR.** Every role that changes a repo commits in small steps, each with its test passing, under the human maintainer's Git identity (no AI author or co-author). Integrate approved work into the repository's default branch through a pull request (open PR, merge after the reviewer's approval; TR9 still applies: approve -> merge at once). Never split or pad commits just to reach a number. No force-push or history rewrite. Where TR2 keeps publishing/deploy with the user (a merge that deploys, e.g. a Pages site), follow that project's publish gate. *Why:* small commits are reviewable and revertable; padding them is noise.
+- **TR12 Ready-made UI by default, every project.** The whole app is built on a mature kit, libraries and frameworks (our default for React: shadcn/ui on Base UI + Tailwind unless the project already chose another; tables, forms, dates, charts, icons and motion also from libraries; JavaFX: AtlantaFX). Sizes, spacing and responsiveness are the kit's defaults. Hand-written UI is the exception: a part no kit covers, or a few signature parts when the screen looks generic. A generic look is fixed with the project's own tokens, composition and those parts, never by dropping the kit. Domain rules (money, forecast, parsing) stay your own code. Existing apps move in groups of like pages, several groups at once, each page still tested; paused projects apply this when they resume. *Why:* styling screen by screen tends to end in a lot of own CSS and uneven quality, and moving one page at a time is slow.

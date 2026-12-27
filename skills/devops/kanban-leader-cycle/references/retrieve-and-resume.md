@@ -26,7 +26,7 @@ The first turn of a new leader session ends after `religar_inscricoes.py`, the r
 ## Session switch (TR5), full procedure
 
 1. Trigger: the TR5 band (the `contexto_sessoes.py` alert reaches you through the coordinator as a card, or your own count) at a safe point: no integration half-done, no subagent running; cards may keep running.
-2. Rewrite the RETOMAR block at the top of `PENDENCIAS.md`: `ORDERS: regras-da-equipe rev 6`, the MANDATO line, each front with card ids and state, what to integrate on each pending approval, the critical path, the open `[D]`.
+2. Rewrite the RETOMAR block at the top of `PENDENCIAS.md`: `ORDERS: regras-da-equipe rev 7`, the MANDATO line, each front with card ids and state, what to integrate on each pending approval, the critical path, the open `[D]`.
 3. Commit the vault; send `py -3.12 -I -X utf8 <TEAM_REPO>/ferramentas/avisar_coordenador.py --de lider-<p> "SESSION SWITCH ready: old=<your session id>; RETOMAR at <commit>"`; end the turn. Once "ready" is sent, the old session acts on no further wake.
 4. The coordinator opens the new session and records it in `abas.json` (see `docs/coordenador.md`, section Sessions); `avisar_sessao.py` and `contexto_sessoes.py` find you only through it.
 5. The new session's first turn: `religar_inscricoes.py --board <b> --perfil lider-<p> --antiga <old>` (exit 1 = stop and tell the coordinator; your own id is in `$HERMES_SESSION_ID`, the old one in `hermes -p lider-<p> sessions list`), send `"SESSION SWITCH done: new=<id>"` the same way, end. Cards that finished during the switch are classified from the board on the next wake.

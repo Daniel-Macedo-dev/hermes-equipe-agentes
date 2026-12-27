@@ -5,7 +5,7 @@ Este é o conjunto de skills **nossas** que o time executa, com os nomes de proj
 
 | Skill | Pasta | Quem usa | Para quê |
 |---|---|---|---|
-| `regras-da-equipe` | `devops/` | todos (auto_load) | Regras da equipe TR1 a TR11, cada uma com o motivo (skills pelo mapa, o que é só do responsável, nativo primeiro, juiz visual, troca de sessão ~250k, idioma, aprova → integra, objetivo GO, commits pequenos por PR). |
+| `regras-da-equipe` | `devops/` | todos (auto_load) | Regras da equipe TR1 a TR12, cada uma com o motivo (skills pelo mapa, o que é só do responsável, nativo primeiro, juiz visual, troca de sessão ~250k, idioma, aprova → integra, objetivo GO, commits pequenos por PR, interface pronta por padrão). |
 | `mapa-lider` | `devops/` | coordenador, líder (auto_load) | Mapa situação → skill e regras de pins por cartão. |
 | `kanban-leader-cycle` | `devops/` | líder (auto_load) | O ciclo do líder no board: acordar, criar cartões, revisar, integrar, pausas, triagem, objetivo GO. Com `references/`. |
 | `portao-especificacao` | `devops/` | líder | Portão de especificação antes de abrir cartões (design doc, matriz de cobertura, revisores de plano). Inclui material de terceiros (veja `NOTICE.md`). |

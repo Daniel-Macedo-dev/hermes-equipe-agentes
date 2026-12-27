@@ -1,6 +1,6 @@
 # Execution card contract (mandatory template)
 
-Short map of the card body and the executor recipe. Mechanics, reasons and tool detail: `nucleo/contrato_cartao_detalhe.md` (same headings and step numbers). `regras-da-equipe` (TR1-TR11) outranks this file.
+Short map of the card body and the executor recipe. Mechanics, reasons and tool detail: `nucleo/contrato_cartao_detalhe.md` (same headings and step numbers). `regras-da-equipe` (TR1-TR12) outranks this file.
 
 Title: `<verb> <object>`.
 
@@ -26,7 +26,7 @@ repository: <path>  ·  sha: <published starting sha>  ·  staging: <workspace_p
 ## Scope
 May touch: <files/folders>
 May not: <files, servers, network, credentials, checkout; never a blanket "no new dependency">
-Library: <only when the card adds or extends storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library or framework (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
+Library: <only when the card adds or extends a screen (name the kit parts it uses, TR12), storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library or framework (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
 
 ## Dependencies and known conflicts
 <parent cards; files contested with other slices>
@@ -36,7 +36,7 @@ Library: <only when the card adds or extends storage, sync, retry, lock, cache, 
 R2 card, in the same list: 3 to 5 state changes that can really happen here, each as `<starting state> + <event in the middle> -> <what the person sees or what is stored>`, with one ordinary test each. Look at: other screens after a save; account switched or session lost while a request is out; the read, save or connection failing halfway; the same action repeated or answered late; and two of these at once. Name the real screen, record or call; leave out what cannot happen. Cases, not proof rows: no receipt, no extra review step.
 
 ## Execution
-code: opencode claude-agent/sonnet#high (opus#high only with a written reason; trial, no result yet, only if the user allowed it: opus#medium on a card that 4 or more open cards wait for, directly or through the chain) · recipe: contrato_cartao.md "Code execution" · edit: <Scope paths> · bash: <the role's test commands, exact, one per item, no `*`: one per-file test command for each test file in the edit paths> 
+code: opencode claude-agent/sonnet#high (opus#high only with a written reason) · recipe: contrato_cartao.md "Code execution" · edit: <Scope paths> · bash: <the role's test commands, exact, one per item, no `*`: one per-file test command for each test file in the edit paths> 
 (card without product code: `code: worker, no code`)
 
 ## Delivery   (pick the line for the card's role)
@@ -48,7 +48,7 @@ Goal-mode executor card (`--goal`): the final reply ends with the done-when test
 Integration is not a card: after the approved verdict the reviewed `commit_sha` goes in by the auto-merge the reviewer armed (PR flow) or by the leader's local ff (`revisao_integracao.md`).
 
 ## Forbidden to the worker
-memory, skill_manage, delegate_task, claude -p, codex exec; opencode outside `oc_run.py`; writing the checkout; push; `kanban_complete` of its own card **except** `[impl]`/`[doc]` of a graph with a join and a leaf verifier card (`[dominio]`/`[produto]`/`[qa]`)
+memory, skill_manage, delegate_task, claude -p, codex exec; opencode outside `oc_run.py`; push (any form), writing the checkout; `kanban_complete` of its own card **except** `[impl]`/`[doc]` of a graph with a join and a leaf verifier card (`[dominio]`/`[produto]`/`[qa]`)
 ```
 
 Rules:
