@@ -36,7 +36,7 @@ Library: <only when the card adds or extends storage, sync, retry, lock, cache, 
 R2 card, in the same list: 3 to 5 state changes that can really happen here, each as `<starting state> + <event in the middle> -> <what the person sees or what is stored>`, with one ordinary test each. Look at: other screens after a save; account switched or session lost while a request is out; the read, save or connection failing halfway; the same action repeated or answered late; and two of these at once. Name the real screen, record or call; leave out what cannot happen. Cases, not proof rows: no receipt, no extra review step.
 
 ## Execution
-code: opencode claude-agent/sonnet#high (opus#high only with a written reason) · recipe: contrato_cartao.md "Code execution" · edit: <Scope paths> · bash: <the role's test commands, exact, one per item, no `*`: one per-file test command for each test file in the edit paths> 
+code: opencode claude-agent/sonnet#high (opus#high only with a written reason; trial, no result yet, only if the user allowed it: opus#medium on a card that 4 or more open cards wait for, directly or through the chain) · recipe: contrato_cartao.md "Code execution" · edit: <Scope paths> · bash: <the role's test commands, exact, one per item, no `*`: one per-file test command for each test file in the edit paths> 
 (card without product code: `code: worker, no code`)
 
 ## Delivery   (pick the line for the card's role)
