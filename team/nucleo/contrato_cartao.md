@@ -26,7 +26,7 @@ repository: <path>  ·  sha: <published starting sha>  ·  staging: <workspace_p
 ## Scope
 May touch: <files/folders>
 May not: <files, servers, network, credentials, checkout; never a blanket "no new dependency">
-Library: <only when the card adds or extends storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
+Library: <only when the card adds or extends storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library or framework (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
 
 ## Dependencies and known conflicts
 <parent cards; files contested with other slices>
