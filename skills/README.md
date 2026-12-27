@@ -22,7 +22,7 @@ Vêm do **OMH** (`omh-plan`, `omh-decide`, `omh-backend`, `omh-frontend`, `omh-w
 `systematic-debugging`, `requesting-code-review`, `github`, `dogfood`...) ou de catálogos públicos (`design-md`, `claude-design`, `make-interfaces-feel-better`...).
 Instale-as pela fonte original. O renderizador avisa (`ERRO ... skill não carrega no perfil`) quando um elenco pede uma skill que não está visível.
 
-Também não publicamos: `skill-scouting` (triagem de posts e repositórios, ligada a estudos internos) e `replica-diff` (fluxo de réplica de um site privado).
+Também não publicamos: `skill-scouting` (triagem de posts e repositórios, ligada a estudos internos) e `replica-diff`.
 
 ## Pins por tipo de cartão
 
