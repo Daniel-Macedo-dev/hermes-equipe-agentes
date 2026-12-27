@@ -15,11 +15,19 @@ Um time de agentes por cartões (líder, executor, revisor) trabalha em turnos q
 | `delegation.subagent_auto_approve` / `write_approval` (perfil do coordenador) | `false` / `true` | `true` / `false` | Subagentes e escritas de arquivo seguem sem pedir. |
 | `security.protected_instruction_files` | `true` | `false` | O agente pode editar `AGENTS.md`/`CLAUDE.md`/`SOUL.md` sem passar pelo bloqueio nativo. |
 | `command_allowlist` | ausente | comandos liberados um a um (por exemplo, ativar o *auto-merge*; parar e remover os contêineres do próprio teste, só pelo prefixo do nome, como `docker rm -f -v meu-app-*`) | Esses comandos passam mesmo em turnos sem ninguém. O prefixo aceita um segundo nome na mesma linha: mantenha no `deny` o nome de cada banco real. |
-| Fluxo de PR do revisor | recusa `gh pr merge` sem ninguém para aprovar | libera só o *merge* com `--match-head-commit <SHA>` | O revisor conclui o PR sozinho depois do veredito. |
+| Fluxo de PR do revisor | recusa `gh pr merge` sem ninguém para aprovar | libera o `gh pr merge` no `command_allowlist` | O revisor conclui o PR sozinho depois do veredito. A liberação vale para **qualquer** `gh pr merge`: usar `--match-head-commit <SHA>` é regra escrita, não trava. A lista `deny` publicada recusa `--admin`, `--squash` e `--rebase`. |
 
-**No nosso time hoje (27/12/2026):** coordenador, líderes e executores rodam com `approvals.mode: off`, e as listas `deny` continuam valendo. Os **revisores não**: ficam no padrão do Hermes, com a lista `deny` e só os comandos listados no `command_allowlist`. É isso, junto com a autorização por objetivo (TR10), que dispensa o responsável de aprovar cartão por cartão.
+**No nosso time hoje (27/12/2026):**
 
-Para ligar: edite `team/papeis/padrao.toml` (ou o `.toml` do projeto, em `[perfis.<perfil>.config]`), rode `catalogo_por_papel.py --tudo --projeto <chave>` (ensaio) e depois `--aplicar`. Desfazer: `--desfazer <STAMP>` ou volte os valores da tabela.
+- Coordenador, líderes e executores rodam com `approvals.mode: off`.
+- O coordenador e a maioria dos líderes liberam no `command_allowlist` as categorias de script por `-e`/`-c` e por *heredoc*. Os executores liberam a de `-e`/`-c`, e um deles também a de *heredoc*. Com o modo `off`, essa lista não muda nada; ela volta a valer se o modo voltar.
+- Líderes e executores rodam com `security.protected_instruction_files: false`.
+- As listas `deny` continuam valendo onde existem. Vários líderes e um executor não têm nenhuma.
+- Os **revisores não** usam `off`: ficam no padrão do Hermes, sem as categorias de script. Têm a lista `deny` e os comandos do `command_allowlist` (o *merge* do PR e, em alguns, limpar os contêineres do próprio teste).
+
+Isso **não cumpre a regra de ouro abaixo**. É uma escolha nossa, com o risco descrito nesta página; não copie como padrão. É isso, junto com a autorização por objetivo (TR10), que dispensa o responsável de aprovar cartão por cartão.
+
+Para ligar: edite `team/papeis/padrao.toml` (ou o `.toml` do projeto, em `[perfis.<perfil>.config]`), rode `catalogo_por_papel.py --tudo --projeto <chave>` (ensaio) e depois acrescente `--aplicar`. Desfazer: `catalogo_por_papel.py --tudo --desfazer <carimbo>` ou volte os valores da tabela.
 
 **Regra de ouro:** nunca libere uma **categoria inteira** do `command_allowlist` (por exemplo, "execução de script por `-e`/`-c`"): ela aprova qualquer interpretador com qualquer código. Se precisar liberar algo, libere um comando exato e só depois de olhar o histórico de recusas (`hermes approvals suggest`).
 
@@ -43,4 +51,4 @@ Para ligar: edite `team/papeis/padrao.toml` (ou o `.toml` do projeto, em `[perfi
 
 ## Como voltar ao padrão seguro
 
-Restaure os valores da coluna "Padrão seguro", rode o renderizador com `--aplicar`, abra sessões novas (a configuração já carregada em um processo não muda com `/new`) e confira com `hermes -p <perfil> config` que `approvals.mode` não é `off`.
+Restaure os valores da coluna "Padrão seguro", apague do `command_allowlist` as categorias que você liberou (o renderizador não as remove), rode o renderizador com `--aplicar`, abra sessões novas (a configuração já carregada em um processo não muda com `/new`) e confira com `hermes -p <perfil> config` que `approvals.mode` não é `off`.
