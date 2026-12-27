@@ -14,7 +14,7 @@ metadata:
 
 A map of the cycle: wake and triage -> plan and cut cards -> dispatch -> review and integrate -> TR5 switch. Open a reference only when a step needs its detail (`skill_view(name="kanban-leader-cycle", file_path="references/<file>")`): `retrieve-and-resume.md`, `card-creation.md`, `wake-cases.md`, `integrate-and-merge.md`, `pause-and-triage.md`, `routes-and-quota.md`, `reply-to-owner.md`.
 
-The skill grants no authority: permissions, reviewer and scope come from the profile, the project toml, `nucleo/contrato_cartao.md` (card body, executor recipe) and `nucleo/revisao_integracao.md`. `regras-da-equipe` (TR1-TR11) outranks this file.
+The skill grants no authority: permissions, reviewer and scope come from the profile, the project toml, `nucleo/contrato_cartao.md` (card body, executor recipe) and `nucleo/revisao_integracao.md`. `regras-da-equipe` (TR1-TR12) outranks this file.
 
 ## When to Use
 

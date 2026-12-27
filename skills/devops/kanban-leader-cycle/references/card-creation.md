@@ -55,7 +55,7 @@ The dispatcher checks out an existing card branch as it is and makes a missing o
 
 ## Screen cards
 
-- Cut by page, never "all screens" in one card. The common file (global CSS, tokens) goes in a small card that the page cards wait for as `parent`.
+- Cut by page (an existing app moving to the kit, TR12: a group of like pages, several groups at once, each page still tested), never "all screens" in one card. The common file (global CSS, tokens) goes in a small card that the page cards wait for as `parent`.
 - Screen skills go by name in the OpenCode prompt, outside the `skills` field; check the `skill` event in `.oc/<n>/events.jsonl`.
 - A site page gets a code card only after the direction step 0 is picked and approved by the creative director (the creative-director model; contract Rules). The user only gets the non-blocking gallery.
 - **A visual fix is not a visual leap.** Say in the plan and the report which one the card is. A visual front plans the redesign of the whole screen with the whole kit (approved direction, reference in view, acceptance by the two blind judges of `revisao_integracao.md` item 7); a content-only fix with cropped captures reads as "nothing changed".

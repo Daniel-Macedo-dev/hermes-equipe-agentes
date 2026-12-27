@@ -1,6 +1,6 @@
 # Execution card contract (mandatory template)
 
-Short map of the card body and the executor recipe. Mechanics, reasons and tool detail: `nucleo/contrato_cartao_detalhe.md` (same headings and step numbers). `regras-da-equipe` (TR1-TR11) outranks this file.
+Short map of the card body and the executor recipe. Mechanics, reasons and tool detail: `nucleo/contrato_cartao_detalhe.md` (same headings and step numbers). `regras-da-equipe` (TR1-TR12) outranks this file.
 
 Title: `<verb> <object>`.
 
@@ -26,7 +26,7 @@ repository: <path>  ·  sha: <published starting sha>  ·  staging: <workspace_p
 ## Scope
 May touch: <files/folders>
 May not: <files, servers, network, credentials, checkout; never a blanket "no new dependency">
-Library: <only when the card adds or extends storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library or framework (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
+Library: <only when the card adds or extends a screen (name the kit parts it uses, TR12), storage, sync, retry, lock, cache, parser, dates, forms, widgets or charts: what already solves it, looked up in this order: the repo, installed packages, the platform, a mature library or framework (name and exact version), or "none: <what was checked and why it does not fit>"; any other card: "n/a">
 
 ## Dependencies and known conflicts
 <parent cards; files contested with other slices>
