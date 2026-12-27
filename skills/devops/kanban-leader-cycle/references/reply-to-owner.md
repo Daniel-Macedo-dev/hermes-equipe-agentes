@@ -15,6 +15,13 @@ Write it from the point of view of the person who uses the product, not of the t
 - a service, secret or mechanism name without explanation makes the user answer another question, and the decision comes back;
 - before asking, check whether the goal the user already gave decides it (a preview that must look ready and really work leaves no room for a draft stamp or a fictitious account). What the goal decides you apply and only report.
 
+## A test or step that needs the user's hands
+
+- First line: what is ready, what the user has to do and how long it takes; then one line on what the test proves.
+- Numbered steps, one action each, with the full path of the file, the button names as they appear on screen and what to answer in each window that may open. A throwaway local password is given with the note that it is only for that test.
+- Say what must be on (Docker, a program) and what the user should see if it works.
+- End with what to send back (the value seen, or a screenshot of the message) and whether anything waits for it.
+
 ## A user proposal that runs into a spec rule
 
 - Start from the user's goal, in their words: what they want to prove.
