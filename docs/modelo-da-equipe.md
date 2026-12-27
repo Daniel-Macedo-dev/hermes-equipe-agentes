@@ -61,7 +61,7 @@ O time **não é uma fila**. Dois níveis de paralelismo valem ao mesmo tempo:
 
 **Exemplo: objetivo de design**
 
-O líder recebe "renovar a identidade visual do site" e abre 5 cartões de escopos disjuntos, cada um com a especialidade certa do [elenco padrão](../team/papeis/elenco_padrao.toml) (`arquitetura`, `impl` com a especialidade `tela`):
+O líder recebe "renovar a identidade visual do site" e abre 6 cartões de escopos disjuntos (cinco já podem começar, o sexto espera o primeiro), cada um com a especialidade certa do [elenco padrão](../team/papeis/elenco_padrao.toml) (`arquitetura`, `impl` com a especialidade `tela`):
 
 | Cartão | Papel do elenco | Escopo (escrita) |
 |---|---|---|
@@ -70,6 +70,7 @@ O líder recebe "renovar a identidade visual do site" e abre 5 cartões de escop
 | C3 componentes | `[impl]` + `tela` | `components/` |
 | C4 movimento (motion) | `[impl]` + `tela` | `motion/` |
 | C5 acessibilidade | `[impl]` + `tela` | `a11y/` |
+| C6 página de preços (espera o C1) | `[impl]` + `tela` | `pages/precos` |
 
 Os cinco entram em `running` juntos (5 das 6 vagas do board). Se um deles precisa de algo que só outro produz (por exemplo, os componentes consomem tokens que ainda não existem), esse é o único `parents`: o cartão dependente espera o merge do pai, e o resto não espera ninguém.
 
@@ -119,7 +120,7 @@ flowchart LR
 - **O executor nomeia o teste que prova cada linha de aceite** que descreve um comportamento (um teste que falha sem a mudança). Onde nenhum teste consegue mostrar, aponta a captura de tela ou `arquivo:linha`.
 - **Testes:** enquanto corrige, só os testes do que mudou; build e suíte completa uma vez, no commit final. Suíte longa (API, integração, ponta a ponta) roda só no CI, quando o toml do projeto faz do CI o portão completo; o portão local pode rodar só os testes ligados aos arquivos mudados (por exemplo, `vitest --changed`). Essa seleção não enxerga teste que lê arquivo direto do disco (um `.css`, por exemplo): liste esses arquivos em `test.forceRerunTriggers`, no config do Vitest, e a suíte inteira roda quando um deles mudar. Exemplo em [`projeto-b.toml`](../team/projetos/projeto-b.toml).
 - **Telas:** as capturas são nos tamanhos do próprio projeto (`AGENTS.md` ou o cartão). Só um site que não informa nenhum usa 390 e 1440.
-- **Tamanho do cartão:** não há limite fixo. Os cartões de até 300 linhas de produto passam mais vezes na primeira revisão, mas custam mais tempo por linha; a comparação controlada ainda está rodando ([números](melhoria.md#leitura-mais-nova-por-tamanho-do-cartão-27122026)).
+- **Tamanho do cartão:** não há limite fixo. Os cartões de até 300 linhas de produto passam mais vezes na primeira revisão, mas custam mais tempo por linha; uma comparação ainda está rodando ([números](melhoria.md#leitura-mais-nova-por-tamanho-do-cartão-27122026)).
 - **Janela de contexto:** se o modelo e a rota oferecem 1 milhão de tokens, peça-o também no executor e no revisor, não só no líder ([providers.md](../hermes/providers.md#janela-de-contexto-de-1-milhão)).
 - **Trabalho longo é cartão**, não turno do líder. `delegate_task` só para filho curto; modo `--goal --goal-max-turns 8 --max-runtime 45m` para cartões com juiz de meta.
 - **Código:** o executor roda o OpenCode ([integracoes.md](integracoes.md)) e confere o resultado na mesma execução do cartão (goal mode). Um cartão sem goal mode pode ser estacionado durante a rodada e volta a `ready` pelo cron `retorno-oc`, sem agente.
