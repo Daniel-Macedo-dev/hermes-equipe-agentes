@@ -48,7 +48,7 @@ Goal-mode executor card (`--goal`): the final reply ends with the done-when test
 Integration is not a card: after the approved verdict the reviewed `commit_sha` goes in by the auto-merge the reviewer armed (PR flow) or by the leader's local ff (`revisao_integracao.md`).
 
 ## Forbidden to the worker
-memory, skill_manage, delegate_task, claude -p, codex exec; opencode outside `oc_run.py`; writing the checkout; push; `kanban_complete` of its own card **except** `[impl]`/`[doc]` of a graph with a join and a leaf verifier card (`[dominio]`/`[produto]`/`[qa]`)
+memory, skill_manage, delegate_task, claude -p, codex exec; opencode outside `oc_run.py`; push (any form), writing the checkout; `kanban_complete` of its own card **except** `[impl]`/`[doc]` of a graph with a join and a leaf verifier card (`[dominio]`/`[produto]`/`[qa]`)
 ```
 
 Rules:
