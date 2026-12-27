@@ -6,9 +6,10 @@ Um projeto novo é: **um toml + três perfis + um board + um checkout + um cofre
 
 1. **Projetos parecidos.** Abra de 3 a 5 e anote o que fazem bem, o que falta e a licença. Aproveite ideias, não código.
 2. **Partes prontas.** Liste cada parte da primeira versão e a solução madura escolhida para ela, incluindo frameworks e soluções completas: kit de interface e estilo, tabelas, formulários, gráficos, login, leitura de arquivos, templates. Anote versão, licença, última atualização e o que ainda será escrito à mão, com o motivo.
-3. **Só então o plano e os cartões.** A linha `Library:` de cada cartão sai dessa lista.
+3. **Ferramentas achadas no estudo.** Toda ferramenta útil, inclusive as que os agentes usam (linhas de comando, servidores MCP), entra no plano com um destino: usada (diga em qual cartão), recusada (com o motivo) ou depois. Sem isso, o estudo lista a ferramenta, o plano a deixa de fora sem dizer por quê e nenhum cartão a cita.
+4. **Só então o plano e os cartões.** A linha `Library:` de cada cartão sai dessa lista.
 
-Escolher biblioteca cartão por cartão, uma tela de cada vez, tende a terminar em muito CSS próprio e qualidade irregular.
+Escolher biblioteca cartão por cartão, uma tela de cada vez, tende a terminar em muito CSS próprio e qualidade irregular. A regra para as telas (kit pronto por padrão, código próprio só como exceção) é a TR12 das [regras da equipe](../skills/devops/regras-da-equipe/SKILL.md).
 
 ## Passo a passo
 
