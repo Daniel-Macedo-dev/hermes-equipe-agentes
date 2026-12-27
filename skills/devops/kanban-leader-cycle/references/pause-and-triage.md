@@ -4,6 +4,7 @@
 
 The dispatcher dispatches `ready` cards and requested reviews by itself as soon as a slot opens; agreeing "do not dispatch" is not enough.
 - Pause with `hermes kanban --board <b> schedule <id> --ids <others> "pausa: <reason>"` (or `kanban_schedule(board=…, task_id=…, reason=…)`) on every `todo`/`ready` that has not started: the card becomes `scheduled` and is neither promoted nor dispatched.
+- A card parked for a known time or event (quota reset, a window end, a follow-up check) gets `--until <ISO8601>` on the same `schedule` call: the dispatcher promotes it by itself when the time passes, with no leader wake. A pause the user asked for has no `--until`.
 - Never pause with `kanban_block`: in Hermes the 2nd block of the same kind sends the card to `triage` (`kanban_db.py`, `BLOCK_RECURRENCE_LIMIT = 2`), and the counter survives `unblock`. `kanban_block(needs_input)` is only for a real question.
 - `schedule` refuses `review`: a review in progress finishes, or falls at a restart as `crashed` and the board redoes it.
 - Resume with `hermes kanban --board <b> unblock --reason '<resume note>' <id> [<id> ...]`: back to `ready`, or `todo` while a parent is open. The `--reason` is posted as a comment on every card, so one call carries the shared resume instructions (merge the current main first, worker limits) to all of them. Before unblocking, write the pending send-back comments (expected, observed, class, fix, test first, already tried, n/2) so the first run after the resume reads them.

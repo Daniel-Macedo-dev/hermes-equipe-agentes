@@ -14,6 +14,14 @@ The card stays `blocked`, with no verdict, and does not come back by itself. Dia
 
 Its sandbox does not reach Docker, Git Bash/MSYS or a local service. Do not ask to widen the sandbox or wait for the infra. Run the card's deterministic commands on the exact SHA in the card's worktree, with `git status --porcelain` empty before and after and the logs in `.oc/lider_verif/`. Comment SHA, commands, exits and logs path; tell the reviewer to give the verdict on its static reading plus these logs without retrying the denied access; `unblock` (back to `review`). If the suite imports the project package through the cwd, run pytest without `-I` from the worktree (with `-I` collection fails with `ModuleNotFoundError`). Rule: `nucleo/revisao_integracao.md` item 6.
 
+## Containers left by a review
+
+A reviewer that may not remove containers names them in its comment, and they can hold the port the next run needs. Before removing: exact name, creation time and compose working directory belong to that finished review, and the project's rules let you touch them. Remove by exact name with the volume (a reused compose project would otherwise start with old data), never by filter. Then say on the card that the port is free.
+
+## Blocked for work that needs the user's hands
+
+Before passing the user the steps, check them: the file exists at the path, the service answers with the expected value, the program is installed, and no running card uses the same port or compose project. Record in `PENDENCIAS.md` what must stay up until the user answers. Write the message by `reply-to-owner.md`, keep the other fronts moving, then quote the answer on the card and `unblock`.
+
 ## Resumption, repeated wake or lost turn near integration
 
 `kanban_show` of the card -> look for the `INTEGRANDO`/receipt comment with `t_id` and sha -> check whether the SHA is in the target (`git merge-base --is-ancestor <sha> <target>`; PR flow: `gh pr view <n> --json state,mergeCommit`).

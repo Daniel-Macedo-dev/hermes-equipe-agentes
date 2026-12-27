@@ -127,7 +127,7 @@ Tudo foi limpo por regras automáticas e conferido com uma busca de padrões sen
 
 - No texto das skills e das ferramentas aparece o perfil **`workshop`** (= o coordenador, aqui `coordinator`) e o board do coordenador (`infra` por padrão; troque com a variável `ORCH_INFRA_BOARD`). Renomeie o perfil `workshop` para o seu.
 - Parte das skills e dos documentos do núcleo está em português; o que é voltado para agentes está em inglês (regra TR8 das regras da equipe).
-- Nomes de modelos (`claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra`...) são os da data do diagrama. Troque pelos seus. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
+- Nomes de modelos (`claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra`...) são os da data do diagrama. Troque pelos seus. No nosso time hoje, coordenador, líderes e revisores rodam no Claude Opus 5.6 e os executores no Claude Sonnet 5.6; a outra família entra nos cartões de risco (R2). Os exemplos de `hermes/` trazem o revisor em outra família de propósito. As versões das ferramentas que o time roda (Hermes, OMH, OpenCode, Orca, CLIs) estão em [docs/tecnologias.md](docs/tecnologias.md#versões-de-referência).
 - Os exemplos foram validados só com um ensaio do renderizador (sem aplicar) em uma cópia vazia do Hermes. Teste num perfil novo antes de usar no seu.
 - Ids de cartões e de tarefas nos exemplos (`PROJ-123`, `t_xxxxxxxx`) são fictícios.
 

@@ -24,8 +24,8 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 | Hermes Agent | v1.1.1 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
 | Oh My Hermes (OMH) | 7.0.0 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
 | OpenCode | 2.6.7 | Versão fixada (`OPENCODE_DISABLE_AUTOUPDATE=1`) e `experimental.subagent_depth: 1`. |
-| Orca | 1.4.321 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
-| Claude Code | 2.1.357 | Atualização nativa (`claude update`). |
+| Orca | 1.4.323 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |
+| Claude Code | 2.1.358 | Atualização nativa (`claude update`). |
 | Codex CLI | 0.180.0 | `exec --json` ganhou tipos de evento. |
 | Antigravity CLI (`agy`) | 1.6.3 | Refaça o teste de `deny` depois de cada atualização. |
 
