@@ -5,7 +5,7 @@ OMH é um plugin do Hermes (pacote `oh-my-hermes`, MIT; veja [tecnologias.md](te
 
 ## 1. Habilitar e isolar
 
-- O plugin `omh` está em `plugins.enabled` do config raiz e dos perfis de **líder** e **executor**. O **revisor** não carrega o plugin: recebe só cópias das skills de revisão (`skills/reviewer/`).
+- O plugin `omh` está em `plugins.enabled` do config raiz e dos perfis de **coordenador**, **líder** e **executor**. O **revisor** não carrega o plugin: recebe só cópias das skills de revisão (`skills/reviewer/`).
 - Cada perfil tem o seu `omh_home` (`plugins.entries.omh.settings.omh_home`). Estado e **memória do OMH ficam por perfil** e nunca são compartilhados. A decisão do coordenador chega ao líder por cartão e por cofre, não por memória.
 - Skills instaladas pelo OMH ficam em `<USER_HOME>/.omh/skills`; entram em cada perfil por `skills.external_dirs`. Desde o OMH 7.0.0 as skills do OMH ficam fora do índice do prompt, de propósito (menos `omh-routing` e `omh-doctor`): continuam carregando pelo nome com `skill_view` e aparecem em `skills_list`.
 

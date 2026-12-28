@@ -80,7 +80,7 @@ auxiliary:
   triage_specifier:     {provider: anthropic, model: claude-opus-5-6, reasoning_effort: high, timeout: 300}
   kanban_decomposer:    {provider: anthropic, model: claude-opus-5-6, reasoning_effort: high, timeout: 300}
   curator:              {provider: anthropic, model: claude-opus-5-6, reasoning_effort: high}
-  goal_judge:                       # judges goal-mode cards: another family on purpose
+  goal_judge:                       # for this profile's own goal loops; executor profiles override it (hermes/templates/executor.config.yaml)
     provider: openai-codex
     model: gpt-6.3-astra
     reasoning_effort: high

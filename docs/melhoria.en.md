@@ -99,7 +99,7 @@ Two projects, cards merged from 23/12 04:42 to 27/12 16:00, with a verdict and a
 - **The small card passes more often and ends sooner, but each line costs more**, because every card pays a fixed price (read, prepare, test, review). This does **not** show a gain in total time.
 - **Part of the difference is easier work:** many small cards are fixes, and most large ones are screens.
 - **Size is measured afterwards:** a returned card grows while it is corrected.
-- **Controlled comparison:** running, with pages of the same kind cut both ways. There is no result yet.
+- **Comparison in progress:** similar pages, not the same ones, cut one way and the other. Other changes came in during it, so what comes out will be a hint, not proof. There is no result yet.
 
 ## Earlier reading, by card size (23/12/2026)
 

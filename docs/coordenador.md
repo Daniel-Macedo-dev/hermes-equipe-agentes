@@ -33,7 +33,6 @@ Um cartão tem: objetivo numa frase, escopo (o que entra e o que fica fora), cri
 - **R1:** revisão numa sessão nova, só de revisão. **R2** (diff toca caminhos de risco listados no `.toml` do projeto): acrescenta uma segunda família sobre o mesmo SHA, em paralelo.
 - Cota é do tempo: quem tem cota trabalha; o cartão nunca fica parado esperando a cota de uma família. Uma recusa, um limite ou um revisor ausente agenda o cartão com o motivo (não o bloqueia em loop).
 - O veredito de R2 é um **arquivo ligado ao cartão e ao SHA exato** (por exemplo `<familia>_verdict__<modelo>__<sha12>.json`, no schema de [`team/nucleo/schemas/`](../team/nucleo/schemas/)); o guarda de integração só o aceita se o SHA bater. Se o PR receber um commit novo, o veredito antigo não vale.
-- Amostragem: no nosso uso, um em cada cinco cartões R1 já integrados é conferido depois por outra família, sem bloquear o cartão, para pegar o que o R1 deixou passar.
 - Revisão aprova por padrão e só reprova com um bloqueador verificável e ponteiro de evidência; o resto é nota.
 - Lembrete: o revisor é **somente leitura por instrução, não por sandbox** (ver [seguranca.md](seguranca.md)).
 

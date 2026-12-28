@@ -99,7 +99,7 @@ Dois projetos, cartões mesclados de 23/12 04h42 a 27/12 16h00, com veredito e p
 - **O cartão pequeno passa mais e termina antes, mas cada linha custa mais**, porque todo cartão paga um preço fixo (ler, preparar, testar, revisar). Isto **não mostra** ganho no tempo total.
 - **Parte da diferença é trabalho mais fácil:** muitos cartões pequenos são correções, e a maioria dos grandes é de telas.
 - **O tamanho é medido depois:** um cartão devolvido cresce ao ser corrigido.
-- **Comparação controlada:** está rodando, com páginas do mesmo tipo cortadas dos dois jeitos. Ainda não há resultado.
+- **Comparação em andamento:** páginas parecidas, mas não as mesmas, cortadas de um jeito e de outro. Outras mudanças entraram no meio, então o que sair será um indício, não uma prova. Ainda não há resultado.
 
 ## Leitura anterior, por tamanho do cartão (23/12/2026)
 
