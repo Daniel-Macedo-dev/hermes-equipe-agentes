@@ -59,7 +59,8 @@ terminal:
   client_env_passthrough: [ORCA_HERMES_PANE, ORCA_HERMES_TAB, ORCA_HERMES_WORKTREE]
 
 # --- Approvals: SAFE DEFAULTS. A Kanban worker is a -q session with nobody to answer, so under `deny` a dangerous command is
-# REFUSED, not auto-approved. The worker must find another way or block the card. The worker NEVER pushes and never reads credentials.
+# REFUSED, not auto-approved. The worker must find another way or block the card. The worker does not push (option on trial: only its own card
+# branch, team/projetos/projeto-b.toml, SEND step) and never reads credentials.
 # The deny globs are command-string matches, NOT a sandbox (they do not stop the same action through a script or the file tools).
 # Running the worker fully unattended (mode off / approve) is an explicit OPT-IN: read docs/modo-autonomo.md first.
 # Add project-specific denies here (for example a port or container that holds real data: '*docker compose down*').

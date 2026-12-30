@@ -39,6 +39,7 @@ proibido = ["rede", "credenciais (auth.json, .env)", "remoto git / push", "outro
 
 [verificacao]
 entrada = "sha base do commit inicial + TAREFA.md (versao deste contrato) + workspace exclusivo do cartao"
+# Trocar o "(a definir...)" antes do primeiro cartao: o nosso pre_revisao.py (nao publicado) REPROVA enquanto so houver ele e o git diff.
 comando = ["(a definir: comandos de teste e lint)", "git diff --name-only <base>..HEAD  (conferir caminhos permitidos)"]
 criterio = "reprova se: qualquer comando sair != 0; diff tocar fora dos caminhos permitidos; o autocheck do autor faltar. Autocheck do autor nao substitui o revisor independente"
 evidencia = "comentario no cartao com sha do commit, sha base, comandos e exit codes, saida resumida; veredito do revisor ao lado do commit"

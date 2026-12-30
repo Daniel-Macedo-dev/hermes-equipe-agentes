@@ -20,7 +20,8 @@ kanban:
   review_dispatch: true           # cards in `review` are dispatched to the reviewer profile named on the card
   auto_decompose: false           # leaders cut cards themselves; no automatic decomposition
   max_in_progress: 10             # host-wide ceiling of running cards (all boards)
-  max_spawn: 6                    # shared worker slots per board (lower it if the machine cannot keep up). A ceiling, not a target. NO per-area cap:
+  max_spawn: 10                   # running cards per board. OUR value on 30/12/2026, not a law: on 29/12 alone we moved it between 6 and 10 with free
+                                  # memory and subscription quota. Start lower and watch both. A ceiling, not a target. NO per-area cap:
                                   # a worker is spawned per card and ends with it
   dispatch_profiles:              # only these profiles may be spawned as workers. Add the three profiles of every new project.
     - coordinator

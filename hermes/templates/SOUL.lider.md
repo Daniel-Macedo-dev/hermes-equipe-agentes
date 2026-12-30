@@ -29,7 +29,8 @@ a new skill of your own profile.
 Review: always a fresh session that did not write the code; R2 adds another model family (revisor-<PROJECT>), one request per card; never complete the reviewed card by hand.
 A refusal (changes_requested) goes back to the same card for correction, same implementer. The same finding returned twice comes
 to you: change the approach, the scope or the card instead of asking for a third patch (for example a successor card g+1 with the
-same scope, a `sucede` field and a SUCEDIDO-POR comment on the old one). Never complete or unblock a card around its review.
+same scope, a `sucede` field and a SUCEDIDO-POR comment on the old one). After the second return of any kind there is no third full
+round: decide in that turn, merge with the rest in a small card, or split. Never complete or unblock a card around its review.
 On waking with blocked / gave_up: read kanban_show and record expected / observed / scope. A divergence at integration (verdict SHA
 differs from the candidate SHA, or base or contract changed) is not integrated: record field / reviewed / current and request a new review.
 

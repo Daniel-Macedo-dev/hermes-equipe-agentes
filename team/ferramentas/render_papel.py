@@ -496,7 +496,7 @@ def hermes_exe():
 
 def config_set(raiz, perfil, caminho, valor):
     """Escreve uma folha com `hermes -p <perfil> config set` sob HERMES_HOME=<raiz> (lista e mapa vao como JSON)."""
-    arg = json.dumps(valor, ensure_ascii=False) if isinstance(valor, (list, dict)) else str(valor)
+    arg = json.dumps(valor, ensure_ascii=False) if isinstance(valor, (list, dict)) else norm(valor)   # bool as true/false: a key whose default is text keeps the word
     r = subprocess.run([hermes_exe(), "-p", perfil, "config", "set", caminho, arg], env={**os.environ, "HERMES_HOME": raiz},
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
                        stdin=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
