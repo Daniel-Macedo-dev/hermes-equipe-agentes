@@ -6,7 +6,21 @@ The structure is the one we use. Private data was removed, and [some scripts wer
 
 **Português:** [README.md](README.md). The detailed docs are in Brazilian Portuguese, except [how we audit](docs/melhoria.en.md).
 
-**On this page:** [words](#words-used-here) · [when to use it](#when-to-use-the-team-and-when-not-to) · [who does what](#who-does-what) · [how a card travels](#how-a-card-travels) · [safety](#safety-read-this-before-you-run-it) · [quick start](#quick-start) · [how we know if it improves](#how-we-know-whether-the-team-improves) · [map](#repository-map)
+**On this page:** [in a few words](#in-a-few-words) · [words](#words-used-here) · [when to use it](#when-to-use-the-team-and-when-not-to) · [who does what](#who-does-what) · [how a card travels](#how-a-card-travels) · [safety](#safety-read-this-before-you-run-it) · [quick start](#quick-start) · [how we know if it improves](#how-we-know-whether-the-team-improves) · [map](#repository-map)
+
+## In a few words
+
+It is like a small company, except that the staff are AIs.
+
+- **You are the owner:** you say what you want and decide money, accounts and what goes live.
+- **The coordinator is the manager:** this is who you talk to.
+- **Each project has a leader,** who splits the work into small tasks.
+- **The executor** takes one task and writes the code.
+- **The reviewer** checks it. If it is not good, it goes back. Whoever did the work never approves it.
+
+The tasks sit on a board, much like Trello. Each task opens a new AI, which does only that and closes.
+
+In one sentence: one AI plans, another builds, another checks, and you decide.
 
 ## Words used here
 
