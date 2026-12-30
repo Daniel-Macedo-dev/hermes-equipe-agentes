@@ -69,7 +69,7 @@ More detail (in Portuguese): [the team model](docs/modelo-da-equipe.md).
 > - Confirmations ship **on** (`approvals.mode: smart` or `manual`), and the instruction files are protected. When nobody can answer, a dangerous command is **refused**.
 > - The lists of denied commands (`deny`) compare text. They do **not** stop the same effect through a script or the file tools.
 > - The reviewer is read-only **by instruction, not by sandbox**. `oc_run.py`, which runs OpenCode, is **not a sandbox** either.
-> - For the external consultants (for example, `agy --settings`), `deny` blocks writes and command execution, **not reads**. Use a verified settings file and an isolated folder with only the approved material ([how](docs/coordenador.md)).
+> - For the other AI family, which reads the risky cards (for example, `agy --settings`), `deny` blocks writes and command execution, **not reads**. Use a verified settings file and an isolated folder with only the approved material ([how](docs/coordenador.md)).
 >
 > What is a real boundary: [docs/seguranca.md](docs/seguranca.md). Before you turn any confirmation off, read [docs/modo-autonomo.md](docs/modo-autonomo.md).
 
