@@ -37,6 +37,12 @@ When the parent was returned for corrections, stack only cards whose files the c
 
 Use the same form for a small text that must go into files under review (a link, a title): a stacked card with the exact words, instead of returning the review for it. Say in it how little there is to review.
 
+**Closing card in two parts (README, tools table, version number) while the last PRs are in review:** most of its text does not depend on them, so it starts beside them.
+1. Part 1, with no container, model, push or PR: texts, layout, numbers of the head that the texts quote, limits, version, and pictures from captures that exist. The files of the open PRs are not edited. It ends with a commit and a comment that lists each sentence still owed.
+2. The way back without a wake of yours: the worker itself links each card whose PR is still open as a parent of its own card (`kanban_link`) and calls `kanban_block` kind `dependency`. The card waits as `todo` and comes back when the last parent is `done`. If all are merged already, it goes on in the same run.
+3. Part 2: merge the default branch, the owed sentences checked in the merged code, every number again, the clean start, lint, send, PR, review.
+4. While it waits, read the draft whole and put your decisions for part 2 into the body, because the same point found in the review costs a return.
+
 **Input that is not a card** (CI artifact, download, a run you trigger): no parent link, it would release the child before the input exists. Write `[ ] after <event>: create <card>` in `PENDENCIAS.md` and create it then, with the path in the body.
 
 ## First cards of an approved plan or a new repository
@@ -50,9 +56,31 @@ A plan is written before anything runs, so check these against the sources befor
 - **Commands reused from an earlier test:** read the scripts for fixed paths and for files opened to write. Tell the worker to copy scripts and inputs to the card's folder and to change the root there, because a plain rerun overwrites the old evidence.
 - **Unseen test set:** do not print its content or answers in your own turn; name in the body the folders that the worker may not open, and what the scorer alone may read.
 - **CI that came with a template:** look for bots that commit to the pull request (they change the reviewed SHA and add an author), tokens that write, `on: push` with the wrong default branch, and job matrices. A private repository has a monthly limit of Actions minutes, so estimate minutes per push times the expected pushes.
-- **Size:** when a planned card holds two parts that stand alone, cut it before creation, give the joints exact names in both bodies, and count the cut in the plan's own measure. A path that "cannot be split" usually can at one function: the contracts card declares its signature and types without a body, one card fills it, and the other builds the flow on it with fixed answers in its tests. Say which later card proves the two together.
+- **Size:** when a planned card holds two parts that stand alone, cut it before creation, give the joints exact names in both bodies, and count the cut in the plan's own measure. A path that "cannot be split" usually can at one function: the contracts card declares its signature and types without a body, one card fills it, and the other builds the flow on it with fixed answers in its tests. Say which later card proves the two together. The aim and the stop line are in "Size" below.
 - **A body with parts that wait for a running card:** write the file now with those lines marked `OPEN (<card>)`, do not create the card, and list it in `PENDENCIAS.md` with the event that fills it. Create at once the later cards whose bodies do not depend on an answer. The event is the handoff to review, not the approval: read the report and the commits on `wt/<parent>`, fill the lines, and create the card with the running or reviewed cards as `--parent`, so that it starts at the merge by itself. If the review then changes a fact, `edit` the body while it is `todo`.
 - **A planned card that the user drops:** its dependents take over its parents, because they were often waiting for those only through it; also search the bodies not yet created for its tools and its acceptance lines.
+
+## Size
+
+An aim, not a proven gain: the counts, and the trial that missed its mark, are in `docs/melhoria.md`.
+- Aim at about 100 own product lines for each code card and cut before it starts; lines counted in a draft branch count as they are. 200 is only the stop of the writer, written in every body: over 200, stop and say which part stands alone.
+- **No third round:** a card that comes back for the second time is cut then: merge what is right and harms nothing, make each remaining finding its own small card, and end the old card; wrong money or a security hole is taken out of the branch, never merged as a limit.
+- One behaviour that a person or a job can use, cut by behaviour and never by file or layer; main is green after each slice. Slices on the same file get an order, the others run side by side. The size is not a minimum to go under: every card pays about the same start and review, so do not split one behaviour to reach the number, and join a slice of 40 to 70 lines to the neighbour that changes the same file for the same person.
+- A page is several slices, the shared part first, each working alone, full pictures only on the last.
+- A card that reads open input (files, free text) lists the forms it reads, taken from the labelled data, and says that the list is closed: every other form is `unclear`, never a value or a silent loss. A new form found in a review becomes a new small card, because a list that grows inside one card is what makes it return round after round.
+- The acceptance names the unusual events that can really happen in this card, one wanted result each: double click, the same request sent again after a lost answer, two people or two workers at the same moment, a stop between a commit and the next step, a page left open.
+- When this rule changes, go through all waiting cards at once, because `todo` cards start by themselves.
+
+## Cutting a version to the essential
+
+Use this when the user orders "only what is necessary", or when you propose it. Release nothing new until steps 1 and 2 are done.
+1. **Hold first what starts by itself.** Compute by script which `todo` cards an expected merge releases, and `schedule` every card that is out with one fixed reason ("after <version>"); nothing is archived or deleted.
+2. **Then the links.** For each essential card, `link` its new parents before you `unlink` those that are out, because a `todo` card whose last parent goes becomes `ready` at once. A card that measures or closes everything gets the last essential cards as parents instead of the full list.
+3. **A card at work that is out stops at a safe point:** one comment that orders it to start no new round, commit what is there, open no PR, ask for no review, write `STOPPED <sha>` with what is left, and end the turn. Cards near their merge finish, because stopping them saves less than it loses.
+4. **Check the proposed list against the code, not the card titles.** A list made from objectives misses the cards that close a path: for every waiting state, which action leads out of it, and is there a button for it? Does each role see what it needs after a decision? Bring back only what fails this, and say for each one what a person could not do without it.
+5. **Correct the bodies of the essential cards in the same turn,** because they still name parts that are out, and the worker would block on a missing file or build them.
+6. **The last card says what the version does not do:** one line for each thing left out and each accepted limit, checked against main when it is written, in the README of the project. No claim without a proof in main.
+7. **Decide a deferral again when its reason falls.** A parked card often rests on a fact ("nobody can reach this today") that a later merge of the version changes.
 
 ## Graph and J
 
@@ -103,7 +131,7 @@ A cast role with `classe = "cartao"` is a worker: create its card in the same ba
 
 ## Parallel limits
 
-The ceiling is Kanban's (`max_spawn` 6 per board, `max_in_progress` 10 on the host) and the subscription's. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
+The ceiling is Kanban's (`max_spawn` per board and `max_in_progress` on the host, in the `kanban:` block of the root `config.yaml` of Hermes, not of your profile) and the subscription's. Read the two values there before you count places: the coordinator changes them during the day, so a value from memory or from an older message can be wrong. When a `ready` card is not claimed after two or three minutes, compare the `running` cards with `max_spawn` first. Only integration is serial (one SHA at a time). On a subscription 429, reduce and notify the coordinator, with no retry loop. Before killing a `claude.exe` from a receipt, check its `CommandLine` (`--session-id` of the run itself).
 
 ## Verification by risk (non-code work; code projects keep TR9, R1/R2 and CI unchanged)
 

@@ -134,6 +134,7 @@ No recibo da unidade, escreva uma linha: `Pendências pós-cartão: N (faltante 
 - **Cerimônia fora de tamanho.** Pequena é dispensada. Faixa média com 5 perguntas e 3 rodadas é sinal de que era grande.
 - **Spec derivada de uma spec já aprovada** (specs de tela sobre uma BASE que passou no portão completo, por exemplo): portão enxuto, com 1 explique de volta. Major o líder corrige direto na spec e registra; rodada nova só se houver Blocker. Repetir o portão completo em cada derivada empilha rodadas de papel, e as telas ficam horas esperando, sem código.
 - **Dependentes da spec viram cartões já.** Assim que a spec aprova, crie os cartões que dependem de um cartão em andamento, ligados a ele (`parents`). Eles entram sozinhos na fila quando o pai fecha, sem esperar a próxima wake do líder. Ajuste que sobrar para o arquivo comum (CSS, tokens) vira um cartão pequeno em paralelo com as primeiras telas, não mais uma etapa antes delas.
+- **Tamanho e corte de cada cartão** (um comportamento, formas fechadas, eventos incomuns nomeados): só a regra "Size" de `kanban-leader-cycle/references/card-creation.md`.
 - **Spec importada de ferramenta.** Nada de `specify init`, `/speckit-*`, `.specify/`, `specs/` ou `tasks.md`.
 
 ## Verificação

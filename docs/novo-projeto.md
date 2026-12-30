@@ -32,7 +32,7 @@ Escolher biblioteca cartão por cartão, uma tela de cada vez, tende a terminar 
    Desfazer: `--tudo --desfazer <AAAAMMDD_HHMM>`. A saída lista `ERRO` se uma skill do elenco não carrega no perfil (ausente ou desabilitada): instale-a ou tire do elenco.
 6. **SOUL.** Parta dos templates `hermes/templates/SOUL.*.md` (ou dos exemplos renderizados). O bloco `elenco:inicio/fim` é do renderizador; o resto é seu e fica intacto.
 7. **Cofre e abas.** Crie `Estado.md`, `Registro.md`, `PENDENCIAS.md` no cofre indicado no toml e abra as abas do `[[orca.aba]]` com `abrir_perfil.cmd/.sh`.
-8. **Primeiro cartão.** Peça ao líder um cartão pequeno ponta a ponta (impl → revisão → integração) antes de qualquer trabalho grande.
+8. **Primeiro cartão.** Peça ao líder a menor coisa que liga e passa no CI, num cartão que anda de ponta a ponta (impl → revisão → integração) e entra sozinho. Os outros vêm depois, pequenos e lado a lado.
 
 ## Ferramentas de `team/ferramentas/`
 

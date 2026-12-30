@@ -10,7 +10,7 @@
 - **We count [five numbers](#the-five-numbers)**, taken from the board and from Git, and [compare](#how-to-compare) cards of similar size.
 - **We change one thing at a time**, with an expected number and a way to undo it. What does not help goes.
 - **The reading** is requested by the person responsible; the coordinator counts on the board and in Git and checks against the notes.
-- **Where we are** (two projects, 23 to 27/12/2026): 80 of 122 cards approved at first review; up to 300 lines, 67 of 79; above that, 13 of 43 ([details](#newest-reading-by-card-size-27122026)). We cannot say we are above average.
+- **Where we are** (two projects, 23 to 27/12/2026): 80 of 122 cards approved at first review; up to 300 lines, 67 of 79; above that, 13 of 43 ([details](#reading-of-27122026-by-card-size)). We cannot say we are above average. After that came the [trials of 28 to 30/12](#what-we-tried-from-28-to-30122026).
 
 Changing a rule, a model or a tool without counting the effect is guessing. This is the method: few numbers, from the board and Git, one change at a time.
 
@@ -41,17 +41,17 @@ gh pr list --state merged --limit 500 --json number,title,mergedAt,files   # che
 
 ![Path of one card: card, run with tests, review in a new session, second look on risky changes and merge, with what is recorded at each step](caminho-do-cartao.en.png)
 
-1. **The executor delivers with proof.** It runs the tests on the final commit and, for each acceptance line that describes a behaviour, names the test that proves it. Where a test cannot show it, a screenshot or `file:line`.
+1. **The executor delivers with proof.** It runs the tests on the final commit and, for each acceptance line that describes a behaviour, names its proof: an existing test, the result of a command, a temporary test, a screenshot or `file:line`. A new permanent test stays only when it catches a fault the executor can name and no other test catches. Money, dates, permissions, saved data and migrations always keep theirs.
 2. **A separate session reviews.** A different profile from the writer, read-only, on the exact commit. The executor's summary is a claim to check, not proof. The reviewer reads the diff, compares each acceptance line with the evidence and, for a screen, looks at the screen. It does not rerun the whole suite; where there is CI, it must pass before the merge.
 3. **There is one verdict.** What returns a card is defined in [the team model, section 4](modelo-da-equipe.md#4-revisão-e-integração-r1--r2) (in Portuguese). A suggestion does not return it; neither does a missing piece of proof alone, when the reviewer's own check shows the product is right.
 4. **Each finding can be reproduced:** the case (input or state, observed and expected), where it is, the smallest fix and how to check it. The report ends with what was not checked.
-5. **A returned card is the same card.** The next round checks the finding and what changed since the last verdict.
+5. **A returned card is the same card.** The next round checks the finding and what changed since the last verdict. After the second return there is no third full round: the leader decides.
 
 **To audit the audit,** take an approved card and check three things: the verdict did not come from the writer; it names the same commit that was merged; the evidence it cites exists.
 
 ## Second look by another model family
 
-It is another opinion on the same commit, required on risky changes. When it applies and what happens without quota is in [the team model, section 4](modelo-da-equipe.md#4-revisão-e-integração-r1--r2) (in Portuguese).
+It is another opinion on the same commit, required on risky changes. Since 29/12/2026 its verdict is advice: the other family has to read the commit, our reviewer checks each finding, and only what our reviewer confirms as serious returns the card. A project that handles real money still needs the other family's approval. When it applies and what happens without quota is in [the team model, section 4](modelo-da-equipe.md#4-revisão-e-integração-r1--r2) (in Portuguese).
 
 For the audit it also measures the reviewer: record the commit, the family and the number of serious findings. On four of our already merged changes (December 2026) it found 5, 4, 2 and 0. Too few to be a rate. On 23/12 at 10:12, 29 pull requests merged since the day before were still waiting for this look, so we do not claim that defects went down.
 
@@ -87,7 +87,26 @@ A: 18/12 to 22/12/2026 06:36. B: 22/12 06:36 to 18:30. C: the first 50 cards fro
 
 Period C beats A on all three numbers. Part of the gain, though, came from smaller cards, and the definition of what returns a card changed along the way: the table alone does not prove which change did what. That is why each change has its own count. Some stayed (one single definition of what returns a card; the executor naming the test that proves each acceptance line). Others were removed for giving no gain: telling the agent to read the card again and warning that the search through the end-to-end tests did not mean running them locally (22/12), and writing the expected results before the code (23/12: followed in 3 of 5 cases, the agreed minimum was 4). Before that, on 18/11, removing process checks gave the clearest gain so far, seen in two projects.
 
-## Newest reading, by card size (27/12/2026)
+## What we tried from 28 to 30/12/2026
+
+Two projects. Where a mark is given, it was written before the trial started. "Approved first" means approved at the first review.
+
+| Change | Result | Status on 30/12 |
+|---|---|---|
+| Cards cut to 300 lines (one project) | 2 of 8 approved first; the mark was 8 of 10. About 48 agent minutes per 100 lines; the limit was 21 | mark missed; replaced by the next line |
+| Cards of about 100 lines, stop at 200 (same project) | 5 of 9 approved first; the mark was 7 of 10. Three of the four returns came only from the second AI family | mark missed; the size stays as an aim, for the reason below |
+| The second family advises, our reviewer decides (same project) | 7 of the first 8 approved first (mark: 7 of 10). In 3 of them the old rule would have returned the card; 4 had no second reader, because the quota was out | adopted, except with real money. We still have to look for defects one week after the merges |
+| Three review rules: a small first card; only a serious finding holds a card; the leader decides after the second return | in one project, 9 of 15 small cards approved first and 21% of agent time spent on returns; the mark was 15% (with 2 cards that were split and archived: 9 of 17 and 34%) | kept by decision of the person responsible; the count does not prove that they help |
+| The writer reads the CI of its own pull request | first reading, one project: 27 of 28 cards had green CI when they asked for review; median of 15 minutes from pull request to review request | on trial, no verdict |
+| Fewer permanent tests | 2 old cards run again, 12 runs: 330 to 241 test lines, and no deciding check failed | in use; too early to say it is safe on real cards |
+| Writer with medium effort instead of high | two cards came back for behaviour that the card stated, which was the limit written before | undone: high stays |
+| Test database that does not wait for the disk, in CI | 15.2 minutes with it, 15.4 without (5 runs each) | no gain; it stays as an option |
+
+**By size, 28/12 22:18 to 30/12 00:06:** up to 300 lines, 68 of 92 cards approved first; over 300, 3 of 15. Here size is the lines that the card added to the product, so do not join these numbers with the table below.
+
+**Why the aim is 100 lines.** One project, 04 to 29/12/2026: under 100 lines, 127 of 147 approved first (86%); 100 to 300, 38 of 66 (58%); over 300, 20 of 99 (20%). This shows that small cards pass more often, not that cutting a big card in pieces makes the whole faster. Several of these changes ran on the same days, so no line above isolates one cause.
+
+## Reading of 27/12/2026, by card size
 
 Two projects, cards merged from 23/12 04:42 to 27/12 16:00, with a verdict and at least one product line. Product lines = lines of code and CSS added plus removed, no tests or documents. Agent minutes = all executor and reviewer runs of the card.
 
@@ -99,9 +118,9 @@ Two projects, cards merged from 23/12 04:42 to 27/12 16:00, with a verdict and a
 - **The small card passes more often and ends sooner, but each line costs more**, because every card pays a fixed price (read, prepare, test, review). This does **not** show a gain in total time.
 - **Part of the difference is easier work:** many small cards are fixes, and most large ones are screens.
 - **Size is measured afterwards:** a returned card grows while it is corrected.
-- **Comparison in progress:** similar pages, not the same ones, cut one way and the other. Other changes came in during it, so what comes out will be a hint, not proof. There is no result yet.
+- **Comparison half done (29/12/2026):** similar pages, not the same ones. The page cut in 3 slices is finished; the pages grouped in one card had not started. Other changes came in during it, so what comes out will be a hint, not proof. There is no result yet.
 
-## Earlier reading, by card size (23/12/2026)
+## Reading of 23/12/2026, by card size
 
 Product lines = lines added plus removed in the merged pull request, product code only (no tests or documents). Hours = median per finished card.
 
@@ -129,7 +148,7 @@ BEFORE TURNING A CHANGE ON
 
 ON EVERY CARD
 [ ] Acceptance as lines that can be checked
-[ ] A test or screenshot named for each line
+[ ] A proof named for each line (test, command result, screenshot)
 [ ] Commit and test results in the review request
 [ ] Reviewer is not the writer: new session, same commit
 [ ] Returned only for a serious finding, with case, place and check
