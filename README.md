@@ -6,21 +6,7 @@ A estrutura é a que usamos. Foi removido o que é privado, e [alguns scripts fi
 
 **English:** [README.en.md](README.en.md)
 
-**Neste README:** [em poucas palavras](#em-poucas-palavras) · [palavras](#palavras-que-aparecem) · [quando usar](#quando-usar-o-time-e-quando-não) · [quem faz o quê](#quem-faz-o-quê) · [como um cartão anda](#como-um-cartão-anda) · [segurança](#segurança-leia-antes-de-rodar) · [início rápido](#início-rápido) · [como sabemos se melhora](#como-sabemos-se-o-time-melhora) · [mapa](#mapa-do-repositório)
-
-## Em poucas palavras
-
-É como uma empresa pequena, só que os funcionários são IAs.
-
-- **Você é o dono:** diz o que quer e decide dinheiro, contas e o que vai para o ar.
-- **O coordenador é o gerente:** é com ele que você fala.
-- **Cada projeto tem um líder,** que divide o trabalho em tarefas pequenas.
-- **O executor** pega uma tarefa e escreve o código.
-- **O revisor** confere. Se estiver ruim, devolve. Quem fez nunca aprova o próprio trabalho.
-
-As tarefas ficam num quadro, parecido com o Trello. Cada tarefa abre uma IA nova, que faz só aquilo e fecha.
-
-Em uma frase: uma IA planeja, outra faz, outra confere, e você decide.
+**Neste README:** [palavras](#palavras-que-aparecem) · [quando usar](#quando-usar-o-time-e-quando-não) · [quem faz o quê](#quem-faz-o-quê) · [como um cartão anda](#como-um-cartão-anda) · [segurança](#segurança-leia-antes-de-rodar) · [início rápido](#início-rápido) · [como sabemos se melhora](#como-sabemos-se-o-time-melhora) · [mapa](#mapa-do-repositório)
 
 ## Palavras que aparecem
 
