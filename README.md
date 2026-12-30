@@ -69,7 +69,7 @@ Mais detalhes: [o modelo da equipe](docs/modelo-da-equipe.md).
 > - As confirmações vêm **ligadas** (`approvals.mode: smart` ou `manual`), e os arquivos de instrução, protegidos. Sem ninguém para responder, o comando perigoso é **recusado**.
 > - As listas de comandos negados (`deny`) comparam texto. **Não impedem** o mesmo efeito por script ou pelas ferramentas de arquivo.
 > - O revisor é somente leitura **por instrução, não por sandbox**. O `oc_run.py`, que roda o OpenCode, também **não é um sandbox**.
-> - Nos consultores externos (por exemplo, `agy --settings`), o `deny` bloqueia escrita e execução, **não a leitura**. Use um arquivo de settings verificado e uma pasta isolada, só com o material aprovado ([como](docs/coordenador.md)).
+> - Na outra família de IA, que lê os cartões de risco (por exemplo, `agy --settings`), o `deny` bloqueia escrita e execução, **não a leitura**. Use um arquivo de settings verificado e uma pasta isolada, só com o material aprovado ([como](docs/coordenador.md)).
 >
 > O que é barreira de verdade: [docs/seguranca.md](docs/seguranca.md). Antes de desligar qualquer confirmação, leia [docs/modo-autonomo.md](docs/modo-autonomo.md).
 
