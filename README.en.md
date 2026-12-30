@@ -31,12 +31,12 @@ Every card pays a fixed price: read, prepare, test, review. For one small task t
 
 ## Who does what
 
-| Role | What it does | Model we use (27/12/2026) |
+| Role | What it does | Model we use (30/12/2026) |
 |---|---|---|
 | **Owner** (you) | Decides money, accounts, publication and priority. Can talk to the coordinator or directly to a leader. | a person |
 | **Coordinator** (only one) | Looks after what everyone shares: profiles, boards, rules. Passes the goal to the leaders. | Claude Opus 5.6 |
 | **Leader** (one per project) | Plans, creates the cards and handles the exceptions. | Claude Opus 5.6 |
-| **Executor** (one per card) | Drives OpenCode, tests and delivers the commit. Does not push. | Claude Sonnet 5.6 |
+| **Executor** (one per card) | Drives OpenCode, tests and delivers the commit. Never touches the main branch. | Claude Sonnet 5.6 |
 | **Reviewer** (one per card) | Approves or returns. Does not edit the code. | Claude Opus 5.6 |
 | **Second review** (R2 only) | Another opinion on the same commit. | another family: Gemini (Antigravity CLI) or GPT (Codex CLI) |
 
@@ -48,13 +48,15 @@ Each project has its own set of profiles, board, memory and Obsidian notes vault
 
 ![Path of one card: the card has written acceptance lines, the run tests and proves each line, the review is done by another profile in a new session and the merge waits for CI. A risky change goes through another model family on the same commit. A serious finding sends the same card back.](docs/caminho-do-cartao.en.png)
 
-1. The **leader** splits the goal into cards that do not depend on each other.
-2. Each card gets its own **executor** and its own working copy (a *git worktree*). **OpenCode** writes the code; the executor tests it, commits and asks for review.
-3. The **reviewer** opens a new session and checks that exact commit. Only a serious finding returns the card.
-4. If the change is risky (login, data, money, CI: **R2**), another AI family also reviews the same commit. If both other families we use are out of quota, that review happens after the merge, except in a project that handles real money.
+1. The **leader** splits the goal into small cards that do not depend on each other. The aim is about 100 product lines per card; the writer stops at 200.
+2. Each card gets its own **executor** and its own working copy (a *git worktree*). **OpenCode** writes the code; the executor tests it, commits and asks for review. Each acceptance line needs a proof, but a new permanent test only stays when it catches a fault the executor can name. Money, dates, permissions, saved data and migrations always keep their tests.
+3. The **reviewer** opens a new session and checks that exact commit. Only a serious finding returns the card. After the second return there is no third full round: the leader merges the good part and puts the rest in a small card, or splits the card.
+4. If the change is risky (login, data, money, CI: **R2**), another AI family also reads the same commit. Its opinion is advice: our reviewer checks each finding, and only what our reviewer confirms as serious returns the card. In a project that handles real money, the other family has to approve. If both other families we use are out of quota, that review happens after the merge, except in a project that handles real money.
 5. With the approval and a green CI, the pull request is merged: by auto-merge where the repository allows it; where it does not, the reviewer merges after seeing CI green. In a project without PRs, the leader integrates.
 
-Cards run **in parallel**: up to 6 per board and 10 on the whole computer. The review of one starts as soon as it ends, without waiting for the others. Example with a timeline (in Portuguese): [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+**Who opens the pull request** is an option of each project. By default the reviewer sends the branch and opens it, as the first step of the review. **On trial** in two projects since 29/12/2026: the executor sends its own card branch, opens the pull request, reads the CI result (it waits at most 25 minutes per round) and only then asks for review. In both cases the reviewer is the one who arms the merge.
+
+Cards run **in parallel**. The limit is a setting, not a rule: today (30/12/2026) ours is 10 per board and 10 on the whole computer. On 29/12 alone the limit per board moved between 6 and 10, with the free memory of the PC and the subscription quota. Start lower. The review of one starts as soon as it ends, without waiting for the others. Example with a timeline (in Portuguese): [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
 
 **You do not approve card by card.** You authorize a whole goal, with limits. The team decides the rest and logs each decision with the reason and how to undo it. In the files here, a dangerous command with nobody to confirm it is refused, and the card stops with the reason. Our team runs with fewer confirmations, a choice that has risks: [unattended mode](docs/modo-autonomo.md) (in Portuguese).
 
@@ -133,7 +135,9 @@ We change one rule at a time, with the expected result written first. What does 
 | up to 300 | 67 of 79 | 34 min | 43 min |
 | over 300 | 13 of 43 | 85 min | 10 min |
 
-The small card passes more often, but each line costs more. **This does not show a gain in total time**, and part of the difference is easier work. A comparison is running, with similar pages, not the same ones: it will give a hint, not proof. No result yet.
+The small card passes more often, but each line costs more. **This does not show a gain in total time**, and part of the difference is easier work. A comparison with similar pages, not the same ones, is half done (29/12/2026): it will give a hint, not proof. No result yet.
+
+**Why the aim is now 100 lines:** in one project, 04 to 29/12/2026, 127 of 147 cards under 100 lines passed at first review, against 38 of 66 from 100 to 300 and 20 of 99 above that. It is an aim, not a proven gain: our trial of 100-line cards in another project stopped at 5 of 9 approved first, and the mark was 7 of 10. [All the trials and their results](docs/melhoria.en.md#what-we-tried-from-28-to-30122026).
 
 The method, its limits and a checklist to copy: [how we audit](docs/melhoria.en.md).
 

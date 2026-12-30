@@ -16,6 +16,7 @@ Um time de agentes por cartões (líder, executor, revisor) trabalha em turnos q
 | `security.protected_instruction_files` | `true` | `false` | O agente pode editar `AGENTS.md`/`CLAUDE.md`/`SOUL.md` sem passar pelo bloqueio nativo. |
 | `command_allowlist` | ausente | comandos liberados um a um (por exemplo, ativar o *auto-merge*; parar e remover os contêineres do próprio teste, só pelo prefixo do nome, como `docker rm -f -v meu-app-*`) | Esses comandos passam mesmo em turnos sem ninguém. O prefixo aceita um segundo nome na mesma linha: mantenha no `deny` o nome de cada banco real. |
 | Fluxo de PR do revisor | recusa `gh pr merge` sem ninguém para aprovar | libera o `gh pr merge` no `command_allowlist` | O revisor conclui o PR sozinho depois do veredito. A liberação vale para **qualquer** `gh pr merge`: usar `--match-head-commit <SHA>` é regra escrita, não trava. A lista `deny` publicada recusa `--admin`, `--squash` e `--rebase`. |
+| Executor que envia o próprio branch (opção em teste em dois projetos) | recusa todo `git push` | a lista `deny` deixa passar só `git push origin wt/t_<id>`, `gh pr create` e a leitura do CI | Com `approvals.mode: off`, essa lista é a única trava local, e ela compara texto. Não impede enviar o branch de outro cartão nem um segredo: o executor roda uma busca de segredos antes, e o revisor confere. Num repositório público, o envio é público na hora. |
 
 **No nosso time hoje (27/12/2026):**
 

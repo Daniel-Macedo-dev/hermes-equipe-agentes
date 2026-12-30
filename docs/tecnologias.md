@@ -21,7 +21,7 @@ As versões abaixo são as que o time roda hoje e que passaram nos testes de ace
 
 | Ferramenta | Versão | Observação |
 |---|---|---|
-| Hermes Agent | v1.1.1 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
+| Hermes Agent | v1.1.2 | A atualização automática de plugins vem **ligada** desde a v1.0.4: veja a seção do Hermes. |
 | Oh My Hermes (OMH) | 7.0.0 | Instalado por perfil; veja [omh.md](omh.md#8-atualizar-o-omh-e-as-rotas-de-modelo). |
 | OpenCode | 2.6.7 | Versão fixada (`OPENCODE_DISABLE_AUTOUPDATE=1`) e `experimental.subagent_depth: 1`. |
 | Orca | 1.4.323 | Terminais sobrevivem à atualização do app, mas os handles podem mudar. |

@@ -31,12 +31,12 @@ Todo cartão paga um preço fixo: ler, preparar, testar, revisar. Numa tarefa pe
 
 ## Quem faz o quê
 
-| Papel | O que faz | Modelo que usamos (27/12/2026) |
+| Papel | O que faz | Modelo que usamos (30/12/2026) |
 |---|---|---|
 | **Responsável** (você) | Decide dinheiro, contas, publicação e prioridade. Pode falar com o coordenador ou direto com um líder. | pessoa |
 | **Coordenador** (um só) | Cuida do que é comum a todos: perfis, boards, regras. Passa o objetivo aos líderes. | Claude Opus 5.6 |
 | **Líder** (um por projeto) | Planeja, cria os cartões e resolve as exceções. | Claude Opus 5.6 |
-| **Executor** (um por cartão) | Conduz o OpenCode, testa e entrega o commit. Não faz push. | Claude Sonnet 5.6 |
+| **Executor** (um por cartão) | Conduz o OpenCode, testa e entrega o commit. Nunca mexe na branch principal. | Claude Sonnet 5.6 |
 | **Revisor** (um por cartão) | Aprova ou devolve. Não edita o código. | Claude Opus 5.6 |
 | **Segunda revisão** (só R2) | Outra opinião sobre o mesmo commit. | outra família: Gemini (Antigravity CLI) ou GPT (Codex CLI) |
 
@@ -48,13 +48,15 @@ Cada projeto tem o próprio conjunto de perfis, board, memória e cofre de notas
 
 ![Caminho de um cartão: o cartão tem o aceite escrito, a execução testa e prova cada linha, a revisão é feita por outro perfil em sessão nova e o merge espera o CI. Mudança de risco passa por outra família de modelo no mesmo commit. Um achado sério devolve o mesmo cartão.](docs/caminho-do-cartao.png)
 
-1. O **líder** corta o objetivo em cartões que não dependem um do outro.
-2. Cada cartão ganha um **executor** e uma cópia de trabalho só dele (um *git worktree*). O **OpenCode** escreve o código; o executor testa, faz o commit e pede revisão.
-3. O **revisor** abre uma sessão nova e confere aquele commit exato. Só um achado sério devolve o cartão.
-4. Se a mudança é de risco (login, dados, dinheiro, CI: **R2**), outra família de IA também revisa o mesmo commit. Se as duas outras famílias que usamos estiverem sem cota, essa revisão fica para depois do merge, menos em projeto que lida com dinheiro real.
+1. O **líder** corta o objetivo em cartões pequenos, que não dependem um do outro. A meta é cerca de 100 linhas de produto por cartão; quem escreve para em 200.
+2. Cada cartão ganha um **executor** e uma cópia de trabalho só dele (um *git worktree*). O **OpenCode** escreve o código; o executor testa, faz o commit e pede revisão. Cada linha do aceite precisa de uma prova, mas um teste novo só fica se pegar uma falha que o executor saiba nomear. Dinheiro, datas, permissões, dados salvos e migrações sempre mantêm os seus testes.
+3. O **revisor** abre uma sessão nova e confere aquele commit exato. Só um achado sério devolve o cartão. Depois da segunda devolução não há uma terceira rodada completa: o líder junta a parte boa e põe o resto num cartão pequeno, ou divide o cartão.
+4. Se a mudança é de risco (login, dados, dinheiro, CI: **R2**), outra família de IA também lê o mesmo commit. A opinião dela é um conselho: o nosso revisor confere cada achado, e só o que ele confirma como sério devolve o cartão. Em projeto que lida com dinheiro real, a outra família precisa aprovar. Se as duas outras famílias que usamos estiverem sem cota, essa revisão fica para depois do merge, menos em projeto que lida com dinheiro real.
 5. Com a aprovação e o CI verde, o pull request é juntado: por *auto-merge* onde o repositório permite; onde não permite, o revisor junta depois de ver o CI verde. Em projeto sem PR, o líder integra.
 
-Os cartões andam **em paralelo**: até 6 por board e 10 no computador inteiro. A revisão de um começa assim que ele termina, sem esperar os outros. Exemplo com linha do tempo: [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+**Quem abre o pull request** é uma opção de cada projeto. Por padrão, o revisor envia o branch e abre o PR, como primeiro passo da revisão. **Em teste** em dois projetos desde 29/12/2026: o executor envia o branch do próprio cartão, abre o pull request, lê o resultado do CI (espera no máximo 25 minutos por rodada) e só então pede revisão. Nos dois casos, quem ativa o merge é o revisor.
+
+Os cartões andam **em paralelo**. O limite é um ajuste, não uma regra: hoje (30/12/2026) o nosso é 10 por board e 10 no computador inteiro. Só em 29/12 o limite por board variou entre 6 e 10, conforme a memória livre do PC e a cota da assinatura. Comece com menos. A revisão de um começa assim que ele termina, sem esperar os outros. Exemplo com linha do tempo: [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
 
 **Você não aprova cartão por cartão.** Você autoriza um objetivo inteiro, com limites. O time decide o resto e anota cada decisão com o motivo e o jeito de desfazer. Nos arquivos daqui, um comando perigoso sem ninguém para confirmar é recusado, e o cartão para com o motivo. O nosso time roda com menos confirmações, uma escolha com riscos: [modo autônomo](docs/modo-autonomo.md).
 
@@ -133,7 +135,9 @@ Mudamos uma regra por vez, com o resultado esperado escrito antes. O que não aj
 | até 300 | 67 de 79 | 34 min | 43 min |
 | mais de 300 | 13 de 43 | 85 min | 10 min |
 
-O cartão pequeno passa mais vezes, mas cada linha sai mais cara. **Isto não mostra ganho no tempo total**, e parte da diferença é trabalho mais fácil. Uma comparação está rodando, com páginas parecidas, não as mesmas: vai dar um indício, não uma prova. Ainda sem resultado.
+O cartão pequeno passa mais vezes, mas cada linha sai mais cara. **Isto não mostra ganho no tempo total**, e parte da diferença é trabalho mais fácil. Uma comparação com páginas parecidas, não as mesmas, está pela metade (29/12/2026): vai dar um indício, não uma prova. Ainda sem resultado.
+
+**Por que a meta agora é 100 linhas:** num projeto, de 04 a 29/12/2026, 127 de 147 cartões com menos de 100 linhas passaram na primeira revisão, contra 38 de 66 entre 100 e 300 e 20 de 99 acima disso. É uma meta, não um ganho provado: o nosso teste de cartões de 100 linhas em outro projeto parou em 5 de 9 aprovados na primeira, e a marca era 7 de 10. [Todos os testes e os resultados](docs/melhoria.md#o-que-testamos-de-28-a-30122026).
 
 O método, os limites e uma lista para copiar: [como auditamos](docs/melhoria.md).
 
