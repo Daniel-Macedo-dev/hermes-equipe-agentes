@@ -1,12 +1,12 @@
 # Hermes: a per-project agent team
 
-This repository is a manual, with the files, for setting up a team of AI agents that builds software on [Hermes Agent](https://hermes-agent.nousresearch.com/docs). You give a goal; the agents split the work into tasks, write the code, review each other and record what they did. You decide money, accounts, publication and priority.
+This is how I set up my team of AI agents that builds software on [Hermes Agent](https://hermes-agent.nousresearch.com/docs), with the files for you to set up yours. I give a goal; the agents split the work into tasks, write the code, review each other and record what they did. Money, accounts, publication and priority are my decisions.
 
-The structure is the one we use. Private data was removed, and [some scripts were left out](#before-you-copy).
+The structure is the one I use. I removed what is private, and [some scripts were left out](#before-you-copy).
 
-**Português:** [README.md](README.md). The detailed docs are in Brazilian Portuguese, except [how we audit](docs/melhoria.en.md).
+**Português:** [README.md](README.md). The detailed docs are in Brazilian Portuguese, except [how I audit](docs/melhoria.en.md).
 
-**On this page:** [words](#words-used-here) · [when to use it](#when-to-use-the-team-and-when-not-to) · [who does what](#who-does-what) · [how a card travels](#how-a-card-travels) · [safety](#safety-read-this-before-you-run-it) · [quick start](#quick-start) · [how we know if it improves](#how-we-know-whether-the-team-improves) · [map](#repository-map)
+**On this page:** [words](#words-used-here) · [when to use it](#when-to-use-the-team-and-when-not-to) · [who does what](#who-does-what) · [how a card travels](#how-a-card-travels) · [safety](#safety-read-this-before-you-run-it) · [quick start](#quick-start) · [how I know if it improves](#how-i-know-whether-the-team-improves) · [map](#repository-map)
 
 ## Words used here
 
@@ -20,20 +20,20 @@ The structure is the one we use. Private data was removed, and [some scripts wer
 
 ## When to use the team and when not to
 
-| Situation | Use |
+| Situation | What I use |
 |---|---|
 | A question, a small change, a one-off task | **one agent directly**, in a chat |
-| You are still finding out what you want | **one agent directly**; bring it to the team when the goal is clear |
+| I am still finding out what I want | **one agent directly**; I bring it to the team when the goal is clear |
 | Several independent parts that can move together | **the team** |
 | Work of several days that needs review, memory and a record | **the team** |
 
-Every card pays a fixed price: read, prepare, test, review. For one small task that price is not worth it. This table is our practice, not the result of a study.
+Every card pays a fixed price: read, prepare, test, review. For one small task that price is not worth it. This table comes from my practice, not from a study.
 
 ## Who does what
 
-| Role | What it does | Model we use (30/12/2026) |
+| Role | What it does | Model I use (30/12/2026) |
 |---|---|---|
-| **Owner** (you) | Decides money, accounts, publication and priority. Can talk to the coordinator or directly to a leader. | a person |
+| **Owner** (me) | I decide money, accounts, publication and priority. I talk to the coordinator or, if needed, directly to a leader. | a person |
 | **Coordinator** (only one) | Looks after what everyone shares: profiles, boards, rules. Passes the goal to the leaders. | Claude Opus 5.6 |
 | **Leader** (one per project) | Plans, creates the cards and handles the exceptions. | Claude Opus 5.6 |
 | **Executor** (one per card) | Drives OpenCode, tests and delivers the commit. Never touches the main branch. | Claude Sonnet 5.6 |
@@ -44,21 +44,21 @@ Each project has its own set of profiles, board, memory and Obsidian notes vault
 
 ## How a card travels
 
-![Overview: you talk to the coordinator, who passes the goal to the leader of each project. The leader creates cards on the Kanban board. Each card has an executor, which uses OpenCode to write the code, and a reviewer in a fresh session. Risky cards also go through another AI family. The pull request is merged after approval and CI.](docs/visao-geral.en.png)
+![Overview: I talk to the coordinator, who passes the goal to the leader of each project. The leader creates cards on the Kanban board. Each card has an executor, which uses OpenCode to write the code, and a reviewer in a fresh session. Risky cards also go through another AI family. The pull request is merged after approval and CI.](docs/visao-geral.en.png)
 
 ![Path of one card: the card has written acceptance lines, the run tests and proves each line, the review is done by another profile in a new session and the merge waits for CI. A risky change goes through another model family on the same commit. A serious finding sends the same card back.](docs/caminho-do-cartao.en.png)
 
 1. The **leader** splits the goal into small cards that do not depend on each other. The aim is about 100 product lines per card; the writer stops at 200.
 2. Each card gets its own **executor** and its own working copy (a *git worktree*). **OpenCode** writes the code; the executor tests it, commits and asks for review. Each acceptance line needs a proof, but a new permanent test only stays when it catches a fault the executor can name. Money, dates, permissions, saved data and migrations always keep their tests.
 3. The **reviewer** opens a new session and checks that exact commit. Only a serious finding returns the card. After the second return there is no third full round: the leader merges the good part and puts the rest in a small card, or splits the card.
-4. If the change is risky (login, data, money, CI: **R2**), another AI family also reads the same commit. Its opinion is advice: our reviewer checks each finding, and only what our reviewer confirms as serious returns the card. In a project that handles real money, the other family has to approve. If both other families we use are out of quota, that review happens after the merge, except in a project that handles real money.
+4. If the change is risky (login, data, money, CI: **R2**), another AI family also reads the same commit. Its opinion is advice: my reviewer checks each finding, and only what my reviewer confirms as serious returns the card. In a project that handles real money, the other family has to approve. If both other families I use are out of quota, that review happens after the merge, except in a project that handles real money.
 5. With the approval and a green CI, the pull request is merged: by auto-merge where the repository allows it; where it does not, the reviewer merges after seeing CI green. In a project without PRs, the leader integrates.
 
 **Who opens the pull request** is an option of each project. By default the reviewer sends the branch and opens it, as the first step of the review. **On trial** in two projects since 29/12/2026: the executor sends its own card branch, opens the pull request, reads the CI result (it waits at most 25 minutes per round) and only then asks for review. In both cases the reviewer is the one who arms the merge.
 
-Cards run **in parallel**. The limit is a setting, not a rule: today (30/12/2026) ours is 10 per board and 10 on the whole computer. On 29/12 alone the limit per board moved between 6 and 10, with the free memory of the PC and the subscription quota. Start lower. The review of one starts as soon as it ends, without waiting for the others. Example with a timeline (in Portuguese): [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
+Cards run **in parallel**. The limit is a setting, not a rule: today (30/12/2026) mine is 10 per board and 10 on the whole computer. On 29/12 alone the limit per board moved between 6 and 10, with the free memory of my PC and the subscription quota. If you set up your own, start lower. The review of one starts as soon as it ends, without waiting for the others. Example with a timeline (in Portuguese): [Paralelismo](docs/modelo-da-equipe.md#paralelismo-como-o-time-trabalha-ao-mesmo-tempo).
 
-**You do not approve card by card.** You authorize a whole goal, with limits. The team decides the rest and logs each decision with the reason and how to undo it. In the files here, a dangerous command with nobody to confirm it is refused, and the card stops with the reason. Our team runs with fewer confirmations, a choice that has risks: [unattended mode](docs/modo-autonomo.md) (in Portuguese).
+**I do not approve card by card.** I authorize a whole goal, with limits. The team decides the rest and logs each decision with the reason and how to undo it. In the files here, a dangerous command with nobody to confirm it is refused, and the card stops with the reason. My team runs with fewer confirmations, a choice of mine that has risks: [unattended mode](docs/modo-autonomo.md) (in Portuguese).
 
 More detail (in Portuguese): [the team model](docs/modelo-da-equipe.md).
 
@@ -77,13 +77,13 @@ More detail (in Portuguese): [the team model](docs/modelo-da-equipe.md).
 
 ## Quick start
 
-**Read first:** this repository does not give you a team that is ready to run. The executor only writes code through `oc_run.py`, and that script needs a `preparar_oc.py` that we **do not publish**: you write your own. We also have not followed these steps on a clean Hermes.
+**Read first:** this repository does not give you a team that is ready to run. The executor only writes code through `oc_run.py`, and that script needs a `preparar_oc.py` that I **did not publish**: you write your own. I also have not followed these steps on a clean Hermes.
 
 **You need:** a subscription or key from an AI provider, a Git repository, OpenCode and, for the PR flow, a GitHub account with `gh` signed in on the reviewer profile. Keys stay in each profile's `.env` or login, never in the team's files.
 
 ### A) The profiles in Hermes
 
-The templates use `anthropic` for the strong model and `openai-codex` for the reviewer, on purpose: that way the reviewer is from another family. In our team the reviewer is Claude, and the other family comes in on R2 cards. Swap in what you have: [hermes/providers.md](hermes/providers.md).
+In the templates I left `anthropic` for the strong model and `openai-codex` for the reviewer, on purpose: that way the reviewer is from another family. In my team the reviewer is Claude, and the other family comes in on R2 cards. Swap in what you have: [hermes/providers.md](hermes/providers.md).
 
 The leader and executor templates and the coordinator example turn OMH on and read `<USER_HOME>/.omh/skills`. Install OMH ([docs/tecnologias.md](docs/tecnologias.md)) or remove those lines.
 
@@ -122,13 +122,13 @@ Part A creates the profiles. The `SOUL.md` files and the skills point to the `te
 
 `oc_run.py` only starts with an `opencode.json` that says what may be edited and run, in a worktree under `.worktrees/`.
 
-## How we know whether the team improves
+## How I know whether the team improves
 
 ![Cycle of one change: measure, choose only one, write down the expected number and the limit first, run, read at the planned count and decide to keep, undo or leave open.](docs/ciclo-de-mudanca.en.png)
 
-We change one rule at a time, with the expected result written first. What does not help goes.
+I change one rule at a time, with the expected result written first. What does not help goes.
 
-**What card size changes**, in our own numbers (two projects, 23 to 27/12/2026). This compares small cards with large ones, not before with after:
+**What card size changes**, in my own numbers (two projects, 23 to 27/12/2026). This compares small cards with large ones, not before with after:
 
 | Product lines changed (without tests) | Approved at first review | Agent time per card (median) | Agent time per 100 lines |
 |---|---|---|---|
@@ -137,9 +137,9 @@ We change one rule at a time, with the expected result written first. What does 
 
 The small card passes more often, but each line costs more. **This does not show a gain in total time**, and part of the difference is easier work. A comparison with similar pages, not the same ones, is half done (29/12/2026): it will give a hint, not proof. No result yet.
 
-**Why the aim is now 100 lines:** in one project, 04 to 29/12/2026, 127 of 147 cards under 100 lines passed at first review, against 38 of 66 from 100 to 300 and 20 of 99 above that. It is an aim, not a proven gain: our trial of 100-line cards in another project stopped at 5 of 9 approved first, and the mark was 7 of 10. [All the trials and their results](docs/melhoria.en.md#what-we-tried-from-28-to-30122026).
+**Why the aim is now 100 lines:** in one project, 04 to 29/12/2026, 127 of 147 cards under 100 lines passed at first review, against 38 of 66 from 100 to 300 and 20 of 99 above that. It is an aim, not a proven gain: my trial of 100-line cards in another project stopped at 5 of 9 approved first, and the mark was 7 of 10. [All the trials and their results](docs/melhoria.en.md#what-we-tried-from-28-to-30122026).
 
-The method, its limits and a checklist to copy: [how we audit](docs/melhoria.en.md).
+The method, its limits and a checklist to copy: [how I audit](docs/melhoria.en.md).
 
 ## Repository map
 
@@ -159,12 +159,12 @@ The pictures on this page are also in SVG and draw.io, in the `docs/` folder.
 
 ## Before you copy
 
-- **Not included:** credentials, memories, session and Kanban databases, logs, our local Hermes patches, the local subscription-route plugin, the private projects and several files that the skills and rules mention. Not all of them are marked "not published". Among the missing scripts: `preparar_oc.py`, `encerrar_processos.py`, `pre_revisao.py` and `portoes.py`. Where a rule says to run one of them, write your own or remove the step.
+- **Not included:** credentials, memories, session and Kanban databases, logs, my local Hermes patches, the local subscription-route plugin, my private projects and several files that the skills and rules mention. Not all of them are marked "not published". Among the missing scripts: `preparar_oc.py`, `encerrar_processos.py`, `pre_revisao.py` and `portoes.py`. Where a rule says to run one of them, write your own or remove the step.
 - **Names to change:** the profile `workshop` in the texts is the coordinator (`coordinator` in the examples). Its board is `infra`; change it with `ORCH_INFRA_BOARD`. `projeto-a`, `projeto-b` and the card ids are invented.
-- **AI models:** the names are the ones we use on the date above. Replace them with yours.
+- **AI models:** the names are the ones I use on the date above. Replace them with yours.
 - **Language:** almost everything the agents read is in English; part of the skills and rules is in Portuguese.
 - **How far it was tested:** the examples only passed a dry run of the generator on an empty copy of Hermes. Try them on a new profile first.
 
 ## License and credits
 
-MIT for our own material: [LICENSE](LICENSE). Third-party material keeps its original license and credits: [NOTICE.md](NOTICE.md) and [LICENSES/](LICENSES/).
+MIT for my own material: [LICENSE](LICENSE). Third-party material keeps its original license and credits: [NOTICE.md](NOTICE.md) and [LICENSES/](LICENSES/).
